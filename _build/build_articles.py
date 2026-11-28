@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from articles_q1 import NEW_ARTICLES  # noqa: E402
 import pages_q1  # noqa: E402
 import news  # noqa: E402
+import akademiia  # noqa: E402
 
 SITE = "https://tradfi8.com.ua"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1253,6 +1254,7 @@ def build_sitemap():
             (SITE + "/zapytaty/", "0.8", "weekly", FAQ_UPDATED)]
     urls += [(f"{SITE}/{u}", "0.8" if u.startswith("kalk") else "0.5", "monthly", pages_q1.UPDATED) for u in pages_q1.EXTRA_URLS]
     urls += news.sitemap_urls(sys.modules[__name__])
+    urls += akademiia.sitemap_urls(sys.modules[__name__])
     urls += [(f"{SITE}/statti/{a['slug']}/", "0.8", "weekly", a.get("updated", UPDATED)) for a in ARTICLES]
     body = "\n".join(
         f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{lm}</lastmod>\n    <changefreq>{c}</changefreq>\n    <priority>{p}</priority>\n  </url>"
@@ -1270,5 +1272,6 @@ if __name__ == "__main__":
     pages_q1.build_all(sys.modules[__name__])  # окремі калькулятори + /kalkulyatory/ + сторінки довіри
     build_faq()
     news.build_all(sys.modules[__name__])  # /novyny/ (TRADFI8-112)
+    akademiia.build_all(sys.modules[__name__])  # /akademiia/ (TRADFI8-146)
     build_sitemap()
-    print(f"Готово: {len(ARTICLES)} статей, /statti/, /video/ ({len(VIDEOS)}), /kalkulyatory/, /zapytaty/ ({len(FAQ)}), /novyny/ ({len(news.NEWS)}), sitemap.xml")
+    print(f"Готово: {len(ARTICLES)} статей, /statti/, /video/ ({len(VIDEOS)}), /kalkulyatory/, /zapytaty/ ({len(FAQ)}), /novyny/ ({len(news.NEWS)}), /akademiia/ ({len(akademiia.LESSONS)} уроків), sitemap.xml")
