@@ -73,6 +73,30 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://tradfi8.com.ua/novyny/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/oblikova-stavka-16-5-do-17-grudnia/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/ovdp-17-lystopada-2026/</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/infliatsiia-zhovten-2026/</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://tradfi8.com.ua/statti/yak-kupyty-ovdp/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
