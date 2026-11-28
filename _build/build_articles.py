@@ -123,9 +123,9 @@ ARTICLES = [
 <li>Інфляція зменшує купівельну спроможність грошей, тож через 30 років 174 494 ₴ купуватимуть менше, ніж сьогодні.</li>
 <li>Податки та комісії теж зменшують результат.</li>
 </ul></div>
-<p>Порахуйте свій варіант у калькуляторі на головній сторінці — змінюйте суму, ставку і строк.</p>
+<p>Порахуйте свій варіант у <a href="/kalkulyatory/skladnyi-vidsotok/">калькуляторі складного відсотка</a> — змінюйте суму, поповнення, ставку і строк.</p>
 """,
-        "cta": ("/#calc", "Відкрити калькулятор"),
+        "cta": ("/kalkulyatory/skladnyi-vidsotok/", "Відкрити калькулятор"),
         "disc": True,
     },
     {
@@ -268,9 +268,9 @@ ARTICLES = [
 <li>Потім — довші цілі: навчання, житло, пенсія. Для них уже можна розглядати депозити чи облігації.</li>
 </ul></div>
 <p>Більше про цей принцип — у відео TradFi8 <a href="https://www.youtube.com/watch?v=1zTb7b_u5T4" rel="noopener">«Заплати собі першим: 2 правила фінансової грамотності»</a>.</p>
-<p>Порахуйте, скільки дасть ваша сума з роками, у калькуляторі на головній.</p>
+<p>Порахуйте, скільки дасть ваша сума з роками, у <a href="/kalkulyatory/skladnyi-vidsotok/">калькуляторі складного відсотка</a>.</p>
 """,
-        "cta": ("/#calc", "Порахувати накопичення"),
+        "cta": ("/kalkulyatory/skladnyi-vidsotok/", "Порахувати накопичення"),
     },
     {
         "slug": "oblikova-stavka",
@@ -959,7 +959,7 @@ def build_calcs():
     out += f"""<main>
 <div class="wrap">
   <div class="crumbs"><a href="/">Головна</a> › Калькулятори</div>
-  <header class="art"><h1>Калькулятори.</h1><p class="lead">Порахуйте дохід депозиту, платіж за кредитом і свою фінансову подушку. Складний відсоток — <a href="/#calc">на головній</a>.</p>
+  <header class="art"><h1>Калькулятори.</h1><p class="lead">Порахуйте дохід депозиту, платіж за кредитом і свою фінансову подушку. <a href="/kalkulyatory/skladnyi-vidsotok/">Складний відсоток</a>.</p>
   <div class="chips static"><a class="chip" href="#deposit">Депозит</a><a class="chip" href="#credit">Кредит</a><a class="chip" href="#cushion">Фінансова подушка</a></div></header>
 
   <section class="calcbox" id="deposit" aria-labelledby="h-dep">

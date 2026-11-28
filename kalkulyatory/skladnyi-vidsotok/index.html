@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор складного відсотка з поповненням: скільки накопичите — TradFi8</title>
+<meta name="description" content="Калькулятор складного відсотка з щомісячним поповненням: підсумкова сума, ваші внески й дохід від відсотків. Можна врахувати податок 23% для депозиту. Без реєстрації.">
+<link rel="canonical" href="https://tradfi8.com.ua/kalkulyatory/skladnyi-vidsotok/">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TradFi8">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://tradfi8.com.ua/kalkulyatory/skladnyi-vidsotok/">
+<meta property="og:title" content="Калькулятор складного відсотка з поповненням: скільки накопичите — TradFi8">
+<meta property="og:description" content="Калькулятор складного відсотка з щомісячним поповненням: підсумкова сума, ваші внески й дохід від відсотків. Можна врахувати податок 23% для депозиту. Без реєстрації.">
+<meta property="og:image" content="https://tradfi8.com.ua/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tradfi8.com.ua/og-image.png">
+<link rel="stylesheet" href="/assets/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Калькулятор складного відсотка", "url": "https://tradfi8.com.ua/kalkulyatory/skladnyi-vidsotok/", "inLanguage": "uk", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH"}, "publisher": {"@id": "https://tradfi8.com.ua/#org"}, "dateModified": "2026-11-28"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Що таке складний відсоток?", "acceptedAnswer": {"@type": "Answer", "text": "Це нарахування відсотків не лише на внесену суму, а й на вже нараховані відсотки. Що довший строк, то сильніше прискорюється зростання суми."}}, {"@type": "Question", "name": "Чим складний відсоток відрізняється від простого?", "acceptedAnswer": {"@type": "Answer", "text": "Простий відсоток щоразу нараховується лише на початкову суму. Наприклад, 100 000 ₴ під 12% річних за 10 років дадуть 220 000 ₴ з простим відсотком і ≈330 039 ₴ зі щомісячною капіталізацією."}}, {"@type": "Question", "name": "Чи враховує калькулятор податки й інфляцію?", "acceptedAnswer": {"@type": "Answer", "text": "Податки — так, якщо вказати їх у полі «Податки з доходу» (для депозиту — 23%, для ОВДП — 0%). Інфляцію калькулятор не враховує, тому результат показано в сьогоднішніх номінальних гривнях."}}, {"@type": "Question", "name": "Як швидко подвоїться сума?", "acceptedAnswer": {"@type": "Answer", "text": "Приблизно оцінити допоможе правило 72: поділіть 72 на річну ставку. За 12% річних сума подвоїться приблизно за 6 років."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Головна", "item": "https://tradfi8.com.ua/"}, {"@type": "ListItem", "position": 2, "name": "Калькулятори", "item": "https://tradfi8.com.ua/kalkulyatory/"}, {"@type": "ListItem", "position": 3, "name": "Калькулятор складного відсотка", "item": "https://tradfi8.com.ua/kalkulyatory/skladnyi-vidsotok/"}]}]}</script>
+<script data-goatcounter="https://tradfi8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<nav class="nav"><div class="in">
+  <a class="logo" href="/">Trad<b>Fi</b>8</a>
+  <div class="links"><a href="/statti/">Статті</a><a href="/kalkulyatory/">Калькулятори</a><a class="hide-xs" href="/video/">Відео</a><a href="/zapytaty/">Питання</a><a class="hide-m" href="/#products">Курси й гайди</a></div>
+</div></nav>
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="/">Головна</a> › <a href="/kalkulyatory/">Калькулятори</a> › Калькулятор складного відсотка</div>
+  <header class="art"><h1>Калькулятор складного відсотка.</h1><p class="lead">Порахуйте, скільки накопичите з початковою сумою і щомісячними внесками, коли відсотки нараховуються на відсотки. За потреби врахуйте податки.</p></header>
+  <section class="calcbox" id="calc" aria-label="Калькулятор складного відсотка">
+    <div class="fields"><label class="fld"><span>Початкова сума, ₴</span><input id="s_start" type="number" inputmode="decimal" value="10000" step="1000" min="0"></label><label class="fld"><span>Поповнення щомісяця, ₴</span><input id="s_month" type="number" inputmode="decimal" value="2000" step="100" min="0"></label><label class="fld"><span>Ставка, % річних</span><input id="s_rate" type="number" inputmode="decimal" value="12" step="0.5" min="0"></label><label class="fld"><span>Строк, років</span><input id="s_years" type="number" inputmode="decimal" value="10" step="1" min="0"></label><label class="fld"><span>Податки з доходу, % (депозит — 23, ОВДП — 0)</span><input id="s_tax" type="number" inputmode="decimal" value="0" step="1" min="0"></label></div>
+    <div class="res res4"><div><b id="s_fv"></b>накопичите</div><div><b id="s_put"></b>ваші внески</div><div><b id="s_gain"></b>дохід від відсотків</div><div><b id="s_x"></b>у скільки разів більше за внески</div></div>
+    <p class="note">Нарахування й поповнення — щомісяця, внесок наприкінці місяця. Інфляцію не враховано.</p>
+  </section>
+  <article class="body">
+<h2>Як рахує калькулятор</h2>
+<p>Складний відсоток означає, що нараховані відсотки щомісяця додаються до суми, і наступного місяця дохід нараховується вже й на них. Калькулятор використовує стандартну формулу майбутньої вартості з щомісячною капіталізацією:</p>
+<p><em>Сума = П × (1 + i)<sup>n</sup> + В × ((1 + i)<sup>n</sup> − 1) / i</em>,</p>
+<p>де <em>П</em> — початкова сума, <em>В</em> — щомісячне поповнення, <em>n</em> — кількість місяців, а <em>i</em> — місячна ставка: річна ставка / 12. Якщо ви вкажете податок, місячна ставка зменшиться на його частку. Так рахує депозит, з відсотків якого банк щомісяця утримує 23% (ПДФО 18% і військовий збір 5%).</p>
+
+<h2>Приклад</h2>
+<p>Початкова сума <span class="num">10 000 ₴</span>, поповнення <strong>2 000 ₴ щомісяця</strong>, умовні <strong>12% річних</strong>, без податків:</p>
+<table>
+<tr><th>Через</th><th class="r">Ваші внески</th><th class="r">Накопичите</th></tr>
+<tr><td>5 років</td><td class="r">130 000 ₴</td><td class="r">≈181 506 ₴</td></tr>
+<tr><td>10 років</td><td class="r">250 000 ₴</td><td class="r">≈493 081 ₴</td></tr>
+<tr><td>20 років</td><td class="r">490 000 ₴</td><td class="r">≈2 087 436 ₴</td></tr>
+<tr><td>30 років</td><td class="r">730 000 ₴</td><td class="r">≈7 349 425 ₴</td></tr>
+</table>
+<p>За перші 10 років відсотки дають менше, ніж ви вносите. За наступні 20 — у рази більше. Якщо з доходу утримують 23% податків, за 10 років накопичиться ≈417 428 ₴ замість ≈493 081 ₴. Тому для довгих цілей важить і ставка, і податки.</p>
+
+<h2>Правило 72</h2>
+<p>Щоб швидко оцінити, за скільки років сума подвоїться, поділіть 72 на річну ставку. За 12% річних гроші подвоюються приблизно за 6 років (72 / 12), за 8% — приблизно за 9 років. Правило дає наближений результат, але добре показує, як ставка впливає на строк.</p>
+
+<h2>Що врахувати</h2>
+<ul>
+<li><strong>Ставки в прикладах умовні.</strong> Дохідність депозитів, ОВДП чи фондів змінюється і не гарантована. Актуальні ставки ОВДП — у статті <a href="/statti/yak-kupyty-ovdp/">«Як купити ОВДП»</a>.</li>
+<li><strong>Податки.</strong> З депозиту утримують 23%, дохід фізичних осіб від ОВДП не оподатковується. Див. <a href="/statti/podatok-z-depozytu/">«Податок з депозиту у 2026 році»</a>.</li>
+<li><strong>Інфляція.</strong> Через 20–30 років гривня купуватиме менше, ніж сьогодні. Реальний дохід — це ставка мінус інфляція. Див. <a href="/statti/infliatsiia/">«Інфляція простими словами»</a>.</li>
+<li><strong>Складний відсоток працює і проти вас.</strong> Так само швидко ростуть борги за кредитками й мікрокредитами. Див. <a href="/statti/realna-stavka-kredytu/">«Реальна ставка кредиту»</a>.</li>
+</ul>
+  </article>
+  <section class="faqsec"><h2>Часті питання</h2>
+<div class="faq">
+<details class="qa"><summary>Що таке складний відсоток?</summary><div class="ans"><p>Це нарахування відсотків не лише на внесену суму, а й на вже нараховані відсотки. Що довший строк, то сильніше прискорюється зростання суми.</p></div></details>
+<details class="qa"><summary>Чим складний відсоток відрізняється від простого?</summary><div class="ans"><p>Простий відсоток щоразу нараховується лише на початкову суму. Наприклад, 100 000 ₴ під 12% річних за 10 років дадуть 220 000 ₴ з простим відсотком і ≈330 039 ₴ зі щомісячною капіталізацією.</p></div></details>
+<details class="qa"><summary>Чи враховує калькулятор податки й інфляцію?</summary><div class="ans"><p>Податки — так, якщо вказати їх у полі «Податки з доходу» (для депозиту — 23%, для ОВДП — 0%). Інфляцію калькулятор не враховує, тому результат показано в сьогоднішніх номінальних гривнях.</p></div></details>
+<details class="qa"><summary>Як швидко подвоїться сума?</summary><div class="ans"><p>Приблизно оцінити допоможе правило 72: поділіть 72 на річну ставку. За 12% річних сума подвоїться приблизно за 6 років.</p></div></details>
+</div></section>
+  <p class="relline"><b>Читайте також:</b> <a href="/statti/skladnyi-vidsotok/">Відсотки на відсотки</a> · <a href="/statti/yak-kupyty-ovdp/">Як купити ОВДП</a> · <a href="/statti/persha-investytsiia/">Перша інвестиція</a></p>
+  <p class="relline"><b>Інші калькулятори:</b> <a href="/kalkulyatory/depozyt/">Калькулятор депозиту</a> · <a href="/kalkulyatory/kredyt/">Кредитний калькулятор</a> · <a href="/kalkulyatory/podushka/">Калькулятор фінансової подушки</a></p>
+  <p class="byline">Підготувала <a href="/pro-redaktsiiu/">Редакція TradFi8</a> · автор — доктор філософії з економіки · <a href="/redaktsiina-polityka/">як ми перевіряємо факти</a></p>
+  <p class="disc">Розрахунки приблизні й мають освітній характер. Це не фінансова порада й не пропозиція банку. Точні умови дивіться в договорі.</p>
+</div>
+</main>
+<footer><div class="in">
+Матеріали TradFi8 мають освітній характер і не є фінансовою чи інвестиційною порадою.<br>
+© 2026 TradFi8 · <a href="/">Головна</a> · <a href="/statti/">Статті</a> · <a href="/kalkulyatory/">Калькулятори</a> · <a href="/video/">Відео</a> · <a href="/zapytaty/">Запитай Богдана</a><br>
+Ми в соцмережах: <a href="https://youtube.com/@TradFi8" rel="noopener">YouTube</a> · <a href="https://t.me/tradfi8" rel="noopener">Telegram</a> · <a href="https://instagram.com/tradfi8" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61594823204643" rel="noopener">Facebook</a> · <a href="https://x.com/TradFi8" rel="noopener">X</a> · <a href="https://www.linkedin.com/company/tradfi8" rel="noopener">LinkedIn</a><br>
+<a href="/pro-redaktsiiu/">Про редакцію</a> · <a href="/redaktsiina-polityka/">Редакційна політика</a> · <a href="/kontakty/">Контакти</a>
+</div></footer>
+<script>
+(function(){
+  function v(id){var x=parseFloat((document.getElementById(id).value||'').replace(',','.'));return isFinite(x)?x:0}
+  function f(x){return Math.round(x).toLocaleString('uk-UA')+' ₴'}
+  function set(id,t){document.getElementById(id).textContent=t}
+  function skl(){
+    var P=v('s_start'),C=v('s_month'),r=v('s_rate')/100,y=Math.min(60,Math.max(1,Math.round(v('s_years')))),tax=Math.min(v('s_tax'),99)/100;
+    var i=r/12*(1-tax),n=y*12,g=Math.pow(1+i,n);
+    var fv=i?P*g+C*(g-1)/i:P+C*n, put=P+C*n;
+    set('s_fv',f(fv)); set('s_put',f(put)); set('s_gain',f(fv-put));
+    set('s_x',(put>0?fv/put:0).toFixed(2).replace('.',',')+'×');
+  }
+  [].forEach.call(document.querySelectorAll('#calc input'),function(i){i.addEventListener('input',skl)});
+  skl();
+})();
+</script>
+</body>
+</html>
