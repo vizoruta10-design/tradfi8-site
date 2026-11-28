@@ -1,6 +1,7 @@
 # Шлюз злиття: простий код, без ШІ. Зливає PR у main, лише коли все зелене.
-# Технічна правка → squash merge. Зміна, що потребує «так» Руслана (_build/pr_rules.py) → мітка
-# needs-ruslan і очікування мітки ruslan-ok. PR з .github/workflows/ зливають вручну.
+# Зливає лише з міткою review-ok від агента-рецензента (Multica). Зміна, що потребує «так» Руслана
+# (_build/pr_rules.py) → ще й мітка ruslan-ok. PR з .github/workflows/ зливають вручну.
+# Кожен коміт після першого — спроба виправлення; після 3 невдалих спроб шлюз закриває PR.
 name: Agent PR gate
 
 on:
@@ -32,6 +33,7 @@ jobs:
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       HEAD_REF: ${{ github.event.pull_request.head.ref }}
       LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+      ACTION: ${{ github.event.action }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -85,19 +87,57 @@ jobs:
             fi
           }
           has() { case ",$LABELS," in *",$1,"*) return 0;; esac; return 1; }
+          label() { gh label create "$1" --color "$2" --description "$3" 2>/dev/null || true; }
+          label needs-ruslan fbca04 "Потрібне «так» Руслана"
+          label ruslan-ok 0e8a16 "Руслан сказав «так»: шлюз зливає"
+          label review-ok 0e8a16 "Рецензент погодив цей коміт"
+          label changes-requested d93f0b "Рецензент просить змін"
+          label gate-closed b60205 "Шлюз закрив PR після 3 спроб"
+
+          # Новий коміт робить рішення рецензента недійсними: він перевіряє PR знову.
+          if [ "$ACTION" = "synchronize" ]; then
+            for l in review-ok changes-requested; do
+              if has "$l"; then gh pr edit "$PR" --remove-label "$l" >/dev/null || true; fi
+            done
+            LABELS=$(printf ',%s,' "$LABELS" | sed -e 's/,review-ok,/,/g' -e 's/,changes-requested,/,/g')
+          fi
+          TRIES=$(( $(gh pr view "$PR" --json commits --jq '.commits | length') - 1 ))
+          give_up() {
+            say "🛑 $1
+
+          Спроб виправлення: $TRIES з 3. PR закрито; задача повертається в чергу (AGENTS.md, «Якщо не виходить»)."
+            gh pr edit "$PR" --add-label gate-closed >/dev/null || true
+            gh pr close "$PR"
+            exit 1
+          }
 
           if [ "$CHECKS" != "success" ]; then
-            say "❌ Перевірки не пройшли, PR не зливаю.
+            log=$(tail -n 40 checks.log)
+            if [ "$TRIES" -ge 3 ]; then
+              give_up "Перевірки не пройшли і після третьої спроби.
 
           \`\`\`
-          $(tail -n 40 checks.log)
+          $log
+          \`\`\`"
+            fi
+            say "❌ Перевірки не пройшли, PR не зливаю. Виправте в цій гілці (спроба $((TRIES + 1)) з 3).
+
+          \`\`\`
+          $log
           \`\`\`"
             exit 1
           fi
 
+          if has changes-requested; then
+            if [ "$TRIES" -ge 3 ]; then
+              give_up "Рецензент просить змін і після третьої спроби."
+            fi
+            say "⏸ Перевірки зелені, але рецензент просить змін (його коментар у PR). Виправте в цій гілці (спроба $((TRIES + 1)) з 3)."
+            exit 0
+          fi
+
           reasons=$(cat reasons.md)
           if [ "$RC" = "3" ]; then
-            gh label create needs-ruslan --color fbca04 --description "Потрібне «так» Руслана" 2>/dev/null || true
             gh pr edit "$PR" --add-label needs-ruslan
             say "⏸ Перевірки зелені.
 
@@ -106,8 +146,6 @@ jobs:
           fi
 
           if [ "$RC" = "2" ] && ! has ruslan-ok; then
-            gh label create needs-ruslan --color fbca04 --description "Потрібне «так» Руслана" 2>/dev/null || true
-            gh label create ruslan-ok --color 0e8a16 --description "Руслан сказав «так»: шлюз зливає" 2>/dev/null || true
             gh pr edit "$PR" --add-label needs-ruslan
             say "⏸ Перевірки зелені, чекаю мітку \`ruslan-ok\` (ставиться лише після «так» Руслана).
 
@@ -120,7 +158,14 @@ jobs:
             exit 1
           fi
 
-          say "✅ Перевірки зелені. Зливаю.
+          if ! has review-ok; then
+            say "⏸ Перевірки зелені, чекаю рецензію (мітка \`review-ok\` від агента-рецензента).
+
+          $reasons"
+            exit 0
+          fi
+
+          say "✅ Перевірки зелені, рецензент погодив. Зливаю.
 
           $reasons"
           gh pr merge "$PR" --squash --match-head-commit "$HEAD_SHA"
