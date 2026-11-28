@@ -40,9 +40,7 @@ DEBT = {
     "infliatsiia": {"faq": False},
     "keshbek-i-bonusy-bankiv": {"words": 176, "links": 0, "faq": False},
     "oblikova-stavka": {"faq": False},
-    "odna-moneta-z-desiaty": {"words": 185, "links": 1, "faq": False},
     "ovdp": {"faq": False},
-    "persha-investytsiia": {"words": 189, "links": 2, "faq": False},
     "skladnyi-vidsotok": {"faq": False},
     "viiskovyi-zbir-z-depozytu": {"links": 2},
 }
