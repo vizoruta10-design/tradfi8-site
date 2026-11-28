@@ -674,7 +674,7 @@ ARTICLES = NEW_ARTICLES + ARTICLES
 
 # Безкоштовна аналітика без cookie (TRADFI8-149). Вставте сюди код лічильника, коли Руслан створить акаунт:
 # GoatCounter: '<script data-goatcounter="https://<код>.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
-ANALYTICS = ""
+ANALYTICS = '<script data-goatcounter="https://tradfi8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
 
 VIDEOS = [
     # (id, назва, тема) — лише фінансові й тематичні відео, без фонових (камін, природа)
