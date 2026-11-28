@@ -1,0 +1,133 @@
+# Шлюз злиття: простий код, без ШІ. Зливає PR у main, лише коли все зелене.
+# Технічна правка → squash merge. Зміна, що потребує «так» Руслана (_build/pr_rules.py) → мітка
+# needs-ruslan і очікування мітки ruslan-ok. PR з .github/workflows/ зливають вручну.
+name: Agent PR gate
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+  pages: write
+
+concurrency:
+  group: gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    # лише PR з цього репозиторію (не з форків) і не чернетки
+    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      HEAD_REF: ${{ github.event.pull_request.head.ref }}
+      LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Перевірки (ті самі, що в CI)
+        id: checks
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          {
+            python3 -I _build/build_articles.py
+            if ! git diff --quiet; then
+              echo "Згенеровані сторінки відрізняються від закомічених: змініть дані в _build/ і перезберіть."
+              git diff --stat
+              exit 1
+            fi
+            python3 -I _build/check_site.py
+          } 2>&1 | tee checks.log
+
+      - name: Правила PR
+        id: rules
+        run: |
+          git fetch -q origin "$BASE_SHA"
+          set +e
+          python3 -I _build/pr_rules.py "$BASE_SHA" "$HEAD_SHA" --out reasons.md
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Рішення шлюзу
+        env:
+          CHECKS: ${{ steps.checks.outcome }}
+          RC: ${{ steps.rules.outputs.rc }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          say() {  # один коментар шлюзу на PR: оновлюється, а не множиться
+            body="<!-- agent-pr-gate -->
+          **Шлюз злиття** · [запуск]($RUN_URL)
+
+          $1"
+            id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+                 --jq '[.[] | select(.body | startswith("<!-- agent-pr-gate -->"))][0].id // empty')
+            if [ -n "$id" ]; then
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" >/dev/null
+            else
+              gh pr comment "$PR" --body "$body"
+            fi
+          }
+          has() { case ",$LABELS," in *",$1,"*) return 0;; esac; return 1; }
+
+          if [ "$CHECKS" != "success" ]; then
+            say "❌ Перевірки не пройшли, PR не зливаю.
+
+          \`\`\`
+          $(tail -n 40 checks.log)
+          \`\`\`"
+            exit 1
+          fi
+
+          reasons=$(cat reasons.md)
+          if [ "$RC" = "3" ]; then
+            gh label create needs-ruslan --color fbca04 --description "Потрібне «так» Руслана" 2>/dev/null || true
+            gh pr edit "$PR" --add-label needs-ruslan
+            say "⏸ Перевірки зелені.
+
+          $reasons"
+            exit 0
+          fi
+
+          if [ "$RC" = "2" ] && ! has ruslan-ok; then
+            gh label create needs-ruslan --color fbca04 --description "Потрібне «так» Руслана" 2>/dev/null || true
+            gh label create ruslan-ok --color 0e8a16 --description "Руслан сказав «так»: шлюз зливає" 2>/dev/null || true
+            gh pr edit "$PR" --add-label needs-ruslan
+            say "⏸ Перевірки зелені, чекаю мітку \`ruslan-ok\` (ставиться лише після «так» Руслана).
+
+          $reasons"
+            exit 0
+          fi
+
+          if [ "$RC" != "0" ] && [ "$RC" != "2" ]; then
+            say "❌ Правила PR не спрацювали (код $RC), PR не зливаю."
+            exit 1
+          fi
+
+          say "✅ Перевірки зелені. Зливаю.
+
+          $reasons"
+          gh pr merge "$PR" --squash --match-head-commit "$HEAD_SHA"
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$HEAD_REF" >/dev/null 2>&1 || true
+
+          # Злиття через GITHUB_TOKEN не запускає інших workflow: запускаємо CI на main і Site check самі.
+          gh workflow run ci.yml --ref main || echo "::warning::CI на main не запустився"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null 2>&1 || echo "Запит збірки Pages не прийнято (можливо, вона запуститься сама)"
+          sleep 120
+          gh workflow run site-check.yml --ref main || echo "::warning::Site check не запустився"
