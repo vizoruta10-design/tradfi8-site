@@ -25,7 +25,7 @@ jobs:
     # лише PR з цього репозиторію (не з форків) і не чернетки
     if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
       PR: ${{ github.event.pull_request.number }}
@@ -163,6 +163,21 @@ jobs:
 
           $reasons"
             exit 0
+          fi
+
+          # Захист main вимагає зеленої перевірки «CI» на цьому коміті: чекаємо, поки вона завершиться (до 10 хв).
+          ci=none
+          for _ in $(seq 1 40); do
+            ci=$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/check-runs?check_name=CI" \
+                 --jq '[.check_runs[] | .conclusion // "pending"] | first // "none"')
+            case "$ci" in success|failure|cancelled|timed_out|action_required|skipped|neutral|stale) break;; esac
+            sleep 15
+          done
+          if [ "$ci" != "success" ]; then
+            say "⏸ Перевірки шлюзу зелені, але перевірка «CI» на GitHub: \`$ci\`. Не зливаю. Перезапустіть CI або додайте коміт.
+
+          $reasons"
+            exit 1
           fi
 
           say "✅ Перевірки зелені, рецензент погодив. Зливаю.
