@@ -1,0 +1,71 @@
+# Site check: щогодини і після кожної публікації відкриває живий сайт у headless Chrome.
+# Простий код, без ШІ. Проблеми → одна задача з міткою site-error; чистий сайт → задача закривається.
+name: Site check
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # щогодини, UTC
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Встановити Playwright і Chromium
+        run: |
+          python3 -m pip install --quiet playwright==1.49.1
+          python3 -m playwright install --with-deps chromium
+
+      - name: Перевірити живий сайт
+        id: check
+        continue-on-error: true
+        run: |
+          sleep 60   # GitHub Pages оновлюється з затримкою після публікації
+          python3 -I _build/site_check.py --out report.md
+
+      - name: Відкрити, оновити або закрити задачу site-error
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.check.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create site-error --color d73a4a --description "Site check знайшов проблему на живому сайті" 2>/dev/null || true
+          num=$(gh issue list --label site-error --state open --json number --jq '.[0].number // empty')
+          if [ "$OUTCOME" = "failure" ]; then
+            {
+              echo "Site check знайшов проблеми на https://tradfi8.com.ua"
+              echo
+              cat report.md 2>/dev/null || echo "Звіт не створено: перевірка впала, деталі в журналі запуску."
+              echo
+              echo "Запуск: $RUN_URL"
+              echo
+              echo "Задача закриється сама після чистої перевірки. Як виправляти: AGENTS.md."
+            } > body.md
+            if [ -n "$num" ]; then
+              gh issue edit "$num" --body-file body.md
+              echo "Оновлено задачу #$num"
+            else
+              gh issue create --title "[site-error] Проблеми на живому сайті" --label site-error --body-file body.md
+            fi
+            exit 1
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "Чиста перевірка: $RUN_URL. Закриваю."
+          fi
