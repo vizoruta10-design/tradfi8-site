@@ -43,10 +43,8 @@ DEBT = {
     "odna-moneta-z-desiaty": {"words": 185, "links": 1, "faq": False},
     "ovdp": {"faq": False},
     "persha-investytsiia": {"words": 189, "links": 2, "faq": False},
-    "seed-fraza": {"words": 224, "links": 0, "faq": False},
     "skladnyi-vidsotok": {"faq": False},
     "viiskovyi-zbir-z-depozytu": {"links": 2},
-    "yak-ne-potrapyty-na-shakhraiv": {"words": 188, "links": 1, "faq": False},
 }
 TEXT_EXT = {".html", ".css", ".js", ".json", ".xml", ".txt", ".md", ".py", ".yml", ".yaml", ".svg"}
 
@@ -297,7 +295,8 @@ def main():
     for e in errors:
         print("ПОМИЛКА", e)
     print(f"Перевірено {len(pages)} сторінок, адрес у sitemap {len(locs)}: помилок {len(errors)}, "
-          f"записів боргу {sum(n.startswith('БОРГ ') for n in debt_notes)}")
+          f"записів боргу {sum(n.startswith('БОРГ ') and not n.startswith('БОРГ ЗАКРИТО') for n in debt_notes)}, "
+          f"закрито {sum(n.startswith('БОРГ ЗАКРИТО') for n in debt_notes)}")
     return 1 if errors else 0
 
 
