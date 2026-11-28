@@ -1,0 +1,38 @@
+# CI: перевіряє кожен PR і кожен push у main. Простий код, без ШІ.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Збірка збігається з закоміченим HTML
+        run: |
+          python3 -I _build/build_articles.py
+          if ! git diff --quiet; then
+            echo "::error::Згенеровані сторінки відрізняються від закомічених. Не правте HTML вручну: змініть дані в _build/ і запустіть python3 -I _build/build_articles.py."
+            git diff --stat
+            exit 1
+          fi
+
+      - name: Перевірки сайту
+        run: python3 -I _build/check_site.py
