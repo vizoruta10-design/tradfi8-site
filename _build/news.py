@@ -2,67 +2,56 @@
 
 Формат новини: 100–200 слів, «що сталося → що це означає для вас», посилання на першоджерело.
 Перед публікацією — чекліст tradfi8-perevirka (мова, факти й цифри, без інвестиційних порад).
-Щоб додати новину — допишіть словник на ПОЧАТОК списку NEWS і запустіть _build/build_articles.py.
+Щоб додати новину — допишіть об'єкт у _build/news_data/РРРР-ММ.json (місяць дати новини)
+і запустіть _build/build_articles.py. Необов'язкове поле time «ГГ:ХХ» упорядковує новини одного дня.
 """
-import json  # noqa: F401  (json потрібен через B.head)
+import json
+import os
 
 UPDATED = "2026-11-28"
 
-NEWS = [
-    {
-        "slug": "ovdp-17-lystopada-2026",
-        "tag": "ОВДП",
-        "title": "ОВДП 17 листопада: до 16,27% річних у гривні",
-        "desc": "Мінфін залучив на аукціоні 11,05 млрд грн в еквіваленті. Що це означає для тих, хто купує держоблігації.",
-        "date": "2026-11-18",
-        "what": """
-<p>17 листопада Міністерство фінансів провело черговий аукціон ОВДП і залучило до бюджету 11,05 млрд грн в еквіваленті. Середньозважена дохідність гривневих облігацій строком 1,2 року становила <span class="num">15,07%</span> річних, строком 2,3 року — <span class="num">16,27%</span>. Також Мінфін продав облігації в євро строком 1,5 року під <span class="num">3,05%</span> річних і залучив 157 млн євро. Аукціони відбуваються щовівторка.</p>""",
-        "means": """
-<ul>
-<li>Це дохідність первинного аукціону. Купуючи ОВДП через банк чи брокера, ви отримаєте трохи менше: посередник бере свою маржу або комісію.</li>
-<li>Дохід фізичних осіб від ОВДП не оподатковується ПДФО і військовим збором — на відміну від депозиту, з якого утримують 18% + 5%.</li>
-<li>Порівнюйте пропозиції за чистою дохідністю після податків і комісій, а також за строком: гроші в облігаціях «заморожені» до погашення або продаються з дисконтом.</li>
-</ul>""",
-        "sources": [("Мінфін — результати аукціонів ОВДП", "https://mof.gov.ua/uk/")],
-        "read": [("/statti/yak-kupyty-ovdp/", "Як купити ОВДП"), ("/statti/depozyt-chy-ovdp/", "Депозит чи ОВДП")],
-    },
-    {
-        "slug": "infliatsiia-zhovten-2026",
-        "tag": "Інфляція",
-        "title": "Інфляція в жовтні прискорилася до 11%",
-        "desc": "Держстат: за рік ціни зросли на 11,0%, за місяць — на 1,8%. Пальне подорожчало на 53,9% за рік.",
-        "date": "2026-11-10",
-        "what": """
-<p>За даними Держстату, у жовтні 2026 року річна інфляція прискорилася до <span class="num">11,0%</span> (у вересні — 10,0%). За місяць споживчі ціни зросли на 1,8%. Продукти й безалкогольні напої подорожчали за рік на 9,3%, пальне й мастила — на 53,9%. Базова інфляція, яка не враховує найбільш мінливих цін, зросла до 9,7% у річному вимірі. Національний банк наприкінці жовтня підвищив прогноз інфляції на 2026 рік до 12,5%.</p>""",
-        "means": """
-<ul>
-<li>Гроші «під матрацом» за рік втратили близько десятої частини купівельної спроможності.</li>
-<li>Оцінюйте депозит за <strong>реальною</strong> дохідністю: ставка мінус податки (23%) мінус інфляція. Наприклад, 14% річних після податків — це приблизно 10,8%, що вже нижче за поточну інфляцію.</li>
-<li>Перегляньте бюджет: якщо зросли витрати на пальне чи продукти, збільште й суму фінансової подушки.</li>
-</ul>""",
-        "sources": [("Держстат — індекси споживчих цін", "https://www.ukrstat.gov.ua/")],
-        "read": [("/statti/infliatsiia/", "Інфляція простими словами"), ("/kalkulyatory/depozyt/", "Калькулятор депозиту")],
-    },
-    {
-        "slug": "oblikova-stavka-16-5-do-17-grudnia",
-        "tag": "НБУ",
-        "title": "Облікова ставка 16,5%: наступне рішення НБУ — 17 грудня",
-        "desc": "З 30 жовтня облікова ставка — 16,5%. Що це означає для депозитів і кредитів до наступного засідання.",
-        "date": "2026-11-28",
-        "what": """
-<p>29 жовтня Національний банк утретє поспіль у 2026 році підвищив облікову ставку — з 16% до <span class="num">16,5%</span>; нове значення діє з 30 жовтня. Причини, які назвав регулятор, — посилення цінового тиску та погіршення інфляційних очікувань. За базовим прогнозом НБУ, ставка може залишатися на рівні 16,5% до II кварталу 2027 року. Наступне засідання правління з монетарної політики заплановане на <strong>17 грудня 2026 року</strong>.</p>""",
-        "means": """
-<ul>
-<li><strong>Депозити:</strong> банки зазвичай не поспішають знижувати ставки, поки облікова висока. Якщо відкриваєте вклад, зверніть увагу на строк і можливість дострокового розірвання.</li>
-<li><strong>Кредити:</strong> кредити з плаваючою ставкою можуть подорожчати. Перевірте, чи прив'язана ставка вашого кредиту до облікової чи UIRD.</li>
-<li>Прогноз НБУ — не обіцянка: його переглядають на кожному засіданні.</li>
-</ul>""",
-        "sources": [("НБУ — облікова ставка", "https://bank.gov.ua/ua/monetary")],
-        "read": [("/statti/oblikova-stavka/", "Облікова ставка НБУ"), ("/kalkulyatory/kredyt/", "Калькулятор кредиту")],
-    },
-]
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "news_data")
+INDEX_LIMIT = 60  # скільки новин показує /novyny/; решта — в архіві за місяцями
+MONTHS = ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень",
+          "Вересень", "Жовтень", "Листопад", "Грудень"]
+REQUIRED = ("slug", "tag", "title", "desc", "date", "what", "means", "sources", "read")
 
-NEWS.sort(key=lambda n: n["date"], reverse=True)
+
+def load_news():
+    """Новини — у _build/news_data/РРРР-ММ.json (за місяцем дати новини); кожна — об'єкт з полями REQUIRED."""
+    out, seen = [], set()
+    for fn in sorted(os.listdir(DATA_DIR)):
+        if not fn.endswith(".json"):
+            continue
+        for n in json.load(open(os.path.join(DATA_DIR, fn), encoding="utf-8")):
+            miss = [k for k in REQUIRED if not n.get(k)]
+            if miss:
+                raise SystemExit(f"news_data/{fn}: у новини {n.get('slug')!r} бракує полів {miss}")
+            if n["slug"] in seen:
+                raise SystemExit(f"news_data/{fn}: slug {n['slug']!r} повторюється")
+            if n["date"][:7] != fn[:7]:
+                raise SystemExit(f"news_data/{fn}: новина {n['slug']!r} має дату {n['date']} — не той місяць")
+            seen.add(n["slug"])
+            out.append(n)
+    out.sort(key=lambda n: (n["date"], n.get("time", ""), n["slug"]), reverse=True)
+    return out
+
+
+NEWS = load_news()
+
+
+def months():
+    """[(«РРРР-ММ», [новини])] від нового до старого."""
+    res = {}
+    for n in NEWS:
+        res.setdefault(n["date"][:7], []).append(n)
+    return sorted(res.items(), reverse=True)
+
+
+def month_name(ym):
+    y, m = ym.split("-")
+    return f"{MONTHS[int(m) - 1]} {y}"
+
 
 DISC = ("Новина має інформаційний і освітній характер і не є фінансовою чи інвестиційною порадою. "
         "Цифри — за даними першоджерел на дату публікації; перевіряйте актуальні умови перед рішенням.")
@@ -124,30 +113,40 @@ def build_item(B, n, others):
     B.write(f"novyny/{n['slug']}", out)
 
 
-def build_index(B):
-    url = _url(B)
-    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Новини TradFi8", "url": url,
-          "inLanguage": "uk",
-          "hasPart": [{"@type": "NewsArticle", "headline": n["title"], "url": _url(B, n), "datePublished": n["date"]}
-                      for n in NEWS]}
-    desc = "Фінансові новини України простими словами: НБУ, інфляція, ОВДП, депозити, податки — що сталося і що це означає для вас."
-    out = B.head("Новини — TradFi8", desc, url, ld, "website")
+def _cards(B, items):
+    return "\n".join(
+        f'<a class="card" data-tag="{B.esc(n["tag"])}" href="/novyny/{n["slug"]}/"><span class="tag">{B.esc(n["tag"])} · {B.fmt_date(n["date"])}</span>'
+        f'<h2 class="ct">{B.esc(n["title"])}</h2><p>{B.esc(n["desc"])}</p></a>' for n in items)
+
+
+def _archive_links(current=""):
+    links = [f'<a href="/novyny/arkhiv/{ym}/">{month_name(ym)}</a>' if ym != current else f"<strong>{month_name(ym)}</strong>"
+             for ym, _ in months()]
+    return '<p class="more"><strong>Архів:</strong> ' + " · ".join(links) + "</p>"
+
+
+def _list_page(B, path, url, title, h1, lead, crumbs, items, archive):
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": url,
+          "inLanguage": "uk", "dateModified": max(n.get("updated", n["date"]) for n in items),
+          "hasPart": [{"@type": "NewsArticle", "headline": n["title"], "url": _url(B, n), "datePublished": n["date"],
+                       "dateModified": n.get("updated", n["date"])} for n in items]}
+    desc = ("Фінансові новини України простими словами: НБУ, інфляція, ОВДП, депозити, податки — "
+            "що сталося і що це означає для вас.")
+    out = B.head(f"{title} — TradFi8", desc, url, ld, "website")
     tags = []
-    for n in NEWS:
+    for n in items:
         if n["tag"] not in tags:
             tags.append(n["tag"])
-    items = "\n".join(
-        f'<a class="card" data-tag="{B.esc(n["tag"])}" href="/novyny/{n["slug"]}/"><span class="tag">{B.esc(n["tag"])} · {B.fmt_date(n["date"])}</span>'
-        f'<h2 class="ct">{B.esc(n["title"])}</h2><p>{B.esc(n["desc"])}</p></a>' for n in NEWS)
     out += f"""<main>
 <div class="wrap">
-  <div class="crumbs"><a href="/">Головна</a> › Новини</div>
-  <header class="art"><h1>Новини.</h1><p class="lead">Що сталося з грошима в Україні — і що це означає для вас. Коротко, з посиланням на першоджерело. 3–5 новин щотижня.</p></header>
+  <div class="crumbs">{crumbs}</div>
+  <header class="art"><h1>{h1}</h1><p class="lead">{lead}</p></header>
   {B.chips(tags)}
   <div class="list">
-{items}
+{_cards(B, items)}
   <p id="empty" class="emptymsg" hidden>Новин за цією темою поки немає.</p>
   </div>
+  {archive}
   <p class="disc">{DISC}</p>
 </div>
 </main>
@@ -156,18 +155,31 @@ def build_index(B):
 </body>
 </html>
 """
-    B.write("novyny", out)
+    B.write(path, out)
+
+
+def build_index(B):
+    _list_page(B, "novyny", _url(B), "Новини", "Новини.",
+               "Що сталося з грошима в Україні — і що це означає для вас. Коротко, з посиланням на першоджерело. "
+               "Нові новини щодня.",
+               '<a href="/">Головна</a> › Новини', NEWS[:INDEX_LIMIT], _archive_links())
+    for ym, items in months():
+        _list_page(B, f"novyny/arkhiv/{ym}", f"{B.SITE}/novyny/arkhiv/{ym}/", f"Новини: {month_name(ym).lower()}",
+                   f"Новини: {month_name(ym).lower()}.", f"Усі новини TradFi8 за {month_name(ym).lower()} ({len(items)}).",
+                   f'<a href="/">Головна</a> › <a href="/novyny/">Новини</a> › {month_name(ym)}', items,
+                   _archive_links(ym))
 
 
 def build_all(B):
     for i, n in enumerate(NEWS):
-        others = [o for o in NEWS if o is not n][:3]
-        build_item(B, n, others)
+        near = NEWS[max(0, i - 2):i] + NEWS[i + 1:i + 4]  # сусідні за датою: 2 новіші й до 3 старіших
+        build_item(B, n, near[:3])
     build_index(B)
 
 
 def sitemap_urls(B):
     last = max(n.get("updated", n["date"]) for n in NEWS)
     urls = [(_url(B), "0.8", "daily", last)]
+    urls += [(f"{B.SITE}/novyny/arkhiv/{ym}/", "0.4", "weekly", max(n["date"] for n in items)) for ym, items in months()]
     urls += [(_url(B, n), "0.6", "monthly", n.get("updated", n["date"])) for n in NEWS]
     return urls
