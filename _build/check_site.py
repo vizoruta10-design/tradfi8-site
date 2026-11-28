@@ -3,6 +3,7 @@
 
 Код виходу 1, якщо є хоча б одна помилка. Кожна помилка — один рядок «файл: що не так».
 """
+import datetime
 import json
 import os
 import re
@@ -25,6 +26,28 @@ SECRET_PATTERNS = [
     (re.compile(r"\b\d{9,10}:[A-Za-z0-9_-]{35}\b"), "токен Telegram-бота"),
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "приватний ключ"),
 ]
+# Вимоги до статей /statti/<slug>/ (AGENTS.md, «Правила змін»). Слова рахуються в <article class="body">
+# цим скриптом: ≈700 слів за лічильником генератора дає тут ≥650, тому поріг 650.
+MIN_WORDS = 650
+MIN_INTERNAL_LINKS = 3
+# Борг: статті, створені до цих правил (25–28.11.2026). Для них правило не блокує CI, але й погіршити
+# не можна: слова й посилання не менші за записані, FAQ не зникає. Коли статтю доведено до вимог —
+# приберіть її звідси (скрипт підкаже рядком «БОРГ ЗАКРИТО»). Нових статей сюди не додавати.
+DEBT = {
+    "bank-zbankrutuvav-depozyt": {"links": 1, "faq": False},
+    "depozyt-chy-ovdp": {"faq": False},
+    "finansova-podushka": {"faq": False},
+    "infliatsiia": {"faq": False},
+    "keshbek-i-bonusy-bankiv": {"words": 176, "links": 0, "faq": False},
+    "oblikova-stavka": {"faq": False},
+    "odna-moneta-z-desiaty": {"words": 185, "links": 1, "faq": False},
+    "ovdp": {"faq": False},
+    "persha-investytsiia": {"words": 189, "links": 2, "faq": False},
+    "seed-fraza": {"words": 224, "links": 0, "faq": False},
+    "skladnyi-vidsotok": {"faq": False},
+    "viiskovyi-zbir-z-depozytu": {"links": 2},
+    "yak-ne-potrapyty-na-shakhraiv": {"words": 188, "links": 1, "faq": False},
+}
 TEXT_EXT = {".html", ".css", ".js", ".json", ".xml", ".txt", ".md", ".py", ".yml", ".yaml", ".svg"}
 
 
@@ -41,9 +64,24 @@ class Page(HTMLParser):
         self.in_ld = False
         self.ld_buf = ""
         self.h1 = 0
+        self.body_depth = 0  # усередині <article class="body">
+        self.in_script = False
+        self.body_words = 0
+        self.body_links = set()
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "article":
+            if self.body_depth or "body" in (a.get("class") or "").split():
+                self.body_depth += 1
+        elif tag in ("script", "style"):
+            self.in_script = True
+        elif tag == "a" and self.body_depth:
+            href = a.get("href") or ""
+            u = urlparse(href)
+            if (not u.scheme and not href.startswith(("#", "//", "mailto:", "tel:"))) or \
+                    u.netloc in ("tradfi8.com.ua", "www.tradfi8.com.ua"):
+                self.body_links.add(u.path.rstrip("/") or "/")
         if tag == "html":
             self.lang = a.get("lang")
         elif tag == "title":
@@ -63,6 +101,10 @@ class Page(HTMLParser):
                 self.links.append(a[attr])
 
     def handle_endtag(self, tag):
+        if tag == "article" and self.body_depth:
+            self.body_depth -= 1
+        elif tag in ("script", "style"):
+            self.in_script = False
         if tag == "title":
             self.in_title = False
         elif tag == "script" and self.in_ld:
@@ -74,6 +116,8 @@ class Page(HTMLParser):
             self.title += data
         if self.in_ld:
             self.ld_buf += data
+        elif self.body_depth and not self.in_script:
+            self.body_words += len(re.findall(r"[\w’'-]+", data))
 
 
 def site_files():
@@ -107,8 +151,87 @@ def target_exists(page_path, link):
     return os.path.isfile(full) or os.path.isfile(os.path.join(full, "index.html"))
 
 
+def ld_items(o):
+    """Усі об'єкти з @type у JSON-LD (з урахуванням @graph і вкладених)."""
+    if isinstance(o, dict):
+        if "@type" in o:
+            yield o
+        for v in o.values():
+            yield from ld_items(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from ld_items(v)
+
+
+def parse_date(value):
+    try:
+        return datetime.date.fromisoformat(str(value)[:10])
+    except ValueError:
+        return None
+
+
+def check_dates(rel, p, html, errors, visible):
+    """dateModified є, валідна, не раніше datePublished і не в майбутньому; за потреби — видима «оновлено …»."""
+    items = []
+    for raw in p.ld:
+        try:
+            items += [i for i in ld_items(json.loads(raw)) if i.get("@type") in ("Article", "NewsArticle", "BlogPosting")]
+        except ValueError:
+            pass  # помилку JSON-LD уже записано вище
+    if not items:
+        errors.append(f"{rel}: немає JSON-LD Article/NewsArticle")
+        return
+    a = items[0]
+    dp, dm = parse_date(a.get("datePublished", "")), parse_date(a.get("dateModified", ""))
+    if not dp:
+        errors.append(f"{rel}: datePublished відсутня або не у форматі РРРР-ММ-ДД")
+    if not dm:
+        errors.append(f"{rel}: dateModified відсутня або не у форматі РРРР-ММ-ДД")
+        return
+    if dp and dm < dp:
+        errors.append(f"{rel}: dateModified {dm} раніше за datePublished {dp}")
+    if dm > datetime.date.today() + datetime.timedelta(days=1):  # +1 день: CI в UTC, сайт за Києвом
+        errors.append(f"{rel}: dateModified {dm} у майбутньому")
+    if visible:
+        shown = re.search(r"оновлено\s+(\d{2})\.(\d{2})\.(\d{4})", html, re.I)
+        if not shown:
+            errors.append(f"{rel}: у статті не видно дати «оновлено ДД.ММ.РРРР»")
+        elif datetime.date(int(shown[3]), int(shown[2]), int(shown[1])) != dm:
+            errors.append(f"{rel}: видима дата «оновлено {shown[1]}.{shown[2]}.{shown[3]}» не збігається з dateModified {dm}")
+
+
+def check_article(rel, slug, p, errors, debt_notes):
+    """Довжина, внутрішні посилання, FAQ-розмітка. Статті з DEBT не блокують, але не можуть погіршитись."""
+    types = {i.get("@type") for raw in p.ld for i in _safe_items(raw)}
+    got = {"words": p.body_words, "links": len(p.body_links), "faq": "FAQPage" in types}
+    need = {"words": MIN_WORDS, "links": MIN_INTERNAL_LINKS, "faq": True}
+    what = {"words": "слів у тексті", "links": "внутрішніх посилань у тексті", "faq": "FAQ-розмітка (FAQPage)"}
+    debt = DEBT.get(slug, {})
+    show = lambda key, v: ("є" if v else "немає") if key == "faq" else v  # noqa: E731
+    for key in need:
+        ok = got[key] >= need[key]
+        if ok:
+            if key in debt:
+                debt_notes.append(f"БОРГ ЗАКРИТО {rel}: {what[key]} — {show(key, got[key])}; приберіть «{key}» для «{slug}» з DEBT")
+            continue
+        if key not in debt:
+            errors.append(f"{rel}: {what[key]} — {show(key, got[key])}, потрібно {'є' if key == 'faq' else f'щонайменше {need[key]}'}")
+        elif got[key] < debt[key]:
+            errors.append(f"{rel}: погіршилось — {what[key]} {got[key]}, було {debt[key]} (борг не можна збільшувати)")
+        else:
+            debt_notes.append(f"БОРГ {rel}: {what[key]} — {show(key, got[key])}, потрібно {show(key, need[key])}")
+
+
+def _safe_items(raw):
+    try:
+        return list(ld_items(json.loads(raw)))
+    except ValueError:
+        return []
+
+
 def main():
     errors = []
+    debt_notes = []
     pages = {}
     for path in site_files():
         rel = os.path.relpath(path, ROOT)
@@ -142,8 +265,13 @@ def main():
             except ValueError as e:
                 errors.append(f"{rel}: JSON-LD не читається ({e})")
         if rel.startswith("statti" + os.sep) and rel != os.path.join("statti", "index.html"):
-            if DISCLAIMER not in open(path, encoding="utf-8").read():
+            html = open(path, encoding="utf-8").read()
+            if DISCLAIMER not in html:
                 errors.append(f"{rel}: у статті немає дисклеймера «{DISCLAIMER} … порадою»")
+            check_dates(rel, p, html, errors, visible=True)
+            check_article(rel, os.path.basename(os.path.dirname(path)), p, errors, debt_notes)
+        if rel.startswith("novyny" + os.sep) and rel != os.path.join("novyny", "index.html"):
+            check_dates(rel, p, "", errors, visible=False)
         for link in p.links:
             if not target_exists(path, link):
                 errors.append(f"{rel}: бите посилання {link}")
@@ -160,9 +288,16 @@ def main():
     for u in sorted(page_urls - set(locs)):
         errors.append(f"sitemap.xml: сторінки {u} немає в sitemap")
 
+    for slug in DEBT:
+        if not os.path.isfile(os.path.join(ROOT, "statti", slug, "index.html")):
+            errors.append(f"_build/check_site.py: у DEBT є «{slug}», але такої статті немає — приберіть рядок")
+
+    for n in sorted(debt_notes):
+        print(n)
     for e in errors:
         print("ПОМИЛКА", e)
-    print(f"Перевірено {len(pages)} сторінок, адрес у sitemap {len(locs)}: помилок {len(errors)}")
+    print(f"Перевірено {len(pages)} сторінок, адрес у sitemap {len(locs)}: помилок {len(errors)}, "
+          f"записів боргу {sum(n.startswith('БОРГ ') for n in debt_notes)}")
     return 1 if errors else 0
 
 

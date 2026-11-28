@@ -15,9 +15,30 @@ from playwright.sync_api import sync_playwright
 
 VIEWPORTS = {"комп'ютер": (1280, 800), "телефон": (390, 844)}
 BAD_TEXT = ("NaN", "Infinity", "undefined")
-# Контрольні приклади калькуляторів: сторінка → (id поля, очікувані цифри при значеннях за замовчуванням).
-# 100 000 ₴ на 12 міс. під 15%, податок 23%, без капіталізації: 100000 × 0,15 × 0,77 = 11 550 ₴.
-CONTROL = {"/kalkulyatory/depozyt/": ("d_net", "11550")}
+# Контрольні приклади калькуляторів: сторінка → список (що ввести, {id поля: очікувані цифри}).
+# Порожнє «що ввести» — значення за замовчуванням. Цифри пораховано окремо від сайту (формули нижче).
+CONTROL = {
+    # 100 000 ₴ на 12 міс. під 15%, податок 23%, без капіталізації:
+    # дохід 15 000, податок 3 450, на руки 100000 × 0,15 × 0,77 = 11 550, разом 111 550.
+    "/kalkulyatory/depozyt/": [
+        ({}, {"d_gross": "15000", "d_taxsum": "3450", "d_net": "11550", "d_total": "111550"}),
+    ],
+    # Ануїтет 100 000 ₴ на 24 міс. під 30%: r = 0,025, платіж = S·r / (1 − (1+r)^−24) ≈ 5 591, разом ≈ 134 191.
+    # Без відсотків (0%): 100 000 / 24 ≈ 4 167 — перевіряє, що поле реагує на введення.
+    "/kalkulyatory/kredyt/": [
+        ({}, {"c_pay": "5591", "c_total": "134191", "c_over": "34191"}),
+        ({"c_rate": "0"}, {"c_pay": "4167", "c_total": "100000", "c_over": "0"}),
+    ],
+    # Витрати 20 000 × 6 міс. = 120 000; є 0, відкладаю 3 000/міс. → 40 міс.
+    "/kalkulyatory/podushka/": [
+        ({}, {"p_goal": "120000", "p_need": "120000", "p_time": "40"}),
+    ],
+    # 10 000 ₴ + 2 000 ₴/міс., 12% річних, 10 років, щомісячна капіталізація:
+    # FV = 10000·1,01^120 + 2000·(1,01^120 − 1)/0,01 ≈ 493 081; внесено 250 000; дохід ≈ 243 081; ×1,97.
+    "/kalkulyatory/skladnyi-vidsotok/": [
+        ({}, {"s_fv": "493081", "s_put": "250000", "s_gain": "243081", "s_x": "197"}),
+    ],
+}
 
 
 def sitemap_urls(base):
@@ -57,11 +78,14 @@ def check_page(browser, url, base, device, size):
                 if re.search(rf"\b{bad}\b", out):
                     problems.append(f"калькулятор показує «{bad}»")
         path = url[len(base):] or "/"
-        if path in CONTROL:
-            el_id, digits = CONTROL[path]
-            got = re.sub(r"\D", "", page.inner_text(f"#{el_id}"))
-            if got != digits:
-                problems.append(f"контрольний приклад: #{el_id} = {got or 'порожньо'}, очікується {digits}")
+        for inputs, expected in CONTROL.get(path, []) if device == "комп'ютер" else []:
+            for el_id, value in inputs.items():
+                page.fill(f"#{el_id}", value)  # fill() викликає подію input, як і введення людиною
+            label = ", ".join(f"{k}={v}" for k, v in inputs.items()) or "за замовчуванням"
+            for el_id, digits in expected.items():
+                got = re.sub(r"\D", "", page.inner_text(f"#{el_id}"))
+                if got != digits:
+                    problems.append(f"контрольний приклад ({label}): #{el_id} = {got or 'порожньо'}, очікується {digits}")
     except Exception as e:  # noqa: BLE001 — будь-який збій сторінки потрапляє у звіт
         problems.append(f"не вдалося відкрити: {e}".splitlines()[0])
     finally:
