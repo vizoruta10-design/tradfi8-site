@@ -1088,13 +1088,14 @@ def tag_clicks(text):
             return tag
         for prefix, name in TRACK_TARGETS:
             if href == prefix or href.startswith(prefix + "?") or href.startswith(prefix + "/"):
-                return tag[:-1] + f' data-track="{name}">'
+                # data-goatcounter-click — GoatCounter (count.js) сам рахує такі кліки як події «click-<name>».
+                return tag[:-1] + f' data-track="{name}" data-goatcounter-click="click-{name}">'
         return tag
     return re.sub(r'<a\b[^>]*\bhref="([^"]+)"[^>]*>', repl, text)
 
 
 # Сторінки довіри змінюються лише з «так» Руслана (pr_rules.py) — розмітку на них не додаємо автоматично.
-TRACK_SKIP = {"kontakty", "pro-redaktsiiu", "redaktsiina-polityka"}
+TRACK_SKIP = {"redaktsiina-polityka"}  # «Контакти» і «Про редакцію» — «так» Руслана 29.11.2026 (TRADFI8-62)
 
 
 def write(path, text):
