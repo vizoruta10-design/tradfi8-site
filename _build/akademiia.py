@@ -3,25 +3,42 @@
 Сторінки: /akademiia/ (усі курси), /akademiia/<курс>/ (програма, прогрес, сертифікат), /akademiia/<курс>/<урок>/.
 Прогрес і результати тестів зберігаються лише в браузері (localStorage) — без реєстрації, cookie й трекерів.
 Викликається з build_articles.py:  akademiia.build_all(B), де B — модуль build_articles.
-Щоб додати урок — допишіть словник у akademiia_lessons.LESSONS і запустіть _build/build_articles.py.
+Курси — у COURSES; уроки курсу 1 — akademiia_lessons.py, курсу 2 — akademiia_kurs2.py. Після змін запустіть _build/build_articles.py.
 """
 import json
 
-from akademiia_lessons import LESSONS
+import akademiia_kurs2
+import akademiia_lessons
 
-UPDATED = "2026-11-28"
-PUBLISHED = "2026-11-28"
+UPDATED = "2026-11-29"
 
-COURSE = {
-    "slug": "osnovy",
-    "name": "Основи фінансової грамотності",
-    "lead": "10 коротких уроків: від фінансових цілей і бюджету до депозитів, ОВДП, інвестицій і захисту від шахраїв. "
-            "Після кожного уроку — тест із 3 питань, наприкінці — сертифікат.",
-    "level": "Для початківців",
-}
+COURSES = [
+    {
+        "slug": "osnovy",
+        "name": "Основи фінансової грамотності",
+        "lead": "10 коротких уроків: від фінансових цілей і бюджету до депозитів, ОВДП, інвестицій і захисту від шахраїв. "
+                "Після кожного уроку — тест із 3 питань, наприкінці — сертифікат.",
+        "level": "Для початківців",
+        "title": "Курс «Основи фінансової грамотності» — безкоштовно, 10 уроків — TradFi8",
+        "desc": "Безкоштовний онлайн-курс фінансової грамотності з нуля: цілі, облік, бюджет 50/30/20, подушка, борги, інфляція, депозити, ОВДП, інвестиції, безпека.",
+        "lessons": akademiia_lessons.LESSONS,
+        "updated": "2026-11-28",
+    },
+    {
+        "slug": "depozyt-ovdp-aktsii",
+        "name": "Депозит, ОВДП чи акції",
+        "lead": "8 уроків про інструменти для українця: депозити, гривневі й валютні ОВДП, акції, фонди, валюта й золото — "
+                "з податками, ризиками й прикладами розрахунку. Наприкінці — ваш перший портфель і сертифікат.",
+        "level": "Після курсу «Основи»",
+        "title": "Курс «Депозит, ОВДП чи акції» — безкоштовно, 8 уроків — TradFi8",
+        "desc": "Безкоштовний курс: як порівняти депозит, ОВДП, акції й фонди — дохідність після податків, ризики, валюта, перший портфель. Тести й сертифікат.",
+        "lessons": akademiia_kurs2.LESSONS,
+        "updated": "2026-11-29",
+    },
+]
+LESSONS = [l for c in COURSES for l in c["lessons"]]  # усі уроки (для підсумку збірки)
 
 SOON = [
-    ("Депозит, ОВДП чи акції", "Інструменти для українця: дохідність, податки, ризики й гарантії."),
     ("Крипта без казино", "Що таке криптовалюта, які в неї ризики і як не втратити гроші."),
     ("Гроші для дітей і батьків", "Кишенькові, перші заощадження й ігри про гроші для всієї родини."),
     ("Перший бізнес і ФОП", "Групи єдиного податку, рахунок ФОП, облік і податковий календар."),
@@ -66,17 +83,17 @@ STYLE = """<style>
 KEY = "tf8-akad-"
 
 
-def _course_url(B):
-    return f"{B.SITE}/akademiia/{COURSE['slug']}/"
+def _course_url(B, c):
+    return f"{B.SITE}/akademiia/{c['slug']}/"
 
 
-def _course_ld(B):
-    return {"@type": "Course", "@id": _course_url(B) + "#course", "name": COURSE["name"], "description": COURSE["lead"],
-            "url": _course_url(B), "inLanguage": "uk", "isAccessibleForFree": True, "educationalLevel": "Beginner",
+def _course_ld(B, c):
+    return {"@type": "Course", "@id": _course_url(B, c) + "#course", "name": c["name"], "description": c["lead"],
+            "url": _course_url(B, c), "inLanguage": "uk", "isAccessibleForFree": True, "educationalLevel": "Beginner",
             "provider": {"@type": "Organization", "name": "TradFi8", "sameAs": B.SITE + "/"},
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH", "category": "Free"},
             "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT1H"},
-            "syllabusSections": [{"@type": "Syllabus", "name": l["title"], "description": l["desc"]} for l in LESSONS]}
+            "syllabusSections": [{"@type": "Syllabus", "name": l["title"], "description": l["desc"]} for l in c["lessons"]]}
 
 
 def _crumbs(B, items):
@@ -106,19 +123,22 @@ def build_hub(B):
     url = f"{B.SITE}/akademiia/"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": "Академія TradFi8", "url": url, "inLanguage": "uk", "dateModified": UPDATED,
-         "hasPart": [{"@id": _course_url(B) + "#course"}]},
-        _course_ld(B),
+         "hasPart": [{"@id": _course_url(B, c) + "#course"} for c in COURSES]},
+        *[_course_ld(B, c) for c in COURSES],
         _crumbs(B, [("Головна", B.SITE + "/"), ("Академія", url)])]}
     soon = "\n".join(f'<div class="card soon"><span class="tag">Скоро</span><h2 class="ct">{B.esc(n)}</h2><p>{B.esc(d)}</p></div>'
                      for n, d in SOON)
+    cards = "\n".join(
+        f'    <a class="card" href="/akademiia/{c["slug"]}/"><span class="tag">Курс {n} · {len(c["lessons"])} уроків · безкоштовно</span>\n'
+        f'      <h2 class="ct">{B.esc(c["name"])}</h2><p>{B.esc(c["lead"])}</p>\n'
+        f'      <div class="akprog" aria-hidden="true"><i data-prog="{c["slug"]}" data-n="{len(c["lessons"])}"></i></div></a>'
+        for n, c in enumerate(COURSES, 1))
     inner = f"""  <div class="crumbs"><a href="/">Головна</a> › Академія</div>
   <header class="art"><h1>Академія TradFi8.</h1>
     <p class="lead">Безкоштовні курси з фінансової грамотності українською. Короткі уроки, тести й сертифікат. Без реєстрації: прогрес зберігається у вашому браузері.</p>
     <p class="meta">Оновлено {B.fmt_date(UPDATED)}</p></header>
   <div class="list">
-    <a class="card" href="/akademiia/{COURSE['slug']}/"><span class="tag">Курс 1 · {len(LESSONS)} уроків · безкоштовно</span>
-      <h2 class="ct">{B.esc(COURSE['name'])}</h2><p>{B.esc(COURSE['lead'])}</p>
-      <div class="akprog" aria-hidden="true"><i data-prog="{COURSE['slug']}"></i></div></a>
+{cards}
 {soon}
   </div>
   <div class="box"><h3>Як навчатися</h3><ul>
@@ -130,7 +150,7 @@ def build_hub(B):
     js = """<script>
 (function(){try{[].forEach.call(document.querySelectorAll('[data-prog]'),function(el){
 var d=JSON.parse(localStorage.getItem('""" + KEY + """'+el.getAttribute('data-prog'))||'{}');
-el.style.width=Math.round(Object.keys(d).length/""" + str(len(LESSONS)) + """*100)+'%';});}catch(e){}})();
+el.style.width=Math.round(Object.keys(d).length/(+el.getAttribute('data-n'))*100)+'%';});}catch(e){}})();
 </script>"""
     _page(B, "akademiia", "Академія TradFi8 — безкоштовні курси з фінансової грамотності",
           "Безкоштовні онлайн-курси з фінансової грамотності українською: бюджет, подушка, борги, депозити, ОВДП, інвестиції, безпека. Тести й сертифікат.",
@@ -138,34 +158,34 @@ el.style.width=Math.round(Object.keys(d).length/""" + str(len(LESSONS)) + """*10
 
 
 # ---------- /akademiia/osnovy/ ----------
-def build_course(B):
-    url = _course_url(B)
+def build_course(B, c):
+    url = _course_url(B, c)
     ld = {"@context": "https://schema.org", "@graph": [
-        _course_ld(B),
-        _crumbs(B, [("Головна", B.SITE + "/"), ("Академія", B.SITE + "/akademiia/"), (COURSE["name"], url)])]}
+        _course_ld(B, c),
+        _crumbs(B, [("Головна", B.SITE + "/"), ("Академія", B.SITE + "/akademiia/"), (c["name"], url)])]}
     items = "\n".join(
-        f'    <li data-l="{l["slug"]}"><a href="/akademiia/{COURSE["slug"]}/{l["slug"]}/"><span>{B.esc(l["title"])}'
-        f'<small>{l["minutes"]} хв · {B.esc(l["desc"])}</small></span></a></li>' for l in LESSONS)
-    inner = f"""  <div class="crumbs noprint"><a href="/">Головна</a> › <a href="/akademiia/">Академія</a> › {B.esc(COURSE['name'])}</div>
-  <header class="art"><span class="tag">{COURSE['level']} · {len(LESSONS)} уроків · безкоштовно</span>
-    <h1>{B.esc(COURSE['name'])}</h1>
-    <p class="lead">{B.esc(COURSE['lead'])}</p>
-    <p class="meta">Оновлено {B.fmt_date(UPDATED)}</p></header>
+        f'    <li data-l="{l["slug"]}"><a href="/akademiia/{c["slug"]}/{l["slug"]}/"><span>{B.esc(l["title"])}'
+        f'<small>{l["minutes"]} хв · {B.esc(l["desc"])}</small></span></a></li>' for l in c["lessons"])
+    inner = f"""  <div class="crumbs noprint"><a href="/">Головна</a> › <a href="/akademiia/">Академія</a> › {B.esc(c['name'])}</div>
+  <header class="art"><span class="tag">{c['level']} · {len(c["lessons"])} уроків · безкоштовно</span>
+    <h1>{B.esc(c['name'])}</h1>
+    <p class="lead">{B.esc(c['lead'])}</p>
+    <p class="meta">Оновлено {B.fmt_date(c['updated'])}</p></header>
   <div class="noprint">
-  <p id="pt">Пройдено 0 з {len(LESSONS)} уроків</p>
+  <p id="pt">Пройдено 0 з {len(c["lessons"])} уроків</p>
   <div class="akprog" aria-hidden="true"><i id="pb"></i></div>
   <ol class="lessons">
 {items}
   </ol>
-  <div class="cta"><a class="btn" id="go" href="/akademiia/{COURSE['slug']}/{LESSONS[0]['slug']}/">Почати курс</a></div>
+  <div class="cta"><a class="btn" id="go" href="/akademiia/{c['slug']}/{c["lessons"][0]['slug']}/">Почати курс</a></div>
   <div class="box" id="getcert" hidden><h3>Курс пройдено! 🎉</h3><p>Введіть ім'я для сертифіката і натисніть «Надрукувати» — у вікні друку можна обрати «Зберегти як PDF».</p>
     <div class="namef"><input id="nm" type="text" maxlength="60" aria-label="Ваше ім'я" placeholder="Ім'я та прізвище"><button class="btn" id="pr" type="button">Надрукувати сертифікат</button></div></div>
   </div>
   <div class="cert" id="cert"><p class="tag">TradFi8 · Академія</p><p class="big">Сертифікат</p>
     <p>засвідчує, що</p><p class="big" id="cn">—</p><p>успішно пройшов(-ла) безкоштовний курс</p>
-    <p class="big">«{B.esc(COURSE['name'])}»</p><p>{len(LESSONS)} уроків і {len(LESSONS)} тестів · <span id="cd"></span></p><p class="note">tradfi8.com.ua/akademiia/</p></div>"""
+    <p class="big">«{B.esc(c['name'])}»</p><p>{len(c["lessons"])} уроків і {len(c["lessons"])} тестів · <span id="cd"></span></p><p class="note">tradfi8.com.ua/akademiia/</p></div>"""
     js = """<script>
-(function(){var K='""" + KEY + COURSE["slug"] + """',N=""" + str(len(LESSONS)) + """,d={};try{d=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+(function(){var K='""" + KEY + c["slug"] + """',N=""" + str(len(c["lessons"])) + """,d={};try{d=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 var n=0,next=null;[].forEach.call(document.querySelectorAll('[data-l]'),function(li){if(d[li.getAttribute('data-l')]){li.classList.add('done');n++}else if(!next){next=li.querySelector('a').getAttribute('href')}});
 document.getElementById('pt').textContent='Пройдено '+n+' з '+N+' уроків';document.getElementById('pb').style.width=Math.round(n/N*100)+'%';
 var go=document.getElementById('go');if(n>0&&next){go.textContent='Продовжити курс';go.href=next}if(n>=N){go.style.display='none';document.getElementById('getcert').hidden=false}
@@ -173,9 +193,7 @@ document.getElementById('pr').addEventListener('click',function(){var v=document
 document.getElementById('cn').textContent=v;document.getElementById('cd').textContent=new Date().toLocaleDateString('uk-UA');
 document.getElementById('cert').classList.add('on');window.print()});})();
 </script>"""
-    _page(B, f"akademiia/{COURSE['slug']}", f"Курс «{COURSE['name']}» — безкоштовно, 10 уроків — TradFi8",
-          "Безкоштовний онлайн-курс фінансової грамотності з нуля: цілі, облік, бюджет 50/30/20, подушка, борги, інфляція, депозити, ОВДП, інвестиції, безпека.",
-          ld, inner, js)
+    _page(B, f"akademiia/{c['slug']}", c["title"], c["desc"], ld, inner, js)
 
 
 # ---------- уроки ----------
@@ -190,45 +208,45 @@ else{r.textContent='Правильно '+ok+' з '+sets.length+'. Перечит
 </script>"""
 
 
-def quiz_html(B, l):
+def quiz_html(B, c, l):
     sets = []
     for i, (q, opts, ans, why) in enumerate(l["quiz"]):
         name = f"q{i}"
         labels = "".join(f'<label><input type="radio" name="{name}" value="{j}">{B.esc(o)}</label>' for j, o in enumerate(opts))
         sets.append(f'<fieldset data-a="{ans}" data-e="{B.esc(why)}"><legend>{i + 1}. {B.esc(q)}</legend>{labels}'
                     f'<p class="why" hidden></p></fieldset>')
-    return (f'<form class="quiz noprint" id="quiz" data-k="{KEY}{COURSE["slug"]}" data-l="{l["slug"]}">'
+    return (f'<form class="quiz noprint" id="quiz" data-k="{KEY}{c["slug"]}" data-l="{l["slug"]}">'
             f'<h2>Перевірте себе</h2><p class="note">3 питання. Урок зараховано, коли всі відповіді правильні.</p>'
             + "".join(sets) + '<button class="btn" type="submit">Перевірити</button><p class="qres" id="qres" aria-live="polite"></p></form>')
 
 
-def build_lesson(B, i, l):
-    path = f"akademiia/{COURSE['slug']}/{l['slug']}"
+def build_lesson(B, c, i, l):
+    path = f"akademiia/{c['slug']}/{l['slug']}"
     url = f"{B.SITE}/{path}/"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "LearningResource", "name": l["title"], "description": l["desc"], "url": url, "inLanguage": "uk",
          "learningResourceType": "Lesson", "educationalLevel": "Beginner", "isAccessibleForFree": True,
-         "timeRequired": f"PT{l['minutes']}M", "position": i + 1, "datePublished": PUBLISHED, "dateModified": UPDATED,
-         "isPartOf": {"@id": _course_url(B) + "#course"},
+         "timeRequired": f"PT{l['minutes']}M", "position": i + 1, "datePublished": c.get("published", c["updated"]), "dateModified": c["updated"],
+         "isPartOf": {"@id": _course_url(B, c) + "#course"},
          "author": {"@type": "Organization", "name": "Редакція TradFi8", "url": B.SITE + "/pro-redaktsiiu/"}},
-        _crumbs(B, [("Головна", B.SITE + "/"), ("Академія", B.SITE + "/akademiia/"), (COURSE["name"], _course_url(B)), (l["title"], url)])]}
+        _crumbs(B, [("Головна", B.SITE + "/"), ("Академія", B.SITE + "/akademiia/"), (c["name"], _course_url(B, c)), (l["title"], url)])]}
     keys = "".join(f"<li>{B.esc(k)}</li>" for k in l["keys"])
     links = " · ".join(f'<a href="{u}">{B.esc(t)}</a>' for u, t in l["links"])
-    prev_a = (f'<a class="btn light" href="/akademiia/{COURSE["slug"]}/{LESSONS[i - 1]["slug"]}/">← Урок {i}</a>'
-              if i else f'<a class="btn light" href="/akademiia/{COURSE["slug"]}/">← До програми</a>')
-    next_a = (f'<a class="btn" href="/akademiia/{COURSE["slug"]}/{LESSONS[i + 1]["slug"]}/">Урок {i + 2} →</a>'
-              if i + 1 < len(LESSONS) else f'<a class="btn" href="/akademiia/{COURSE["slug"]}/">Отримати сертифікат →</a>')
-    inner = f"""  <div class="crumbs"><a href="/">Головна</a> › <a href="/akademiia/">Академія</a> › <a href="/akademiia/{COURSE['slug']}/">{B.esc(COURSE['name'])}</a> › Урок {i + 1}</div>
-  <header class="art"><span class="tag">Урок {i + 1} з {len(LESSONS)}</span>
+    prev_a = (f'<a class="btn light" href="/akademiia/{c["slug"]}/{c["lessons"][i - 1]["slug"]}/">← Урок {i}</a>'
+              if i else f'<a class="btn light" href="/akademiia/{c["slug"]}/">← До програми</a>')
+    next_a = (f'<a class="btn" href="/akademiia/{c["slug"]}/{c["lessons"][i + 1]["slug"]}/">Урок {i + 2} →</a>'
+              if i + 1 < len(c["lessons"]) else f'<a class="btn" href="/akademiia/{c["slug"]}/">Отримати сертифікат →</a>')
+    inner = f"""  <div class="crumbs"><a href="/">Головна</a> › <a href="/akademiia/">Академія</a> › <a href="/akademiia/{c['slug']}/">{B.esc(c['name'])}</a> › Урок {i + 1}</div>
+  <header class="art"><span class="tag">Урок {i + 1} з {len(c["lessons"])}</span>
     <h1>{B.esc(l['title'])}</h1>
     <p class="lead">{B.esc(l['desc'])}</p>
-    <p class="meta">{l['minutes']} хв з тестом · оновлено {B.fmt_date(UPDATED)}</p>
-    <div class="akprog" aria-hidden="true"><i style="width:{round((i + 1) / len(LESSONS) * 100)}%"></i></div></header>
+    <p class="meta">{l['minutes']} хв з тестом · оновлено {B.fmt_date(c['updated'])}</p>
+    <div class="akprog" aria-hidden="true"><i style="width:{round((i + 1) / len(c["lessons"]) * 100)}%"></i></div></header>
   <article class="body">
 {l['body'].strip()}
   </article>
   <section class="keys"><h2>Головне з уроку</h2><ul>{keys}</ul></section>
-  {quiz_html(B, l)}
+  {quiz_html(B, c, l)}
   <p class="relline"><b>Поглибити тему:</b> {links}</p>
   <div class="lnav">{prev_a}{next_a}</div>
   {B.BYLINE}"""
@@ -236,21 +254,25 @@ def build_lesson(B, i, l):
 
 
 def sitemap_urls(B):
-    urls = [(f"{B.SITE}/akademiia/", "0.9", "weekly", UPDATED), (_course_url(B), "0.9", "weekly", UPDATED)]
-    urls += [(f"{_course_url(B)}{l['slug']}/", "0.7", "monthly", UPDATED) for l in LESSONS]
+    urls = [(f"{B.SITE}/akademiia/", "0.9", "weekly", UPDATED)]
+    for c in COURSES:
+        urls.append((_course_url(B, c), "0.9", "weekly", c["updated"]))
+        urls += [(f"{_course_url(B, c)}{l['slug']}/", "0.7", "monthly", c["updated"]) for l in c["lessons"]]
     return urls
 
 
 def build_all(B):
-    slugs = [l["slug"] for l in LESSONS]
-    if len(slugs) != len(set(slugs)):
-        raise SystemExit("akademiia_lessons: slug уроку повторюється")
-    for l in LESSONS:
-        for q, opts, ans, _ in l["quiz"]:
-            if not 0 <= ans < len(opts):
-                raise SystemExit(f"akademiia_lessons: у тесті уроку {l['slug']!r} неправильний номер відповіді: {q!r}")
+    for c in COURSES:
+        slugs = [l["slug"] for l in c["lessons"]]
+        if len(slugs) != len(set(slugs)):
+            raise SystemExit(f"Академія, курс {c['slug']!r}: slug уроку повторюється")
+        for l in c["lessons"]:
+            for q, opts, ans, _ in l["quiz"]:
+                if not 0 <= ans < len(opts):
+                    raise SystemExit(f"Академія, урок {l['slug']!r}: неправильний номер відповіді в тесті: {q!r}")
     build_hub(B)
-    build_course(B)
-    for i, l in enumerate(LESSONS):
-        build_lesson(B, i, l)
-    json.dumps(_course_ld(B))  # перевірка, що розмітка серіалізується
+    for c in COURSES:
+        build_course(B, c)
+        for i, l in enumerate(c["lessons"]):
+            build_lesson(B, c, i, l)
+        json.dumps(_course_ld(B, c))  # перевірка, що розмітка серіалізується
