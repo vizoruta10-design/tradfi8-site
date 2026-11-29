@@ -17,6 +17,7 @@ from articles_q1 import NEW_ARTICLES  # noqa: E402
 import pages_q1  # noqa: E402
 import news  # noqa: E402
 import akademiia  # noqa: E402
+import hra  # noqa: E402
 
 SITE = "https://tradfi8.com.ua"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -989,12 +990,12 @@ def fmt_date(d):
 
 NAV = """<nav class="nav"><div class="in">
   <a class="logo" href="/">Trad<b>Fi</b>8</a>
-  <div class="links"><a href="/novyny/">Новини</a><a href="/statti/">Статті</a><a href="/kalkulyatory/">Калькулятори</a><a class="hide-xs" href="/video/">Відео</a><a class="hide-xs" href="/zapytaty/">Питання</a><a class="hide-m" href="/#products">Курси й гайди</a></div>
+  <div class="links"><a href="/novyny/">Новини</a><a href="/statti/">Статті</a><a href="/kalkulyatory/">Калькулятори</a><a class="hide-xs" href="/hra/">Гра</a><a class="hide-xs" href="/video/">Відео</a><a class="hide-xs" href="/zapytaty/">Питання</a><a class="hide-m" href="/#products">Курси й гайди</a></div>
 </div></nav>"""
 
 FOOTER = """<footer><div class="in">
 Матеріали TradFi8 мають освітній характер і не є фінансовою чи інвестиційною порадою.<br>
-© 2026 TradFi8 · <a href="/">Головна</a> · <a href="/novyny/">Новини</a> · <a href="/statti/">Статті</a> · <a href="/kalkulyatory/">Калькулятори</a> · <a href="/video/">Відео</a> · <a href="/zapytaty/">Запитай Богдана</a><br>
+© 2026 TradFi8 · <a href="/">Головна</a> · <a href="/novyny/">Новини</a> · <a href="/statti/">Статті</a> · <a href="/kalkulyatory/">Калькулятори</a> · <a href="/hra/">Гра</a> · <a href="/video/">Відео</a> · <a href="/zapytaty/">Запитай Богдана</a><br>
 Ми в соцмережах: <a href="https://youtube.com/@TradFi8" rel="noopener">YouTube</a> · <a href="https://t.me/tradfi8" rel="noopener">Telegram</a> · <a href="https://instagram.com/tradfi8" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61594823204643" rel="noopener">Facebook</a> · <a href="https://x.com/TradFi8" rel="noopener">X</a> · <a href="https://www.linkedin.com/company/tradfi8" rel="noopener">LinkedIn</a><br>
 <a href="/pro-redaktsiiu/">Про редакцію</a> · <a href="/redaktsiina-polityka/">Редакційна політика</a> · <a href="/kontakty/">Контакти</a>
 </div></footer>"""
@@ -1426,6 +1427,7 @@ def build_sitemap():
             (SITE + "/kalkulyatory/", "0.8", "monthly", pages_q1.UPDATED), (SITE + "/video/", "0.7", "weekly", UPDATED),
             (SITE + "/zapytaty/", "0.8", "weekly", FAQ_UPDATED)]
     urls += [(f"{SITE}/{u}", "0.8" if u.startswith("kalk") else "0.5", "monthly", pages_q1.UPDATED) for u in pages_q1.EXTRA_URLS]
+    urls += hra.sitemap_urls(sys.modules[__name__])
     urls += news.sitemap_urls(sys.modules[__name__])
     urls += akademiia.sitemap_urls(sys.modules[__name__])
     urls += [(f"{SITE}/statti/{a['slug']}/", "0.8", "weekly", a.get("updated", UPDATED)) for a in ARTICLES]
@@ -1444,6 +1446,7 @@ if __name__ == "__main__":
     build_video()
     pages_q1.build_all(sys.modules[__name__])  # окремі калькулятори + /kalkulyatory/ + сторінки довіри
     build_faq()
+    hra.build(sys.modules[__name__])  # гра «Фінансова свобода» /hra/ (TRADFI8-144)
     news.build_all(sys.modules[__name__])  # /novyny/ (TRADFI8-112)
     akademiia.build_all(sys.modules[__name__])  # /akademiia/ (TRADFI8-146)
     build_sitemap()
