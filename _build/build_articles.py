@@ -9,6 +9,7 @@
 import html
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -1067,7 +1068,37 @@ def related(i):
     return out[:3]
 
 
+# Розмітка кліків (беклог п. 6): зовнішні посилання на канали TradFi8 отримують data-track,
+# щоб після підключення лічильника без cookie рахувати переходи. Сторінку не змінює візуально.
+TRACK_TARGETS = (
+    ("https://t.me/tradfi8", "tg-channel"),
+    ("https://t.me/Ruslan_K8", "tg-ruslan"),
+    ("https://youtube.com/@TradFi8", "youtube"),
+    ("https://instagram.com/tradfi8", "instagram"),
+    ("https://www.facebook.com/profile.php?id=61594823204643", "facebook"),
+    ("https://x.com/TradFi8", "x"),
+)
+
+
+def tag_clicks(text):
+    def repl(m):
+        tag, href = m.group(0), m.group(1)
+        if "data-track=" in tag:
+            return tag
+        for prefix, name in TRACK_TARGETS:
+            if href == prefix or href.startswith(prefix + "?") or href.startswith(prefix + "/"):
+                return tag[:-1] + f' data-track="{name}">'
+        return tag
+    return re.sub(r'<a\b[^>]*\bhref="([^"]+)"[^>]*>', repl, text)
+
+
+# Сторінки довіри змінюються лише з «так» Руслана (pr_rules.py) — розмітку на них не додаємо автоматично.
+TRACK_SKIP = {"kontakty", "pro-redaktsiiu", "redaktsiina-polityka"}
+
+
 def write(path, text):
+    if path.strip("/") not in TRACK_SKIP:
+        text = tag_clicks(text)
     d = os.path.join(ROOT, path)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
