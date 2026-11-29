@@ -38,7 +38,6 @@ DEBT = {
     "depozyt-chy-ovdp": {"faq": False},
     "finansova-podushka": {"faq": False},
     "infliatsiia": {"faq": False},
-    "keshbek-i-bonusy-bankiv": {"words": 176, "links": 0, "faq": False},
     "oblikova-stavka": {"faq": False},
     "ovdp": {"faq": False},
     "skladnyi-vidsotok": {"faq": False},
