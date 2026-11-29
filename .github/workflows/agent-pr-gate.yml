@@ -1,6 +1,7 @@
 # Шлюз злиття: простий код, без ШІ. Зливає PR у main, лише коли все зелене.
 # Зливає лише з міткою review-ok від агента-рецензента (Multica). Зміна, що потребує «так» Руслана
 # (_build/pr_rules.py) → ще й мітка ruslan-ok. PR з .github/workflows/ зливають вручну.
+# Конфлікт з main → не зливає, коментар «як виправити».
 # Кожен коміт після першого — спроба виправлення; після 3 невдалих спроб шлюз закриває PR.
 name: Agent PR gate
 
@@ -180,10 +181,32 @@ jobs:
             exit 1
           fi
 
-          say "✅ Перевірки зелені, рецензент погодив. Зливаю.
+          # Конфлікт з main: GitHub не злиє, а коментар «Зливаю» вводив в оману (PR #18, ретро 2026-11-29).
+          # mergeable рахується у фоні: UNKNOWN → чекаємо до 1 хв.
+          mg=UNKNOWN
+          for _ in $(seq 1 6); do
+            mg=$(gh pr view "$PR" --json mergeable --jq .mergeable)
+            [ "$mg" != "UNKNOWN" ] && break
+            sleep 10
+          done
+          if [ "$mg" = "CONFLICTING" ]; then
+            say "🔀 Перевірки зелені, рецензент погодив, але PR конфліктує з \`main\` — не зливаю.
+          Як виправити (process/improvements.md): перебазувати гілку на свіжий \`main\`, конфлікт розв'язувати лише у вихідних
+          файлах (\`_build/\`, \`index.html\`), згенерований HTML узяти з \`main\` і перезібрати \`python3 -I _build/build_articles.py\`.
 
           $reasons"
-          gh pr merge "$PR" --squash --match-head-commit "$HEAD_SHA"
+            exit 1
+          fi
+
+          if ! gh pr merge "$PR" --squash --match-head-commit "$HEAD_SHA"; then
+            say "❌ Перевірки зелені, рецензент погодив, але GitHub не прийняв злиття (стан: \`$mg\`). Деталі — у запуску шлюзу.
+
+          $reasons"
+            exit 1
+          fi
+          say "✅ Перевірки зелені, рецензент погодив. Злито.
+
+          $reasons"
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$HEAD_REF" >/dev/null 2>&1 || true
 
           # Злиття через GITHUB_TOKEN не запускає інших workflow: запускаємо CI на main і Site check самі.
