@@ -76,7 +76,7 @@ STYLE = """<style>
 .namef{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .namef input{font:inherit;font-size:17px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;min-width:240px;flex:1}
 .namef .btn{border:0;cursor:pointer;font:inherit;font-size:17px}
-.soon{opacity:.75}
+.soon{border-style:dashed}
 @media print{.nav,footer,.noprint,.crumbs,header.art{display:none!important}.cert.on{display:block;border-color:#000;margin:0}}
 </style>"""
 
