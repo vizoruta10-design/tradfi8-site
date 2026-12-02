@@ -10,6 +10,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Статті TradFi8" href="/feed.xml">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TradFi8">
 <meta property="og:locale" content="uk_UA">
@@ -95,6 +97,7 @@
     cur=c.getAttribute('data-f'); chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')}); apply();
   })});
   if(q)q.addEventListener('input',apply);
+  var u=new URLSearchParams(location.search).get('q'); if(q&&u){q.value=u;apply();}
 })();
 </script>
 </body>

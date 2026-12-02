@@ -1,0 +1,20 @@
+{
+  "name": "TradFi8 — гроші простими словами",
+  "short_name": "TradFi8",
+  "description": "Фінансова грамотність українською: статті, калькулятори, Академія.",
+  "lang": "uk",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbfbfd",
+  "theme_color": "#fbfbfd",
+  "icons": [
+    {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ],
+  "shortcuts": [
+    {"name": "Калькулятори", "url": "/kalkulyatory/"},
+    {"name": "Статті", "url": "/statti/"},
+    {"name": "Словник", "url": "/slovnyk/"}
+  ]
+}

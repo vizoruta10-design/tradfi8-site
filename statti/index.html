@@ -10,6 +10,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Статті TradFi8" href="/feed.xml">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TradFi8">
 <meta property="og:locale" content="uk_UA">
@@ -31,7 +33,8 @@
 <main>
 <div class="wrap">
   <div class="crumbs"><a href="/">Головна</a> › Статті</div>
-  <header class="art"><h1>Статті.</h1><p class="lead">Гроші простими словами — українською. 19 матеріалів, нові щотижня.</p></header>
+  <header class="art"><h1>Статті.</h1><p class="lead">Гроші простими словами — українською. 19 матеріалів, нові щотижня.</p>
+  <p class="relline">Новачок? <a href="/pochatok/">Почніть тут</a> · <a href="/slovnyk/">Словник термінів</a> · <a href="/feed.xml">RSS</a></p></header>
   <label class="search"><span class="sr">Пошук статей</span><input id="q" type="search" placeholder="Пошук: депозит, шахраї, інфляція…" autocomplete="off"></label>
   <div class="chips" role="group" aria-label="Категорії"><button class="chip" type="button" data-f="" aria-pressed="true">Усі</button><button class="chip" type="button" data-f="Депозити" aria-pressed="false">Депозити</button><button class="chip" type="button" data-f="Облігації" aria-pressed="false">Облігації</button><button class="chip" type="button" data-f="Кредити" aria-pressed="false">Кредити</button><button class="chip" type="button" data-f="Бюджет" aria-pressed="false">Бюджет</button><button class="chip" type="button" data-f="Інвестиції" aria-pressed="false">Інвестиції</button><button class="chip" type="button" data-f="Крипто" aria-pressed="false">Крипто</button><button class="chip" type="button" data-f="Економіка" aria-pressed="false">Економіка</button><button class="chip" type="button" data-f="Заощадження" aria-pressed="false">Заощадження</button><button class="chip" type="button" data-f="Банки" aria-pressed="false">Банки</button><button class="chip" type="button" data-f="Безпека" aria-pressed="false">Безпека</button></div>
   <div class="list">
@@ -80,6 +83,7 @@
     cur=c.getAttribute('data-f'); chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')}); apply();
   })});
   if(q)q.addEventListener('input',apply);
+  var u=new URLSearchParams(location.search).get('q'); if(q&&u){q.value=u;apply();}
 })();
 </script>
 </body>
