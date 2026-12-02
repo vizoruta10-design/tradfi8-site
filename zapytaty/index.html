@@ -10,6 +10,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Статті TradFi8" href="/feed.xml">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TradFi8">
 <meta property="og:locale" content="uk_UA">
@@ -31,7 +33,8 @@
 <main>
 <div class="wrap">
   <div class="crumbs"><a href="/">Головна</a> › Запитай Богдана</div>
-  <header class="art"><h1>Запитай Богдана.</h1><p class="lead">Богдан — помічник TradFi8. Тут короткі відповіді на питання, які нам ставлять найчастіше. Знайдіть своє або оберіть тему.</p></header>
+  <header class="art"><h1>Запитай Богдана.</h1><p class="lead">Богдан — помічник TradFi8. Тут короткі відповіді на питання, які нам ставлять найчастіше. Знайдіть своє або оберіть тему.</p>
+  <p class="relline">Шукаєте значення слова? <a href="/slovnyk/">Словник термінів</a> · З чого почати — <a href="/pochatok/">маршрут для новачка</a></p></header>
   <label class="search"><span class="sr">Пошук питань</span><input id="q" type="search" placeholder="Пошук: податок, подушка, шахраї…" autocomplete="off"></label>
   <div class="chips" role="group" aria-label="Категорії"><button class="chip" type="button" data-f="" aria-pressed="true">Усі</button><button class="chip" type="button" data-f="Депозити" aria-pressed="false">Депозити</button><button class="chip" type="button" data-f="ОВДП" aria-pressed="false">ОВДП</button><button class="chip" type="button" data-f="Бюджет" aria-pressed="false">Бюджет</button><button class="chip" type="button" data-f="Кредити" aria-pressed="false">Кредити</button><button class="chip" type="button" data-f="Інвестиції" aria-pressed="false">Інвестиції</button><button class="chip" type="button" data-f="Крипто" aria-pressed="false">Крипто</button><button class="chip" type="button" data-f="Безпека" aria-pressed="false">Безпека</button></div>
   <div class="list faq">
@@ -85,6 +88,7 @@
     cur=c.getAttribute('data-f'); chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')}); apply();
   })});
   if(q)q.addEventListener('input',apply);
+  var u=new URLSearchParams(location.search).get('q'); if(q&&u){q.value=u;apply();}
 })();
 </script>
 </body>

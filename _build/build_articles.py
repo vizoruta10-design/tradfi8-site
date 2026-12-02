@@ -18,6 +18,8 @@ import pages_q1  # noqa: E402
 import news  # noqa: E402
 import akademiia  # noqa: E402
 import hra  # noqa: E402
+import dovidnyk  # noqa: E402  /slovnyk/, /pochatok/ (TRADFI8-255)
+from urllib.parse import quote  # noqa: E402
 
 SITE = "https://tradfi8.com.ua"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1044,11 +1046,19 @@ FILTER_JS = """<script>
     cur=c.getAttribute('data-f'); chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')}); apply();
   })});
   if(q)q.addEventListener('input',apply);
+  var u=new URLSearchParams(location.search).get('q'); if(q&&u){q.value=u;apply();}
 })();
 </script>"""
 
 
+# Сторінки довіри змінюються лише з «так» Руслана (pr_rules.py): нові теги в <head> на них не додаємо.
+TRUST_PATHS = ("/pro-redaktsiiu/", "/redaktsiina-polityka/", "/kontakty/")
+HEAD_EXTRA = ('<link rel="alternate" type="application/rss+xml" title="Статті TradFi8" href="/feed.xml">\n'
+              '<link rel="manifest" href="/site.webmanifest">\n')
+
+
 def head(title, desc, url, ld, og_type="article"):
+    extra = "" if url.endswith(TRUST_PATHS) else HEAD_EXTRA
     return f"""<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -1061,7 +1071,7 @@ def head(title, desc, url, ld, og_type="article"):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="{og_type}">
+{extra}<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="TradFi8">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:url" content="{url}">
@@ -1132,6 +1142,35 @@ def write(path, text):
         f.write(text)
 
 
+def toc(body):
+    """Зміст статті: id для кожного <h2> у тексті й список посилань. Лише якщо розділів 3+."""
+    heads = re.findall(r"<h2>(.*?)</h2>", body)
+    if len(heads) < 3:
+        return body, ""
+    n = iter(range(1, len(heads) + 1))
+    body = re.sub(r"<h2>", lambda m: f'<h2 id="r{next(n)}">', body)
+    items = "".join(f'<li><a href="#r{i}">{re.sub(r"<[^>]+>", "", h)}</a></li>' for i, h in enumerate(heads, 1))
+    return body, f'<nav class="toc" aria-label="Зміст статті"><b>Зміст</b><ol>{items}</ol></nav>'
+
+
+SHARE_JS = """<script>
+(function(){var b=document.querySelector('.share button');if(!b||!navigator.clipboard)return;
+b.hidden=false;b.addEventListener('click',function(){navigator.clipboard.writeText(location.href).then(function(){b.textContent='Скопійовано ✓'})});})();
+</script>"""
+
+
+def share(url, title):
+    """Кнопки «Поділитися» без сторонніх скриптів і cookie. Кліки рахує GoatCounter (share-*)."""
+    u, t = quote(url, safe=""), quote(title, safe="")
+    links = (("Telegram", f"https://t.me/share/url?url={u}&amp;text={t}", "tg"),
+             ("Facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}", "fb"),
+             ("X", f"https://x.com/intent/tweet?url={u}&amp;text={t}", "x"),
+             ("Viber", f"viber://forward?text={t}%20{u}", "viber"))
+    a = "".join(f'<a href="{h}" rel="noopener" target="_blank" data-goatcounter-click="share-{k}">{n}</a>' for n, h, k in links)
+    return (f'<div class="share"><span>Поділитися:</span>{a}'
+            f'<button type="button" hidden data-goatcounter-click="share-copy">Копіювати посилання</button></div>')
+
+
 def build_article(a, others):
     url = f"{SITE}/statti/{a['slug']}/"
     ld = {
@@ -1156,6 +1195,7 @@ def build_article(a, others):
     cta_href, cta_text = a.get("cta", ("/statti/", "Усі статті"))
     disc = f'<p class="disc">{DISC_INVEST}</p>' if a.get("disc") else \
         '<p class="disc">Матеріал має освітній характер і не є фінансовою порадою.</p>'
+    body, contents = toc(a['body'].strip())
     out = head(f"{a['title']} — TradFi8", a.get("seo_desc", a["desc"]), url, ld)
     out += f"""<main>
 <div class="wrap">
@@ -1166,10 +1206,12 @@ def build_article(a, others):
     <p class="lead">{esc(a['desc'])}</p>
     <p class="meta">{a['minutes']} хв читання · {fmt_date(a['date'])} · оновлено {fmt_date(a.get('updated', UPDATED))}</p>
   </header>
+  {contents}
   <article class="body">
-{a['body'].strip()}
+{body}
   </article>
   {faq}
+  {share(url, a['title'])}
   {tg_cta(a['body'])}
   {BYLINE}
   <div class="cta"><a class="btn" href="{cta_href}">{cta_text}</a><a class="btn light" href="/video/">Відео TradFi8</a></div>
@@ -1177,9 +1219,10 @@ def build_article(a, others):
 </div>
 <section class="more"><h2>Читайте також</h2><div class="cards">
 {''.join(card(o) for o in others)}
-</div></section>
+</div><p class="relline">Незнайомий термін? <a href="/slovnyk/">Словник</a> · Новачок? <a href="/pochatok/">Почніть тут</a></p></section>
 </main>
 {FOOTER}
+{SHARE_JS}
 </body>
 </html>
 """
@@ -1210,7 +1253,8 @@ def build_index():
     out += f"""<main>
 <div class="wrap">
   <div class="crumbs"><a href="/">Головна</a> › Статті</div>
-  <header class="art"><h1>Статті.</h1><p class="lead">Гроші простими словами — українською. {len(ARTICLES)} матеріалів, нові щотижня.</p></header>
+  <header class="art"><h1>Статті.</h1><p class="lead">Гроші простими словами — українською. {len(ARTICLES)} матеріалів, нові щотижня.</p>
+  <p class="relline">Новачок? <a href="/pochatok/">Почніть тут</a> · <a href="/slovnyk/">Словник термінів</a> · <a href="/feed.xml">RSS</a></p></header>
   <label class="search"><span class="sr">Пошук статей</span><input id="q" type="search" placeholder="Пошук: депозит, шахраї, інфляція…" autocomplete="off"></label>
   {chips(tags)}
   <div class="list">
@@ -1425,7 +1469,8 @@ def build_faq():
     out += f"""<main>
 <div class="wrap">
   <div class="crumbs"><a href="/">Головна</a> › Запитай Богдана</div>
-  <header class="art"><h1>Запитай Богдана.</h1><p class="lead">Богдан — помічник TradFi8. Тут короткі відповіді на питання, які нам ставлять найчастіше. Знайдіть своє або оберіть тему.</p></header>
+  <header class="art"><h1>Запитай Богдана.</h1><p class="lead">Богдан — помічник TradFi8. Тут короткі відповіді на питання, які нам ставлять найчастіше. Знайдіть своє або оберіть тему.</p>
+  <p class="relline">Шукаєте значення слова? <a href="/slovnyk/">Словник термінів</a> · З чого почати — <a href="/pochatok/">маршрут для новачка</a></p></header>
   <label class="search"><span class="sr">Пошук питань</span><input id="q" type="search" placeholder="Пошук: податок, подушка, шахраї…" autocomplete="off"></label>
   {chips(tags)}
   <div class="list faq">
@@ -1448,6 +1493,41 @@ def build_faq():
     write("zapytaty", out)
 
 
+def build_feed():
+    """RSS 2.0 зі статтями (20 найновіших): для Feedly, Telegram-ботів і агрегаторів (TRADFI8-255)."""
+    import datetime
+    from email.utils import format_datetime
+
+    def rfc(d):
+        return format_datetime(datetime.datetime.fromisoformat(d + "T09:00:00+02:00"))
+
+    items = sorted(ARTICLES, key=lambda a: (a.get("updated", a["date"]), a["date"]), reverse=True)[:20]
+    body = "\n".join(
+        f"""  <item>
+    <title>{esc(a['title'])}</title>
+    <link>{SITE}/statti/{a['slug']}/</link>
+    <guid isPermaLink="true">{SITE}/statti/{a['slug']}/</guid>
+    <pubDate>{rfc(a['date'])}</pubDate>
+    <category>{esc(a['tag'])}</category>
+    <description>{esc(a.get('seo_desc', a['desc']))}</description>
+  </item>""" for a in items)
+    last = max(a.get("updated", a["date"]) for a in ARTICLES)
+    with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
+        f.write(f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>TradFi8 — статті про гроші простими словами</title>
+  <link>{SITE}/statti/</link>
+  <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
+  <language>uk</language>
+  <lastBuildDate>{rfc(last)}</lastBuildDate>
+{body}
+</channel>
+</rss>
+""")
+
+
 def build_sitemap():
     last = max([UPDATED] + [a.get("updated", UPDATED) for a in ARTICLES])
     urls = [(SITE + "/", "1.0", "daily", UPDATED), (SITE + "/statti/", "0.9", "daily", last),
@@ -1457,6 +1537,7 @@ def build_sitemap():
     urls += hra.sitemap_urls(sys.modules[__name__])
     urls += news.sitemap_urls(sys.modules[__name__])
     urls += akademiia.sitemap_urls(sys.modules[__name__])
+    urls += dovidnyk.sitemap_urls(sys.modules[__name__])
     urls += [(f"{SITE}/statti/{a['slug']}/", "0.8", "weekly", a.get("updated", UPDATED)) for a in ARTICLES]
     body = "\n".join(
         f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{lm}</lastmod>\n    <changefreq>{c}</changefreq>\n    <priority>{p}</priority>\n  </url>"
@@ -1476,5 +1557,7 @@ if __name__ == "__main__":
     hra.build(sys.modules[__name__])  # гра «Фінансова свобода» /hra/ (TRADFI8-144)
     news.build_all(sys.modules[__name__])  # /novyny/ (TRADFI8-112)
     akademiia.build_all(sys.modules[__name__])  # /akademiia/ (TRADFI8-146)
+    dovidnyk.build_all(sys.modules[__name__])  # /slovnyk/, /pochatok/ (TRADFI8-255)
+    build_feed()
     build_sitemap()
     print(f"Готово: {len(ARTICLES)} статей, /statti/, /video/ ({len(VIDEOS)}), /kalkulyatory/, /zapytaty/ ({len(FAQ)}), /novyny/ ({len(news.NEWS)}), /akademiia/ ({len(akademiia.LESSONS)} уроків), sitemap.xml")
