@@ -264,7 +264,14 @@ def main():
             if DISCLAIMER not in html:
                 errors.append(f"{rel}: у статті немає дисклеймера «{DISCLAIMER} … порадою»")
             check_dates(rel, p, html, errors, visible=True)
+            n = html.count('class="tgcta"')
+            if n != 1:
+                errors.append(f"{rel}: блок «Telegram TradFi8» (tgcta) має бути рівно один, зараз {n}")
             check_article(rel, os.path.basename(os.path.dirname(path)), p, errors, debt_notes)
+        if rel.startswith("kalkulyatory" + os.sep) and rel != os.path.join("kalkulyatory", "index.html"):
+            n = open(path, encoding="utf-8").read().count('class="tgcta"')
+            if n != 1:
+                errors.append(f"{rel}: блок «Telegram TradFi8» (tgcta) має бути рівно один, зараз {n}")
         if rel.startswith("novyny" + os.sep) and rel != os.path.join("novyny", "index.html"):
             check_dates(rel, p, "", errors, visible=False)
         for link in p.links:

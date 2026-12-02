@@ -1018,6 +1018,16 @@ FOOTER = """<footer><div class="in">
 BYLINE = ('<p class="byline">Підготувала <a href="/pro-redaktsiiu/">Редакція TradFi8</a> · автор — доктор філософії з економіки · '
           '<a href="/redaktsiina-polityka/">як ми перевіряємо факти</a></p>')
 
+# Заклик у Telegram наприкінці кожної статті й калькулятора (TRADFI8-242, ідея 1 з TRADFI8-225).
+# data-track додає tag_clicks() під час write(). Не дублюємо, якщо в тілі сторінки вже є такий блок.
+TG_CTA = ('<p class="tgcta">✈️ Огляд ринку щоранку й обговорення — у Telegram TradFi8 → '
+          '<a href="https://t.me/tradfi8" rel="noopener">t.me/tradfi8</a></p>')
+
+
+def tg_cta(body):
+    return "" if 'class="tgcta"' in body else TG_CTA
+
+
 FILTER_JS = """<script>
 (function(){
   var q=document.getElementById('q'), chips=[].slice.call(document.querySelectorAll('.chip')),
@@ -1160,6 +1170,7 @@ def build_article(a, others):
 {a['body'].strip()}
   </article>
   {faq}
+  {tg_cta(a['body'])}
   {BYLINE}
   <div class="cta"><a class="btn" href="{cta_href}">{cta_text}</a><a class="btn light" href="/video/">Відео TradFi8</a></div>
   {disc}

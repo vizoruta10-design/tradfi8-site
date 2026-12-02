@@ -304,6 +304,7 @@ def build_calc_page(B, c):
   {faq_html(B, c['faq'])}
   <p class="relline"><b>Читайте також:</b> {rel}</p>
   <p class="relline"><b>Інші калькулятори:</b> {others}</p>
+  {B.tg_cta(c['body'])}
   {B.BYLINE}
   <p class="disc">Розрахунки приблизні й мають освітній характер. Це не фінансова порада й не пропозиція банку. Точні умови дивіться в договорі.</p>
 </div>
