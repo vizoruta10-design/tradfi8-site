@@ -10,6 +10,8 @@
   var CRISIS_RATE = 0.45;        // «швидкий кредит», коли бракує грошей: 45 % на рік
   var CHILD_COST = 2500;
   var MAX_MONTHS = 240;
+  var INFLATION = 0.05;          // раз на рік: ціни +5 %, зарплата й оренда індексуються
+  var MAX_DTI = 0.5;             // банк не дає кредит, якщо всі платежі > 50 % доходу
 
   var PROFS = [
     {id: 'teacher', name: 'Вчитель', icon: '📚', salary: 16000, cash: 15000,
@@ -87,6 +89,21 @@
     ['Ремонт у ванній після сусідів зверху', 'Сусіди обіцяють компенсувати колись потім.', 11000],
     ['День народження дитини друзів', 'Подарунок і свято.', 2500]
   ];
+  // Що покриває страховка (майно й здоров'я): гравець платить лише франшизу 20 %.
+  var INSURED = {'Зламалася пральна машина': 1, 'Лікування зубів': 1, 'Ремонт у ванній після сусідів зверху': 1};
+
+  var BADGES = [
+    ['asset', '🏁', 'Перший актив', 'Купити перший актив'],
+    ['cushion', '🛟', 'Подушка', 'Тримати на депозиті 3 місячні витрати'],
+    ['debtfree', '🕊️', 'Без боргів', 'Закрити всі кредити'],
+    ['score', '⭐', 'Відмінна історія', 'Кредитний рейтинг 800+'],
+    ['lever', '🏗️', 'Розумний борг', 'Купити актив у кредит, який окупає платіж'],
+    ['antifraud', '🛡️', 'Шахраям — ні', 'Двічі розпізнати шахраїв'],
+    ['nope', '🧘', 'Сила волі', 'П’ять разів відмовитися від спокус'],
+    ['million', '💎', 'Мільйонер', 'Чистий капітал 1 000 000 ₴'],
+    ['fast', '🚀', 'Швидка свобода', 'Перемогти за 5 років або швидше'],
+    ['clean', '✨', 'Без швидких кредитів', 'Перемогти, жодного разу не взявши швидкий кредит']
+  ];
 
   // ---------- Випадковість (з насінням, щоб можна було перевіряти) ----------
   function rng(seed) {
@@ -120,6 +137,34 @@
   function unsecured(s) {
     return s.loans.reduce(function (t, l) { return t + (l.secured ? 0 : l.balance); }, 0);
   }
+  // ---------- Кредитний рейтинг і банк (умовна шкала 300–900) ----------
+  function scoreAdd(s, d) { s.score = Math.max(300, Math.min(900, s.score + d)); }
+  function scoreLabel(x) { return x >= 800 ? 'відмінний' : x >= 700 ? 'добрий' : x >= 600 ? 'середній' : 'низький'; }
+  function bizRate(s) { return s.score >= 800 ? 0.16 : s.score >= 700 ? 0.2 : s.score >= 600 ? 0.26 : 0; }
+  function cashRate(s) { var r = bizRate(s); return r ? r + 0.06 : 0; }
+  function payment(amount, rate, months) {
+    var r = rate / 12, pay = r ? amount * r / (1 - Math.pow(1 + r, -months)) : amount / months;
+    return Math.ceil(pay / 50) * 50;
+  }
+  function dtiRoom(s) {                         // скільки ще можна платити за кредитами на місяць
+    if (s.jobless > 0) return 0;
+    return Math.max(0, Math.floor((s.salary + passive(s)) * MAX_DTI - loanPay(s)));
+  }
+  function maxCashLoan(s) {
+    var r = cashRate(s), room = dtiRoom(s);
+    if (!r || room < 500) return 0;
+    var m = r / 12, amt = room * (1 - Math.pow(1 + m, -24)) / m;
+    return Math.max(0, Math.min(Math.floor(amt / 1000) * 1000, s.salary * 10));
+  }
+  function takeLoan(s, amt) {
+    amt = Math.floor(amt / 1000) * 1000;
+    if (amt < 1000 || amt > maxCashLoan(s)) return false;
+    addLoan(s, 'Кредит готівкою', amt, cashRate(s), 24, false);
+    s.cash += amt; s.borrowed++;
+    log(s, 'узяли кредит готівкою ' + fmt(amt) + ' під ' + Math.round(cashRate(s) * 100) + '%');
+    return true;
+  }
+
   function fundValue(s) { return Math.round(s.fundUnits * s.fundPrice); }
   function netWorth(s) {
     var w = s.cash + s.deposit + fundValue(s);
@@ -130,8 +175,7 @@
   }
 
   function addLoan(s, name, amount, rate, months, secured) {
-    var r = rate / 12, pay = r ? amount * r / (1 - Math.pow(1 + r, -months)) : amount / months;
-    s.loans.push({name: name, balance: amount, rate: rate, payment: Math.ceil(pay / 50) * 50, secured: !!secured});
+    s.loans.push({name: name, balance: amount, rate: rate, payment: payment(amount, rate, months), secured: !!secured});
   }
   function log(s, t) { s.log.unshift('Міс. ' + s.month + ': ' + t); if (s.log.length > 30) s.log.pop(); }
 
@@ -147,7 +191,8 @@
     var need = Math.ceil(-s.cash / 1000) * 1000;
     addLoan(s, 'Швидкий кредит', need, CRISIS_RATE, 24, false);
     s.cash += need;
-    s.crisisLoans++;
+    s.crisisLoans++; s.crisisThisMonth = true;
+    scoreAdd(s, -70);
     log(s, 'не вистачило грошей — узяли швидкий кредит ' + fmt(need));
     if (unsecured(s) > Math.max(150000, s.salary * 10)) s.over = 'lose';
   }
@@ -157,6 +202,7 @@
     var p = passive(s), e = expenses(s);
     if (p >= e && e > 0) { s.over = 'win'; log(s, 'пасивний дохід покрив усі витрати — фінансова свобода!'); }
     else if (s.month >= MAX_MONTHS) s.over = 'time';
+    checkBadges(s);
   }
 
   function newGame(profId, seed) {
@@ -165,12 +211,15 @@
       prof: p.id, profName: p.name, salary: p.salary, cash: p.cash, exp: {}, kids: 0,
       loans: p.loans.map(function (l) { return {name: l.name, balance: l.balance, rate: l.rate, payment: l.payment, secured: /Іпотека|авто/.test(l.name)}; }),
       assets: [], deposit: 0, fundUnits: 0, fundPrice: 1000, jobless: 0, month: 0,
-      card: null, over: null, log: [], crisisLoans: 0, frauds: 0, said_no: 0,
+      card: null, over: null, log: [], crisisLoans: 0, frauds: 0, said_no: 0, antifraud: 0,
+      score: p.loans.some(function (l) { return l.rate >= 0.4; }) ? 620 : 650, borrowed: 0, lever: 0,
+      insured: false, lent: [], hist: [], badges: {}, hadLoans: p.loans.length > 0,
       seed: (seed === undefined ? Math.floor(Math.random() * 1e9) : seed)
     };
     for (var k in p.exp) s.exp[k] = p.exp[k];
     s.rnd = rng(s.seed);
     s.startExp = expenses(s);
+    s.hist.push(netWorth(s));
     return s;
   }
 
@@ -178,6 +227,7 @@
   function nextMonth(s) {
     if (s.over || s.card) return s.card;
     s.month++;
+    s.crisisThisMonth = false;
     var inc = salaryNow(s) + passive(s), out = expenses(s);
     s.cash += inc - out;
     if (s.jobless > 0) s.jobless--;
@@ -187,21 +237,61 @@
       l.balance = Math.max(0, Math.round(l.balance - (l.payment - interest)));
     });
     var closed = s.loans.filter(function (l) { return l.balance <= 0; });
-    closed.forEach(function (l) { log(s, 'кредит «' + l.name + '» виплачено'); });
+    closed.forEach(function (l) { log(s, 'кредит «' + l.name + '» виплачено'); scoreAdd(s, 10); });
     s.loans = s.loans.filter(function (l) { return l.balance > 0; });
     s.assets.forEach(function (a) { a.vacant = false; });
     // ринок акцій: невеликий ріст у середньому, але з коливаннями
     var g = (s.rnd() + s.rnd() + s.rnd() - 1.5) * 0.08;
     s.fundPrice = Math.max(200, Math.round(s.fundPrice * (1 + 0.007 + g)));
+    // борги друзів
+    s.lent = s.lent.filter(function (d) {
+      if (d.due > s.month) return true;
+      if (d.back) { s.cash += d.amt; log(s, 'друг повернув борг ' + fmt(d.amt)); }
+      else log(s, 'друг так і не повернув ' + fmt(d.amt));
+      return false;
+    });
     cover(s);
+    if (!s.crisisThisMonth) scoreAdd(s, 2);
+    s.hist.push(netWorth(s));
+    checkBadges(s);
     checkEnd(s);
     if (s.over) return null;
-    s.card = drawCard(s);
+    s.card = s.month % 12 === 0 ? yearCard(s) : drawCard(s);
     return s.card;
   }
 
+  // Раз на рік: інфляція, індексація й підсумок року.
+  function yearCard(s) {
+    var y = s.month / 12, before = baseExp(s), was = s.hist[Math.max(0, s.hist.length - 13)], now = netWorth(s);
+    return {cat: 'Підсумок року ' + y, kind: 'year', title: 'Минув ' + y + '-й рік',
+      text: 'Чистий капітал: ' + fmt(now) + ' (' + (now >= was ? '+' : '') + fmt(now - was) + ' за рік). Кредитний рейтинг: ' + s.score + ' (' + scoreLabel(s.score) + '). ' +
+            'Ціни за рік зросли на ' + Math.round(INFLATION * 100) + '%: щомісячні витрати стануть більшими приблизно на ' + fmt(before * INFLATION) +
+            '. Зарплату й оренду нерухомості теж проіндексують, а дохід бізнесу, ОВДП і платежі за кредитами не зміняться.',
+      lesson: 'Інфляція тихо з’їдає гроші, що лежать без руху. Нерухомість і бізнес частково захищають від неї, а фіксований платіж за кредитом з роками «легшає».',
+      opts: [opt('Далі', function (st) {
+        for (var k in st.exp) if (k !== 'Страховка') st.exp[k] = round(st.exp[k] * (1 + INFLATION), 100);
+        if (st.salary) st.salary = round(st.salary * (1 + INFLATION), 500);
+        st.assets.forEach(function (a) { if (a.type === 'realty') a.income = round(a.income * (1 + INFLATION), 50); });
+        log(st, 'інфляція +' + Math.round(INFLATION * 100) + '%, індексація зарплати й оренди');
+      })]};
+  }
+
+  function checkBadges(s) {
+    var b = s.badges, e = expenses(s);
+    if (s.assets.length || s.fundUnits) b.asset = 1;
+    if (s.deposit >= e * 3) b.cushion = 1;
+    if (s.hadLoans && !s.loans.length) b.debtfree = 1;
+    if (s.score >= 800) b.score = 1;
+    if (s.lever) b.lever = 1;
+    if (s.antifraud >= 2) b.antifraud = 1;
+    if (s.said_no >= 5) b.nope = 1;
+    if (netWorth(s) >= 1000000) b.million = 1;
+    if (s.over === 'win' && s.month <= 60) b.fast = 1;
+    if (s.over === 'win' && !s.crisisLoans) b.clean = 1;
+  }
+
   var WEIGHTS = [['small', 34], ['big', 12], ['fund', 6], ['bond', 5], ['doodad', 13], ['tempt', 9],
-                 ['life', 9], ['market', 7], ['risk', 4], ['fraud', 4]];
+                 ['life', 9], ['market', 7], ['risk', 4], ['fraud', 4], ['refi', 4], ['insure', 3], ['friend', 3]];
 
   function drawCard(s) {
     for (var tries = 0; tries < 30; tries++) {
@@ -216,12 +306,12 @@
   }
 
   // cost — скільки готівки потрібно для варіанта; доступність перевіряється в момент вибору.
-  function opt(label, fn, cost) { return {label: label, fn: fn, cost: cost || 0}; }
-  function canPick(s, o) { return s.cash >= o.cost; }
+  function opt(label, fn, cost, ok) { return {label: label, fn: fn, cost: cost || 0, ok: ok}; }
+  function canPick(s, o) { return s.cash >= o.cost && (!o.ok || o.ok(s)); }
 
-  function buyDeal(d) {
+  function buyDeal(d, own) {
     return function (s) {
-      s.cash -= d.cost;
+      s.cash -= own === undefined ? d.cost : own;
       s.assets.push({id: d.id, type: d.type, name: d.name, cost: d.cost, income: d.income,
                      value: d.value || 0, debt: d.debt || 0, risky: !!d.risky});
       log(s, 'купили «' + d.name + '» (+' + fmt(d.income) + '/міс)');
@@ -259,9 +349,11 @@
     doodad: function (s) {
       var d = pick(s, DOODADS), k = Math.min(2, Math.max(0.6, s.salary / 25000));
       d = [d[0], d[1], round(d[2] * k, 500)];
-      return {cat: 'Неочікувані витрати', kind: 'bad', title: d[0], text: d[1] + ' Сума: ' + fmt(d[2]) + '.',
-        lesson: 'Такі витрати трапляються щороку. Подушка на 3–6 місяців витрат робить їх просто неприємністю, а не кредитом.',
-        opts: [opt('Заплатити ' + fmt(d[2]), function (st) { st.cash -= d[2]; log(st, d[0].toLowerCase() + ': −' + fmt(d[2])); cover(st); })]};
+      var ins = s.insured && INSURED[d[0]], pay = ins ? round(d[2] * 0.2, 100) : d[2];
+      return {cat: 'Неочікувані витрати', kind: 'bad', title: d[0],
+        text: d[1] + ' Сума: ' + fmt(d[2]) + '.' + (ins ? ' Страховка покриває все, крім франшизи 20%: ви платите ' + fmt(pay) + '.' : ''),
+        lesson: ins ? 'Страховка не робить багатшим, але не дає великій витраті зруйнувати бюджет.' : 'Такі витрати трапляються щороку. Подушка на 3–6 місяців витрат робить їх просто неприємністю, а не кредитом.',
+        opts: [opt('Заплатити ' + fmt(pay), function (st) { st.cash -= pay; log(st, d[0].toLowerCase() + ': −' + fmt(pay) + (ins ? ' (страховка)' : '')); cover(st); })]};
     },
     tempt: function (s) {
       var list = [
@@ -367,23 +459,72 @@
           text: 'Ввічливий голос каже, що з вашої картки намагаються списати гроші, і просить назвати код із SMS.',
           lesson: 'Справжній банк ніколи не просить коди, паролі чи CVV. Покладіть слухавку й передзвоніть за номером на картці.',
           opts: [opt('Назвати код', function (st) { var l = Math.round(st.cash * 0.6); st.cash -= l; st.frauds++; log(st, 'шахраї списали ' + fmt(l)); }),
-                 opt('Покласти слухавку й передзвонити в банк', function (st) { log(st, 'розпізнали шахраїв'); })]};
+                 opt('Покласти слухавку й передзвонити в банк', function (st) { st.antifraud++; log(st, 'розпізнали шахраїв'); })]};
       }
       return {cat: 'Шахраї', kind: 'fraud', title: 'Платформа «3% на день»',
         text: 'Знайомий у месенджері хвалиться: інвестплатформа платить 3% щодня, «гарантовано». Пропонує вкласти половину заощаджень.',
         lesson: '«Гарантований» високий дохід — головна ознака піраміди. Перевіряйте ліцензію регулятора.',
         opts: [opt('Вкласти половину', function (st) { var l = Math.round(st.cash * 0.5); st.cash -= l; st.frauds++; log(st, 'піраміда забрала ' + fmt(l)); }),
-               opt('Відмовитися', function (st) { log(st, 'не повелися на піраміду'); })]};
+               opt('Відмовитися', function (st) { st.antifraud++; log(st, 'не повелися на піраміду'); })]};
+    },
+    refi: function (s) {
+      var r = bizRate(s), old = s.loans.filter(function (l) { return r && l.rate >= 0.3 && l.rate > r + 0.05; });
+      if (!old.length) return null;
+      var bal = old.reduce(function (t, l) { return t + l.balance; }, 0), was = old.reduce(function (t, l) { return t + l.payment; }, 0),
+          pay = payment(bal, r, 36);
+      return {cat: 'Банк', kind: 'good', title: 'Рефінансування дорогих кредитів',
+        text: 'Банк бачить ваш рейтинг ' + s.score + ' і пропонує об’єднати ' + old.length + ' ' + plural(old.length, 'дорогий кредит', 'дорогі кредити', 'дорогих кредитів') +
+              ' (' + fmt(bal) + ') в один під ' + Math.round(r * 100) + '% на 3 роки. Платіж: ' + fmt(pay) + ' замість ' + fmt(was) + ' на місяць.',
+        lesson: 'Рефінансування вигідне, коли нова ставка помітно нижча. Порівнюйте не лише платіж, а й переплату: довший строк — більше відсотків.',
+        opts: [opt('Рефінансувати', function (st) {
+                 old.forEach(function (l) { st.loans.splice(st.loans.indexOf(l), 1); });
+                 addLoan(st, 'Рефінансування', bal, r, 36, false);
+                 log(st, 'рефінансували ' + fmt(bal) + ' під ' + Math.round(r * 100) + '%');
+               }), opt('Ні, дякую', noop)]};
+    },
+    insure: function (s) {
+      if (s.insured) return null;
+      var fee = Math.max(400, round(s.salary * 0.03, 100));
+      return {cat: 'Захист', kind: 'deal', title: 'Страховка здоров’я й майна',
+        text: 'Страхова пропонує поліс за ' + fmt(fee) + ' на місяць. Лікування й поломки вдома вона покриватиме, крім франшизи 20%.',
+        lesson: 'Страхують те, що боляче оплатити з кишені. Читайте договір: що покрито, яка франшиза й ліміти.',
+        opts: [opt('Оформити (' + fmt(fee) + '/міс)', function (st) { st.insured = true; st.exp['Страховка'] = fee; log(st, 'оформили страховку ' + fmt(fee) + '/міс'); }),
+               opt('Не зараз', noop)]};
+    },
+    friend: function (s) {
+      var amt = round(Math.max(5000, s.salary * 0.6), 1000), back = s.rnd() < 0.6, due = s.month + 3 + Math.floor(s.rnd() * 6);
+      return {cat: 'Друзі', kind: 'tempt', title: 'Друг просить позичити ' + fmt(amt),
+        text: 'Давній друг обіцяє повернути «за кілька місяців». Розписки не буде.',
+        lesson: 'Позичайте лише ту суму, яку готові подарувати. Гроші між друзями повертаються далеко не завжди.',
+        opts: [opt('Позичити ' + fmt(amt), function (st) { st.cash -= amt; st.lent.push({amt: amt, due: due, back: back}); log(st, 'позичили другу ' + fmt(amt)); }, amt),
+               opt('Відмовити ввічливо', noop)]};
     }
   };
 
   function dealCard(s, list) {
     var d = pick(s, list), yearly = Math.round(d.income * 12 / d.cost * 100);
+    var opts = [opt('Купити за ' + fmt(d.cost), buyDeal(d), d.cost)], extra = '';
+    // Купити в кредит: внесок 30 %, решта — кредит на 4 роки (лише без іпотеки в угоді).
+    var r = bizRate(s);
+    if (!d.debt && r) {
+      var own = round(d.cost * 0.3, 1000), amt = d.cost - own, pay = payment(amt, r, 48);
+      if (pay <= dtiRoom(s)) {
+        var net = d.income - pay;
+        extra = ' Банк дає кредит на цю угоду: внесок ' + fmt(own) + ', кредит ' + fmt(amt) + ' під ' + Math.round(r * 100) + '% на 4 роки, платіж ' + fmt(pay) + '/міс — ' +
+          (net >= 0 ? 'актив сам окупає платіж (+' + fmt(net) + '/міс).' : 'дохід активу не покриває платіж (' + fmt(net) + '/міс).');
+        opts.push(opt('Внесок ' + fmt(own) + ' + кредит', function (st) {
+          buyDeal(d, own)(st);
+          addLoan(st, 'Кредит на «' + d.name + '»', amt, r, 48, true);
+          st.borrowed++; if (net >= 0) st.lever++;
+        }, own, function (st) { return payment(amt, r, 48) <= dtiRoom(st); }));
+      }
+    }
+    opts.push(opt('Пропустити', noop));
     return {cat: d.big ? 'Велика угода' : 'Мала угода', kind: 'deal', title: d.name,
-      text: d.text + ' Ціна для вас: ' + fmt(d.cost) + '. Грошовий потік: +' + fmt(d.income) + ' на місяць (≈' + yearly + '% на рік від вкладених грошей).',
-      lesson: 'Актив — те, що кладе гроші вам у кишеню. Порівнюйте, скільки він дає на кожну вкладену гривню.',
-      opts: [opt('Купити за ' + fmt(d.cost), buyDeal(d), d.cost),
-             opt('Пропустити', noop)]};
+      text: d.text + ' Ціна для вас: ' + fmt(d.cost) + '. Грошовий потік: +' + fmt(d.income) + ' на місяць (≈' + yearly + '% на рік від вкладених грошей).' + extra,
+      lesson: extra ? 'Кредит на актив — «добрий борг», лише якщо дохід активу більший за платіж і ви переживете, якщо актив простоюватиме.'
+                    : 'Актив — те, що кладе гроші вам у кишеню. Порівнюйте, скільки він дає на кожну вкладену гривню.',
+      opts: opts};
   }
   function noop() {}
 
@@ -403,7 +544,22 @@
     var l = s.loans[i];
     if (!l || s.cash < l.balance) return false;
     s.cash -= l.balance; s.loans.splice(i, 1);
+    scoreAdd(s, 15);
     log(s, 'достроково погасили «' + l.name + '»');
+    checkBadges(s);
+    checkEnd(s);
+    return true;
+  }
+  // Часткове погашення: борг меншає, платіж зменшується пропорційно (строк той самий).
+  function prepay(s, i, amt) {
+    var l = s.loans[i];
+    amt = Math.min(Math.floor(amt / 1000) * 1000, s.cash);
+    if (!l || amt < 1000) return false;
+    if (amt >= l.balance) return payoff(s, i);
+    var k = (l.balance - amt) / l.balance;
+    s.cash -= amt; l.balance -= amt; l.payment = Math.max(50, Math.ceil(l.payment * k / 50) * 50);
+    scoreAdd(s, 3);
+    log(s, 'внесли ' + fmt(amt) + ' у «' + l.name + '», платіж тепер ' + fmt(l.payment));
     checkEnd(s);
     return true;
   }
@@ -428,7 +584,8 @@
   }
 
   var API = {canPick: canPick, PROFS: PROFS, DEALS: DEALS, newGame: newGame, nextMonth: nextMonth, act: act,
-    toDeposit: toDeposit, fromDeposit: fromDeposit, payoff: payoff, sellFund: sellFund,
+    toDeposit: toDeposit, fromDeposit: fromDeposit, payoff: payoff, prepay: prepay, sellFund: sellFund,
+    takeLoan: takeLoan, maxCashLoan: maxCashLoan, cashRate: cashRate, bizRate: bizRate, BADGES: BADGES,
     passive: passive, expenses: expenses, flow: flow, netWorth: netWorth, fundValue: fundValue,
     fmt: fmt, years: years, DEP_RATE: DEP_RATE};
   if (typeof module !== 'undefined' && module.exports) { module.exports = API; return; }
@@ -437,7 +594,36 @@
   var box = root.document && root.document.getElementById('hra');
   if (!box) return;
   var S = null, best = {};
+  var got = {};
   try { best = JSON.parse(root.localStorage.getItem('tradfi8_hra_best') || '{}'); } catch (e) { best = {}; }
+  try { got = JSON.parse(root.localStorage.getItem('tradfi8_hra_badges') || '{}'); } catch (e) { got = {}; }
+  function saveBadges() {
+    var ch = false;
+    for (var k in S.badges) if (!got[k]) { got[k] = 1; ch = true; }
+    if (ch) { try { root.localStorage.setItem('tradfi8_hra_badges', JSON.stringify(got)); } catch (e) { /* приватний режим */ } }
+  }
+  function badgeRow(have) {
+    return h('div', {class: 'hbadges'}, BADGES.map(function (b) {
+      var on = !!have[b[0]];
+      return h('span', {class: 'hbadge' + (on ? ' on' : ''), title: b[2] + ' — ' + b[3], 'aria-label': b[2] + (on ? ' (отримано)' : ' (ще ні)') + ': ' + b[3]},
+        [h('span', {'aria-hidden': 'true', text: on ? b[1] : '🔒'}), b[2]]);
+    }));
+  }
+  // Графік чистого капіталу (SVG, без бібліотек).
+  function chart(hist) {
+    var NS = 'http://www.w3.org/2000/svg', W = 600, H = 120, n = hist.length;
+    var mn = Math.min.apply(null, hist.concat([0])), mx = Math.max.apply(null, hist.concat([1])), sp = mx - mn || 1;
+    var pts = hist.map(function (v, i) { return (n > 1 ? i / (n - 1) * W : 0).toFixed(1) + ',' + (H - 6 - (v - mn) / sp * (H - 12)).toFixed(1); }).join(' ');
+    var svg = root.document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('class', 'hchart'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Графік чистого капіталу: від ' + fmt(hist[0]) + ' до ' + fmt(hist[n - 1]));
+    var zero = root.document.createElementNS(NS, 'line'), y0 = (H - 6 - (0 - mn) / sp * (H - 12)).toFixed(1);
+    zero.setAttribute('x1', '0'); zero.setAttribute('x2', String(W)); zero.setAttribute('y1', y0); zero.setAttribute('y2', y0); zero.setAttribute('class', 'hzero');
+    var pl = root.document.createElementNS(NS, 'polyline');
+    pl.setAttribute('points', pts); pl.setAttribute('fill', 'none'); pl.setAttribute('class', 'hline');
+    svg.appendChild(zero); svg.appendChild(pl);
+    return svg;
+  }
 
   function h(tag, attrs, kids) {
     var el = root.document.createElement(tag);
@@ -467,6 +653,9 @@
       ]));
     });
     box.appendChild(grid);
+    var n = Object.keys(got).length;
+    box.appendChild(h('h3', {class: 'hbh', text: 'Досягнення: ' + n + ' з ' + BADGES.length}));
+    box.appendChild(badgeRow(got));
   }
 
   function stat(label, val, cls) { return h('div', {class: 'hstat' + (cls ? ' ' + cls : '')}, [h('b', {text: val}), label]); }
@@ -491,6 +680,8 @@
       h('div', {class: 'hbar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(pct), 'aria-label': 'Шлях до фінансової свободи'},
         [h('i', {style: 'width:' + pct + '%'})])
     ]));
+    if (S.hist.length > 2) box.appendChild(h('div', {class: 'hpanel hcap'}, [
+      h('div', {class: 'hgoal-t'}, [h('span', {text: 'Чистий капітал'}), h('b', {text: fmt(netWorth(S))})]), chart(S.hist)]));
 
     var cardBox = h('div', {class: 'hcard-wrap', 'aria-live': 'polite'});
     if (S.card) {
@@ -523,6 +714,25 @@
         h('button', {type: 'button', class: 'btn light', on: function () { fromDeposit(S, +inp.value); render(); }, text: 'Зняти'})])
     ]));
 
+    // банк
+    var mx = maxCashLoan(S), cr = cashRate(S);
+    var linp = h('input', {type: 'number', inputmode: 'numeric', min: '0', step: '1000', max: String(mx), value: String(Math.min(mx, 20000)), 'aria-label': 'Сума кредиту, ₴'});
+    var prev = h('p', {class: 'hnote'});
+    function preview() {
+      var a = Math.floor(+linp.value / 1000) * 1000;
+      prev.textContent = a >= 1000 && a <= mx ? 'Платіж: ' + fmt(payment(a, cr, 24)) + '/міс 24 місяці, переплата ≈ ' + fmt(payment(a, cr, 24) * 24 - a) + '.'
+        : 'Можна від 1 000 до ' + fmt(mx) + '.';
+    }
+    linp.addEventListener('input', preview);
+    box.appendChild(h('div', {class: 'hpanel'}, [
+      h('h3', {text: 'Банк: кредитний рейтинг ' + S.score + ' (' + scoreLabel(S.score) + ')'}),
+      h('p', {class: 'hnote', text: mx ? 'Кредит готівкою під ' + Math.round(cr * 100) + '% річних на 2 роки, до ' + fmt(mx) + '. Банк дивиться, щоб усі платежі не перевищували половину доходу. Рейтинг росте, коли ви платите вчасно й гасите кредити, і падає після швидких кредитів.'
+        : S.jobless ? 'Без роботи банк кредиту не дає.' : cr ? 'Платежі за кредитами вже забирають половину доходу — новий кредит банк не дасть.' : 'Рейтинг нижчий за 600 — банк відмовляє. Платіть вчасно й не допускайте швидких кредитів.'}),
+      mx ? h('div', {class: 'hrow'}, [linp, h('button', {type: 'button', class: 'btn light', on: function () { if (takeLoan(S, +linp.value)) render(); else preview(); }, text: 'Взяти кредит'})]) : null,
+      mx ? prev : null
+    ]));
+    if (mx) preview();
+
     // активи
     var al = S.assets.map(function (a) {
       return h('li', {}, [h('span', {text: a.name + (a.qty ? ' × ' + a.qty : '') + (a.vacant ? ' (простій)' : '')}), h('b', {text: '+' + fmt(a.income * (a.qty || 1)) + '/міс'})]);
@@ -534,13 +744,17 @@
 
     // пасиви
     var ll = S.loans.map(function (l, i) {
-      return h('li', {}, [h('span', {text: l.name + ': борг ' + fmt(l.balance) + ', ' + fmt(l.payment) + '/міс'}),
-        h('button', {type: 'button', class: 'hlink', disabled: S.cash < l.balance, on: function () { payoff(S, i); render(); }, text: 'Погасити'})]);
+      var full = S.cash >= l.balance, part = Math.floor(S.cash / 1000) * 1000;
+      return h('li', {}, [h('span', {text: l.name + ': борг ' + fmt(l.balance) + ', ' + Math.round(l.rate * 100) + '%, ' + fmt(l.payment) + '/міс'}),
+        h('button', {type: 'button', class: 'hlink', disabled: !full && part < 1000,
+          on: function () { if (full) payoff(S, i); else prepay(S, i, part); render(); },
+          text: full ? 'Погасити' : part >= 1000 ? 'Внести ' + fmt(part) : 'Погасити'})]);
     });
     var ex = Object.keys(S.exp).map(function (k) { return h('li', {}, [h('span', {text: k}), h('b', {text: fmt(S.exp[k])})]); });
     if (S.kids) ex.push(h('li', {}, [h('span', {text: 'Діти (' + S.kids + ')'}), h('b', {text: fmt(S.kids * CHILD_COST)})]));
     box.appendChild(h('div', {class: 'hpanel'}, [h('h3', {text: 'Витрати й кредити — забирають гроші'}), h('ul', {class: 'hlist'}, ex.concat(ll))]));
 
+    box.appendChild(h('details', {class: 'hpanel hlog'}, [h('summary', {text: 'Досягнення в цій грі: ' + Object.keys(S.badges).length + ' з ' + BADGES.length}), badgeRow(S.badges)]));
     if (S.log.length) box.appendChild(h('details', {class: 'hpanel hlog'}, [h('summary', {text: 'Журнал гри'}),
       h('ul', {}, S.log.slice(0, 12).map(function (t) { return h('li', {text: t}); }))]));
   }
@@ -556,10 +770,14 @@
     var text = win ? 'Професія «' + S.profName + '»: пасивний дохід ' + fmt(passive(S)) + ' покрив витрати ' + fmt(expenses(S)) + ' за ' + years(S.month) + '.'
       : S.over === 'lose' ? 'Борги за швидкими кредитами стали більшими, ніж ви можете обслуговувати. Так буває, коли немає подушки, а витрати ростуть.'
       : 'Пасивний дохід ' + fmt(passive(S)) + ' з потрібних ' + fmt(expenses(S)) + '. Спробуйте купувати активи раніше й менше витрачати на спокуси.';
+    saveBadges();
     box.appendChild(h('div', {class: 'hend'}, [
       h('h2', {text: title}), h('p', {text: text}),
       h('div', {class: 'hstats'}, [stat('чистий капітал', fmt(netWorth(S))), stat('активів', String(S.assets.length + (S.fundUnits ? 1 : 0))),
-        stat('швидких кредитів', String(S.crisisLoans)), stat('відмов від спокус', String(S.said_no))]),
+        stat('швидких кредитів', String(S.crisisLoans)), stat('кредитний рейтинг', String(S.score))]),
+      S.hist.length > 2 ? h('div', {class: 'hpanel hcap'}, [h('div', {class: 'hgoal-t'}, [h('span', {text: 'Чистий капітал за гру'}), h('b', {text: fmt(netWorth(S))})]), chart(S.hist)]) : null,
+      h('h3', {class: 'hbh', text: 'Досягнення в цій грі: ' + Object.keys(S.badges).length + ' з ' + BADGES.length}),
+      badgeRow(S.badges),
       S.frauds ? h('p', {class: 'hlesson'}, ['Шахраї забрали у вас гроші ' + S.frauds + ' ' + plural(S.frauds, 'раз', 'рази', 'разів') + '. Як розпізнати їх у житті — ', h('a', {href: '/statti/yak-ne-potrapyty-na-shakhraiv/', text: 'читайте тут'}), '.']) : null,
       h('p', {}, ['Щодня розбираємо такі рішення на реальних прикладах — у ', h('a', {href: 'https://t.me/tradfi8', rel: 'noopener', text: 'Telegram-каналі TradFi8'}), '.']),
       h('div', {class: 'hopts'}, [
