@@ -50,6 +50,15 @@
 .hlog summary{cursor:pointer;font-size:15px;font-weight:600}
 .hlog ul{margin:8px 0 0 1.1em;font-size:14px;color:var(--muted)}
 .hend p{font-size:17px;margin:0 0 14px}
+.hcap{padding:12px 14px}
+.hchart{display:block;width:100%;height:90px}
+.hline{stroke:#0a84ff;stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hzero{stroke:#e8e8ed;stroke-width:1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.hbh{margin:16px 0 8px}
+.hbadges{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.hbadge{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;color:var(--soft)}
+.hbadge.on{color:var(--ink);border-color:#30d158;background:#f0fbf3}
+.hcard.k-year{border-left-color:#0a84ff;background:linear-gradient(180deg,#f5f9ff,#fff)}
 @media(max-width:600px){
   .hstats{grid-template-columns:repeat(2,1fr)}
   .hprofs{grid-template-columns:1fr 1fr}
