@@ -554,25 +554,28 @@ def build_calc_hub(B):
 
 
 # ---------- Сторінки довіри ----------
-def simple_page(B, path, name, title, desc, lead, body, extra_ld=None, ld_type="WebPage"):
+def simple_page(B, path, name, title, desc, lead, body, extra_ld=None, ld_type="WebPage", updated=None):
+    updated = updated or UPDATED
     url = f"{B.SITE}/{path}/"
-    node = {"@type": ld_type, "name": name, "url": url, "inLanguage": "uk", "dateModified": UPDATED,
+    node = {"@type": ld_type, "name": name, "url": url, "inLanguage": "uk", "dateModified": updated,
             "publisher": {"@id": f"{B.SITE}/#org"}}
     graph = [node, crumbs_ld(B, [("Головна", B.SITE + "/"), (name, url)])]
     if extra_ld:
         graph.append(extra_ld)
     ld = {"@context": "https://schema.org", "@graph": graph}
     out = B.head(title, desc, url, ld, "website")
+    # Сторінки довіри змінюються лише з «так» Руслана: посилання на політику конфіденційності там з'явиться після нього.
+    footer = B.FOOTER.replace(PRIVACY_LINK, "") if f"/{path}/" in B.TRUST_PATHS else B.FOOTER
     out += f"""<main>
 <div class="wrap">
   <div class="crumbs"><a href="/">Головна</a> › {B.esc(name)}</div>
-  <header class="art"><h1>{B.esc(name)}.</h1><p class="lead">{lead}</p><p class="meta">Оновлено {B.fmt_date(UPDATED)}</p></header>
+  <header class="art"><h1>{B.esc(name)}.</h1><p class="lead">{lead}</p><p class="meta">Оновлено {B.fmt_date(updated)}</p></header>
   <article class="body">
 {body.strip()}
   </article>
 </div>
 </main>
-{B.FOOTER}
+{footer}
 </body>
 </html>
 """
@@ -691,13 +694,52 @@ def build_trust(B):
                 "Контакти редакції TradFi8",
                 "Як зв'язатися з редакцією TradFi8: Telegram, пошта, YouTube. Питання, співпраця й повідомлення про помилки.",
                 "Питання, пропозиції, співпраця чи помилка на сайті — пишіть.", CONTACTS, ld_type="ContactPage")
+    simple_page(B, "polityka-konfidentsiinosti", "Політика конфіденційності",
+                "Політика конфіденційності TradFi8: які дані збирає сайт",
+                "Які дані збирає сайт tradfi8.com.ua: знеособлена статистика GoatCounter без cookie, локальне збереження результатів гри й уроків, ваші права й контакти.",
+                "Сайт не просить реєстрації й не збирає персональних даних. Пояснюємо, що саме рахуємо і навіщо.",
+                PRIVACY, updated="2026-12-03")
 
+
+PRIVACY_LINK = ' · <a href="/polityka-konfidentsiinosti/">Політика конфіденційності</a>'
+
+PRIVACY = """
+<p>Ця сторінка пояснює, які дані обробляє сайт <a href="/">tradfi8.com.ua</a> і як ми з ними поводимося. Коротко: реєстрації немає, форм для персональних даних немає, cookie для відстеження ми не ставимо.</p>
+
+<h2>1. Знеособлена статистика відвідувань</h2>
+<p>Щоб розуміти, які статті й калькулятори корисні, ми використовуємо <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a> — відкритий сервіс статистики без cookie. Він рахує:</p>
+<ul>
+<li>адресу відкритої сторінки й сайт, з якого ви прийшли (реферер);</li>
+<li>тип браузера, операційної системи й розмір екрана;</li>
+<li>країну, визначену за IP-адресою (саму IP-адресу GoatCounter для статистики не зберігає);</li>
+<li>натискання на окремі кнопки, наприклад «Telegram» чи «YouTube», — щоб знати, які посилання корисні.</li>
+</ul>
+<p>За цими даними неможливо встановити вашу особу. Ми бачимо лише загальні цифри: скільки разів відкривали сторінку і звідки приходять читачі. Як працює сервіс, описано в його <a href="https://www.goatcounter.com/help/privacy" rel="noopener">політиці конфіденційності</a>.</p>
+
+<h2>2. Дані, які зберігаються лише у вашому браузері</h2>
+<p>Гра «Фінансова свобода» й уроки Академії зберігають ваш найкращий результат і пройдені уроки в локальному сховищі браузера (localStorage). Ці дані не передаються на сервер, і ми їх не бачимо. Видалити їх можна, очистивши дані сайту в налаштуваннях браузера.</p>
+
+<h2>3. Калькулятори</h2>
+<p>Усі розрахунки виконуються у вашому браузері. Суми, які ви вводите в калькулятори депозиту, кредиту чи бюджету, нікуди не надсилаються.</p>
+
+<h2>4. Сторонні сервіси й посилання</h2>
+<p>Обкладинки відео завантажуються з YouTube (i.ytimg.com). Посилання на Telegram, YouTube, Instagram, Facebook, X і LinkedIn ведуть на сторонні платформи — там діють їхні власні правила конфіденційності.</p>
+
+<h2>5. Листи й повідомлення</h2>
+<p>Якщо ви пишете нам у Telegram чи на пошту, ми використовуємо ваше повідомлення лише для відповіді й не передаємо його третім особам. Ми ніколи не просимо дані картки, коди з SMS, паролі чи seed-фрази.</p>
+
+<h2>6. Ваші права</h2>
+<p>Відповідно до Закону України «Про захист персональних даних» ви можете запитати, які ваші дані ми маємо, і попросити їх видалити. Пишіть через сторінку <a href="/kontakty/">«Контакти»</a>.</p>
+
+<h2>7. Зміни</h2>
+<p>Якщо ми додамо новий сервіс чи змінимо підхід, оновимо цю сторінку й дату вгорі.</p>
+"""
 
 SOCIALS = (('YouTube', 'https://youtube.com/@TradFi8'), ('Telegram', 'https://t.me/tradfi8'), ('Instagram', 'https://instagram.com/tradfi8'), ('Facebook', 'https://www.facebook.com/profile.php?id=61594823204643'), ('X', 'https://x.com/TradFi8'), ('LinkedIn', 'https://www.linkedin.com/company/tradfi8'))
 
 EXTRA_URLS = ["kalkulyatory/depozyt/", "kalkulyatory/kredyt/", "kalkulyatory/podushka/", "kalkulyatory/skladnyi-vidsotok/",
               "kalkulyatory/biudzhet-50-30-20/", "kalkulyatory/infliatsiia/", "kalkulyatory/tsil/",
-              "pro-redaktsiiu/", "redaktsiina-polityka/", "kontakty/"]
+              "pro-redaktsiiu/", "redaktsiina-polityka/", "kontakty/", "polityka-konfidentsiinosti/"]
 
 
 def build_all(B):
