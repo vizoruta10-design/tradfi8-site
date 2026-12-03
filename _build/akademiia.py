@@ -6,7 +6,9 @@
 Курси — у COURSES; уроки курсу 1 — akademiia_lessons.py, курсу 2 — akademiia_kurs2.py, курсу 3 — akademiia_kurs3.py. Після змін запустіть _build/build_articles.py.
 """
 import json
+import sys
 
+import akademiia_invest
 import akademiia_kurs2
 import akademiia_kurs3
 import akademiia_lessons
@@ -152,6 +154,11 @@ def build_hub(B):
 {cards}
 {soon}
   </div>
+  <h2>Рубрика «Інвест-кейси»</h2>
+  <div class="list">
+    <a class="card" href="/akademiia/invest-keisy/"><span class="tag">Навчальні кейси · калькулятор</span>
+      <h2 class="ct">Квартира під оренду й поділ на смарт-квартири</h2><p>Рахуємо угоди з нерухомістю: перший внесок, кредит, ремонт, оренда, податки й грошовий потік. Урок за ідеями «Багатого тата» і три кейси: Львів, Київ, Луцьк.</p></a>
+  </div>
   <div class="box"><h3>Як навчатися</h3><ul>
     <li>Один урок — близько 5 хвилин разом із тестом. Зручно проходити по уроку на день.</li>
     <li>Після уроку — тест із 3 питань. Урок зараховано, коли всі відповіді правильні.</li>
@@ -269,7 +276,7 @@ def sitemap_urls(B):
     for c in COURSES:
         urls.append((_course_url(B, c), "0.9", "weekly", c["updated"]))
         urls += [(f"{_course_url(B, c)}{l['slug']}/", "0.7", "monthly", c["updated"]) for l in c["lessons"]]
-    return urls
+    return urls + akademiia_invest.sitemap_urls(B)
 
 
 def build_all(B):
@@ -287,3 +294,4 @@ def build_all(B):
         for i, l in enumerate(c["lessons"]):
             build_lesson(B, c, i, l)
         json.dumps(_course_ld(B, c))  # перевірка, що розмітка серіалізується
+    akademiia_invest.build_all(B, sys.modules[__name__])  # рубрика «Інвест-кейси» (TRADFI8-147)
