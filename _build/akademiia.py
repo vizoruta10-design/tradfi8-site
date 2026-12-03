@@ -3,14 +3,15 @@
 Сторінки: /akademiia/ (усі курси), /akademiia/<курс>/ (програма, прогрес, сертифікат), /akademiia/<курс>/<урок>/.
 Прогрес і результати тестів зберігаються лише в браузері (localStorage) — без реєстрації, cookie й трекерів.
 Викликається з build_articles.py:  akademiia.build_all(B), де B — модуль build_articles.
-Курси — у COURSES; уроки курсу 1 — akademiia_lessons.py, курсу 2 — akademiia_kurs2.py. Після змін запустіть _build/build_articles.py.
+Курси — у COURSES; уроки курсу 1 — akademiia_lessons.py, курсу 2 — akademiia_kurs2.py, курсу 3 — akademiia_kurs3.py. Після змін запустіть _build/build_articles.py.
 """
 import json
 
 import akademiia_kurs2
+import akademiia_kurs3
 import akademiia_lessons
 
-UPDATED = "2026-11-29"
+UPDATED = "2026-12-03"
 
 COURSES = [
     {
@@ -35,11 +36,21 @@ COURSES = [
         "lessons": akademiia_kurs2.LESSONS,
         "updated": "2026-11-29",
     },
+    {
+        "slug": "kripta-bez-kazyno",
+        "name": "Крипта без казино",
+        "lead": "8 уроків про криптовалюту без ілюзій: що таке блокчейн, види монет, волатильність, гаманці й seed-фраза, "
+                "біржі та P2P, шахрайські схеми, правила в Україні і 7 правил, якщо ви все ж вирішили вкладати.",
+        "level": "Після курсів 1–2",
+        "title": "Курс «Крипта без казино» — безкоштовно, 8 уроків — TradFi8",
+        "desc": "Безкоштовний курс про криптовалюту без ілюзій: блокчейн, біткоїн і стейблкоїни, волатильність, seed-фраза, біржі, шахрайства, правила в Україні.",
+        "lessons": akademiia_kurs3.LESSONS,
+        "updated": "2026-12-03",
+    },
 ]
 LESSONS = [l for c in COURSES for l in c["lessons"]]  # усі уроки (для підсумку збірки)
 
 SOON = [
-    ("Крипта без казино", "Що таке криптовалюта, які в неї ризики і як не втратити гроші."),
     ("Гроші для дітей і батьків", "Кишенькові, перші заощадження й ігри про гроші для всієї родини."),
     ("Перший бізнес і ФОП", "Групи єдиного податку, рахунок ФОП, облік і податковий календар."),
 ]
