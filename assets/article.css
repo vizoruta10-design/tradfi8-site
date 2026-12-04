@@ -18,6 +18,7 @@ main p a,main li a{text-decoration:underline;text-underline-offset:.18em;text-de
 .nav .links a{color:var(--ink);opacity:.8}
 .nav .links a:hover{opacity:1;text-decoration:none}
 @media(max-width:600px){.nav .links a.hide-m{display:none}}
+@media(max-width:900px){.nav .links a.hide-l{display:none}} /* TRADFI8-255: «Почніть тут» і «Словник» — лише на широкому екрані, на вужчих є у футері */
 
 .wrap{max-width:692px;margin:0 auto;padding:0 22px}
 .crumbs{font-size:14px;color:var(--soft);padding:26px 0 0}
