@@ -6,6 +6,7 @@
 import pages_q1
 
 UPDATED = "2026-12-03"
+SLOVNYK_UPDATED = "2026-12-04"  # словник і сторінки термінів (TRADFI8-305)
 
 # (термін, id, визначення, посилання, текст посилання). Визначення — 1–3 речення, без порад і без назв банків.
 TERMS = [
@@ -63,6 +64,108 @@ TERMS = [
      "/statti/bank-zbankrutuvav-depozyt/", "Банк збанкрутував. Що буде з депозитом?"),
     ("Фішинг", "fishynh", "Шахрайство, коли під виглядом банку, магазину чи служби підтримки виманюють дані картки, коди з SMS чи паролі.",
      "/statti/yak-ne-potrapyty-na-shakhraiv/", "Як не потрапити на гачок шахраїв"),
+    # Нові терміни (TRADFI8-305, крок 2 плану TRADFI8-304), 04.12.2026.
+    ("Акція", "aktsiia", "Частка у власності компанії. Власник акції може отримувати дивіденди й заробляти на зростанні ціни, але ціна може й падати.",
+     "/akademiia/depozyt-ovdp-aktsii/aktsii/", "Урок «Акції»"),
+    ("Облігація", "oblihatsiia", "Борговий цінний папір: ви позичаєте гроші емітенту, а він зобов'язується повернути номінал у визначену дату й платити дохід — купон.",
+     "/statti/ovdp/", "ОВДП: що це"),
+    ("Дивіденди", "dyvidendy", "Частина прибутку компанії, яку вона виплачує власникам акцій. Компанія не зобов'язана платити дивіденди щороку.",
+     "/akademiia/depozyt-ovdp-aktsii/aktsii/", "Урок «Акції»"),
+    ("Інвестиційний фонд", "investytsiinyi-fond", "Спільний «кошик» активів, у який вкладають гроші багато інвесторів. Фонд купує десятки чи сотні цінних паперів, тож одна покупка вже дає диверсифікацію.",
+     "/akademiia/depozyt-ovdp-aktsii/fondy/", "Урок «Фонди»"),
+    ("Біржовий фонд (ETF)", "etf", "Інвестиційний фонд, частками якого торгують на біржі, як акціями. Більшість таких фондів повторюють склад певного індексу.",
+     "/akademiia/depozyt-ovdp-aktsii/fondy/", "Урок «Фонди»"),
+    ("Індекс", "indeks", "Показник, що відображає зміну цін групи активів, наприклад акцій найбільших компаній країни. Купити сам індекс не можна, але можна купити фонд, який його повторює.",
+     "/akademiia/depozyt-ovdp-aktsii/fondy/", "Урок «Фонди»"),
+    ("Брокер", "broker", "Ліцензований посередник, через якого фізична особа купує й продає цінні папери, зокрема ОВДП та акції.",
+     "/statti/yak-kupyty-ovdp/", "Як купити ОВДП"),
+    ("Емітент", "emitent", "Той, хто випускає цінні папери й відповідає за зобов'язаннями за ними: для ОВДП — держава в особі Міністерства фінансів, для акцій — компанія.",
+     "/statti/ovdp/", "ОВДП: що це"),
+    ("Ліквідність", "likvidnist", "Як швидко й без втрат актив можна перетворити на гроші. Гроші на картці — найліквідніші, нерухомість — одна з найменш ліквідних.",
+     "/statti/depozyt-chy-ovdp/", "Депозит чи ОВДП"),
+    ("Депозит на вимогу", "depozyt-na-vymohu", "Вклад без фіксованого строку: гроші можна забрати будь-коли, але відсоток за ним зазвичай нижчий, ніж за строковим депозитом.",
+     "/kalkulyatory/depozyt/", "Калькулятор депозиту"),
+    ("Строковий депозит", "strokovyi-depozyt", "Вклад на визначений строк, наприклад на 6 чи 12 місяців. Ставка зазвичай вища, ніж за депозитом на вимогу, але забрати гроші раніше строку може бути неможливо або невигідно — умови вказані в договорі.",
+     "/statti/yak-chytaty-dohovir-depozytu/", "Як читати договір депозиту"),
+    ("Тіло кредиту", "tilo-kredytu", "Сума, яку ви позичили, без відсотків і комісій. Кожен платіж зменшує тіло кредиту на свою частину.",
+     "/kalkulyatory/kredyt/", "Кредитний калькулятор"),
+    ("Кредитна історія", "kredytna-istoriia", "Записи про ваші кредити й те, як ви їх повертали. Їх зберігають бюро кредитних історій, а кредитори перевіряють перед видачею нового кредиту.",
+     "/akademiia/osnovy/borhy/", "Урок «Борги»"),
+    ("Пільговий період", "pilhovyi-period", "Час, протягом якого за кредитні кошти (найчастіше на кредитній картці) не нараховують відсотки, якщо вчасно погасити весь борг. Точні умови — у договорі.",
+     "/statti/realna-stavka-kredytu/", "Реальна ставка кредиту"),
+    ("Комісія", "komisiia", "Плата банку чи посереднику за послугу: видачу кредиту, переказ, обслуговування рахунку. Комісії збільшують реальну вартість кредиту.",
+     "/statti/realna-stavka-kredytu/", "Реальна ставка кредиту"),
+    ("Овердрафт", "overdraft", "Можливість витратити з рахунку більше, ніж на ньому є, у межах ліміту банку. По суті це кредит, за який нараховують відсотки.",
+     "/statti/realna-stavka-kredytu/", "Реальна ставка кредиту"),
+    ("Девальвація", "devalvatsiia", "Знецінення національної валюти щодо іноземних: за ту саму кількість гривень можна купити менше доларів чи євро.",
+     "/akademiia/depozyt-ovdp-aktsii/valiuta-i-zoloto/", "Урок «Валюта і золото»"),
+    ("Інвестиційний портфель", "portfel", "Усі ваші вкладення разом: депозити, облігації, акції, фонди. Частки в портфелі добирають під ціль, строк і готовність до ризику.",
+     "/akademiia/depozyt-ovdp-aktsii/pershyi-portfel/", "Урок «Перший портфель»"),
+    ("Криптовалюта", "kryptovaliuta", "Цифрові гроші, записи про які зберігаються в блокчейні, а не в банку. Ціни криптовалют дуже волатильні, тож можна швидко втратити значну частину вкладеного.",
+     "/akademiia/kripta-bez-kazyno/shcho-take-kryptovaliuta/", "Урок «Що таке криптовалюта»"),
+    ("Блокчейн", "blokchein", "Розподілена база даних: записи об'єднані в ланцюжок блоків і зберігаються в багатьох учасників мережі одночасно, тому їх важко підробити.",
+     "/akademiia/kripta-bez-kazyno/shcho-take-kryptovaliuta/", "Урок «Що таке криптовалюта»"),
+    ("Стейблкоїн", "steiblkoin", "Криптовалюта, ціна якої прив'язана до звичайної валюти, найчастіше до долара США. Її стабільність залежить від резервів і надійності емітента.",
+     "/akademiia/kripta-bez-kazyno/vydy-monet/", "Урок «Види монет»"),
+    ("Криптогаманець", "kryptohamanets", "Програма або пристрій для зберігання ключів доступу до криптовалюти. Гаманець зберігає не самі монети, а ключі, які дають право ними розпоряджатися.",
+     "/akademiia/kripta-bez-kazyno/hamantsi/", "Урок «Гаманці»"),
+    ("Фінансова піраміда", "finansova-piramida", "Шахрайська схема, у якій «дохід» старим учасникам платять із внесків нових. Ознаки — гарантований високий дохід і заклик залучати знайомих. Рано чи пізно піраміда розвалюється.",
+     "/statti/yak-ne-potrapyty-na-shakhraiv/", "Як не потрапити на гачок шахраїв"),
+    ("Двофакторна автентифікація", "dvofaktorna-avtentyfikatsiia", "Захист входу, коли, крім пароля, потрібне друге підтвердження — код із застосунку чи SMS. Цей код нікому не повідомляйте.",
+     "/statti/yak-zakhystyty-kartku-i-zastosunok/", "Як захистити картку й застосунок"),
+    ("Фінансова ціль", "finansova-tsil", "Конкретна сума, яку потрібно зібрати до певної дати: на ремонт, навчання, авто. Ціль із сумою й строком легко розбити на щомісячні внески.",
+     "/kalkulyatory/tsil/", "Калькулятор фінансової цілі"),
+    ("Облік витрат", "oblik-vytrat", "Записування всіх витрат, щоб побачити, куди насправді йдуть гроші. Перший крок до власного бюджету.",
+     "/akademiia/osnovy/oblik-vytrat/", "Урок «Облік витрат»"),
+    ("Імпульсивна покупка", "impulsyvna-pokupka", "Незапланована покупка під впливом емоцій, знижок чи реклами. Правило «почекати 24 години» допомагає їх уникати.",
+     "/akademiia/hroshi-dlia-ditei/rozumni-pokupky/", "Урок «Розумні покупки»"),
+    ("Кишенькові гроші", "kyshenkovi-hroshi", "Регулярна сума, яку батьки дають дитині на власні витрати. Вчить планувати, обирати й відкладати.",
+     "/akademiia/hroshi-dlia-ditei/kyshenkovi/", "Урок «Кишенькові гроші»"),
+    ("Дохідність до погашення", "dokhidnist-do-pohashennia", "Річна дохідність облігації, якщо купити її за поточною ціною, тримати до дати погашення й отримати всі купони.",
+     "/statti/ovdp/", "ОВДП: що це"),
+    # Ще 21 термін (TRADFI8-305, другий PR кроку 2), 04.12.2026.
+    ("Пасив", "pasyv", "Те, що забирає у вас гроші щомісяця: кредити, борги, витрати на утримання речей, які не приносять доходу. Протилежність — актив.",
+     "/akademiia/invest-keisy/neruhomist-aktyv/", "Урок «Нерухомість як актив, а не пасив»"),
+    ("Власний капітал", "vlasnyi-kapital", "Те, що у вас є, мінус те, що ви винні: вартість усіх активів за вирахуванням боргів. Його зростання показує, що ви справді багатшаєте.",
+     "/hra/", "Гра «Фінансова свобода»"),
+    ("Біржа", "birzha", "Майданчик, де покупці й продавці укладають угоди з цінними паперами, валютою чи криптовалютою за ринковими цінами.",
+     "/akademiia/kripta-bez-kazyno/birzhi-i-p2p/", "Урок «Біржі й P2P»"),
+    ("P2P", "p2p", "Обмін «від людини до людини»: покупець і продавець домовляються напряму через майданчик-посередник. Головні ризики — шахраї й кошти сумнівного походження.",
+     "/akademiia/kripta-bez-kazyno/birzhi-i-p2p/", "Урок «Біржі й P2P»"),
+    ("Біткоїн", "bitkoin", "Перша й найвідоміша криптовалюта, запущена 2009 року. Кількість монет обмежена 21 мільйоном, але ціна дуже волатильна.",
+     "/akademiia/kripta-bez-kazyno/vydy-monet/", "Урок «Біткоїн, ефір і стейблкоїни»"),
+    ("Приватний ключ", "pryvatnyi-kliuch", "Секретний код, який дає право розпоряджатися криптовалютою. Хто знає ключ, той і володіє коштами; seed-фраза — зручна для людини форма його запису.",
+     "/akademiia/kripta-bez-kazyno/hamantsi/", "Урок «Гаманці й seed-фраза»"),
+    ("Холодний гаманець", "kholodnyi-hamanets", "Криптогаманець, ключі якого зберігаються без постійного підключення до інтернету, наприклад на окремому пристрої. Безпечніший для довгого зберігання, ніж застосунок на телефоні.",
+     "/akademiia/kripta-bez-kazyno/hamantsi/", "Урок «Гаманці й seed-фраза»"),
+    ("Банківські метали", "bankivski-metaly", "Золото, срібло, платина й паладій, які банки продають у зливках або обліковують на металевому рахунку. Ціна залежить від світового ринку й курсу гривні.",
+     "/akademiia/depozyt-ovdp-aktsii/valiuta-i-zoloto/", "Урок «Валюта й золото»"),
+    ("Валютний ризик", "valiutnyi-ryzyk", "Ризик втратити через зміну курсу: наприклад, коли заощадження в одній валюті, а витрати чи кредит — в іншій.",
+     "/akademiia/depozyt-ovdp-aktsii/valiuta-i-zoloto/", "Урок «Валюта й золото»"),
+    ("Кредитна картка", "kredytna-kartka", "Картка з кредитним лімітом: ви витрачаєте позичені гроші й потім повертаєте їх. Якщо не погасити борг у пільговий період, нараховуються відсотки.",
+     "/statti/realna-stavka-kredytu/", "Реальна ставка кредиту"),
+    ("Іпотека", "ipoteka", "Кредит на купівлю житла, за яким це житло перебуває в заставі. Якщо не платити, кредитор може звернути на нього стягнення.",
+     "/kalkulyatory/kredyt/", "Кредитний калькулятор"),
+    ("Пеня", "penia", "Штраф за прострочення платежу, який нараховують за кожен день затримки. Її розмір указано в договорі.",
+     "/akademiia/osnovy/borhy/", "Урок «Борги й кредити»"),
+    ("CVV-код", "cvv", "Три цифри на звороті платіжної картки, якими підтверджують оплату в інтернеті. Щоб отримати переказ на картку, CVV не потрібен — хто його просить, той шахрай.",
+     "/statti/yak-zakhystyty-kartku-i-zastosunok/", "Як захистити картку й застосунок"),
+    ("Соціальна інженерія", "sotsialna-inzheneriia", "Психологічна маніпуляція: шахрай тисне на страх, поспіх чи довіру («ваш рахунок блокують!»), щоб людина сама назвала коди чи переказала гроші.",
+     "/statti/yak-ne-potrapyty-na-shakhraiv/", "Як не потрапити на гачок шахраїв"),
+    ("Податковий агент", "podatkovyi-ahent", "Той, хто виплачує вам дохід і сам утримує з нього податки: роботодавець — із зарплати, банк — з відсотків за депозитом.",
+     "/statti/podatok-z-depozytu/", "Податок з депозиту"),
+    ("Податкова декларація", "podatkova-deklaratsiia", "Документ, у якому фізична особа сама показує доходи, з яких податок ніхто не утримав. Річну декларацію подають до 1 травня наступного року.",
+     "/akademiia/kripta-bez-kazyno/podatky-i-pravyla/", "Урок «Крипта і закон в Україні»"),
+    ("Правило 72", "pravylo-72", "Швидкий підрахунок: поділіть 72 на річну дохідність у відсотках — вийде приблизна кількість років, за яку сума подвоїться. За 12% річних — близько 6 років.",
+     "/kalkulyatory/skladnyi-vidsotok/", "Калькулятор складного відсотка"),
+    ("Правило 50/30/20", "pravylo-50-30-20", "Схема розподілу доходу: 50% — на обов'язкові витрати, 30% — на бажане, 20% — на заощадження й погашення боргів.",
+     "/statti/pravylo-50-30-20/", "Правило 50/30/20"),
+    ("Купівельна спроможність", "kupivelna-spromozhnist", "Скільки товарів і послуг можна купити на певну суму грошей. Інфляція її зменшує.",
+     "/akademiia/osnovy/infliatsiia/", "Урок «Інфляція»"),
+    ("Індекс споживчих цін", "indeks-spozhyvchykh-tsin", "Показник, яким Держстат вимірює інфляцію: як змінилася вартість типового набору товарів і послуг за місяць чи рік.",
+     "/statti/infliatsiia/", "Інфляція простими словами"),
+    ("Орендна дохідність", "orendna-dokhidnist", "Скільки відсотків вартості житла на рік приносить оренда після витрат: (річна оренда − витрати) ÷ ціна житла × 100%.",
+     "/akademiia/invest-keisy/neruhomist-aktyv/", "Урок «Нерухомість як актив, а не пасив»"),
 ]
 
 STEPS = [
@@ -103,16 +206,17 @@ def _ukey(word):
     return [UA.index(c) + 100 if c in UA else ord(c) for c in word.lower()]
 
 
-def _page(B, path, name, title, desc, lead, body, ld_extra):
+def _page(B, path, name, title, desc, lead, body, ld_extra, updated=None):
+    updated = updated or UPDATED
     url = f"{B.SITE}/{path}/"
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "WebPage", "name": name, "url": url, "inLanguage": "uk", "dateModified": UPDATED},
+        {"@type": "WebPage", "name": name, "url": url, "inLanguage": "uk", "dateModified": updated},
         pages_q1.crumbs_ld(B, [("Головна", B.SITE + "/"), (name, url)]), *ld_extra]}
     out = B.head(title, desc, url, ld, "website")
     out += f"""<main>
 <div class="wrap">
   <div class="crumbs"><a href="/">Головна</a> › {B.esc(name)}</div>
-  <header class="art"><h1>{B.esc(name)}.</h1><p class="lead">{lead}</p><p class="meta">Оновлено {B.fmt_date(UPDATED)}</p></header>
+  <header class="art"><h1>{B.esc(name)}.</h1><p class="lead">{lead}</p><p class="meta">Оновлено {B.fmt_date(updated)}</p></header>
 {body}
   {B.TG_CTA}
   {B.BYLINE}
@@ -135,7 +239,7 @@ def build_slovnyk(B):
     # Алфавіт: літера веде на перший термін із неї.
     az = " ".join(f'<a class="chip" href="#{tid}">{B.esc(L)}</a>' for L, tid in first.items())
     html_items = "\n".join(
-        f'<div class="term" id="{tid}"><dt>{B.esc(name)}</dt><dd>{B.esc(text)} <a href="{href}">{B.esc(label)} →</a></dd></div>'
+        f'<div class="term" id="{tid}"><dt><a href="/slovnyk/{tid}/">{B.esc(name)}</a></dt><dd>{B.esc(text)} <a href="{href}">{B.esc(label)} →</a></dd></div>'
         for name, tid, text, href, label in terms)
     body = f"""  <div class="chips static" role="navigation" aria-label="Алфавіт">{az}</div>
   <label class="search"><span class="sr">Пошук термінів</span><input id="gq" type="search" placeholder="Пошук: ОВДП, інфляція, купон…" autocomplete="off"></label>
@@ -149,13 +253,71 @@ def build_slovnyk(B):
 q.addEventListener('input',function(){{var t=q.value.toLowerCase().trim(),n=0;it.forEach(function(x){{var ok=!t||x.textContent.toLowerCase().indexOf(t)>-1;x.hidden=!ok;if(ok)n++}});e.hidden=n>0}});}})();
 </script>"""
     dts = {"@type": "DefinedTermSet", "@id": url + "#set", "name": "Словник фінансових термінів TradFi8", "url": url,
-           "hasDefinedTerm": [{"@type": "DefinedTerm", "name": n, "description": d, "url": f"{url}#{i}",
+           "hasDefinedTerm": [{"@type": "DefinedTerm", "name": n, "description": d, "url": f"{url}{i}/",
                                "inDefinedTermSet": url + "#set"} for n, i, d, _, _ in terms]}
     _page(B, "slovnyk", "Словник термінів",
           "Словник фінансових термінів простими словами — TradFi8",
           f"Фінансові терміни простими словами: ОВДП, депозит, інфляція, ПДФО, облікова ставка, складний відсоток та ще {len(terms) - 6}. Українською, з посиланнями на статті й калькулятори.",
           f"{len(terms)} фінансових термінів простими словами — з посиланнями на статті й калькулятори, де тема розібрана докладно.",
-          body, [dts])
+          body, [dts], SLOVNYK_UPDATED)
+
+
+def _related(term, terms, n=4):
+    """Пов'язані терміни: спершу ті, що ведуть на ту саму статтю/урок, далі сусіди за алфавітом."""
+    same = [t for t in terms if t[3] == term[3] and t[1] != term[1]]
+    i = [t[1] for t in terms].index(term[1])
+    near = [terms[(i + k) % len(terms)] for k in (1, -1, 2, -2, 3, -3)]
+    out = []
+    for t in same + near:
+        if t[1] != term[1] and t not in out:
+            out.append(t)
+    return out[:n]
+
+
+def _short(text, limit=150):
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(",.;:—– ")
+    return cut + "…"
+
+
+def build_terms(B):
+    """Окрема сторінка на кожен термін: /slovnyk/<id>/ (TRADFI8-305)."""
+    terms = sorted(TERMS, key=lambda t: _ukey(t[0]))
+    base = f"{B.SITE}/slovnyk/"
+    for term in terms:
+        name, tid, text, href, label = term
+        url = f"{base}{tid}/"
+        rel = _related(term, terms)
+        rel_html = " · ".join(f'<a href="/slovnyk/{t[1]}/">{B.esc(t[0])}</a>' for t in rel)
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "DefinedTerm", "@id": url + "#term", "name": name, "description": text, "url": url,
+             "inLanguage": "uk",
+             "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "Словник фінансових термінів TradFi8", "url": base}},
+            {"@type": "WebPage", "name": f"{name} — що це", "url": url, "inLanguage": "uk", "dateModified": SLOVNYK_UPDATED},
+            pages_q1.crumbs_ld(B, [("Головна", B.SITE + "/"), ("Словник термінів", base), (name, url)])]}
+        title = f"{name} — що це простими словами | Словник TradFi8"
+        desc = _short(f"{name}: {text}", 155)
+        out = B.head(title, desc, url, ld, "website")
+        out += f"""<main>
+<div class="wrap">
+  <div class="crumbs"><a href="/">Головна</a> › <a href="/slovnyk/">Словник термінів</a> › {B.esc(name)}</div>
+  <header class="art"><h1>{B.esc(name)}</h1><p class="lead">{B.esc(text)}</p><p class="meta">Оновлено {B.fmt_date(SLOVNYK_UPDATED)}</p></header>
+  <section><h2>Де розібрано докладно</h2>
+  <p><a href="{href}">{B.esc(label)} →</a></p></section>
+  <section><h2>Пов'язані терміни</h2>
+  <p class="relline">{rel_html}</p></section>
+  <p class="relline">Усі терміни — у <a href="/slovnyk/">словнику</a> · Новачок? <a href="/pochatok/">Почніть тут</a> · Безкоштовні уроки — в <a href="/akademiia/">Академії TradFi8</a></p>
+  {B.TG_CTA}
+  {B.BYLINE}
+  <p class="disc">{DISC}</p>
+</div>
+</main>
+{B.FOOTER}
+</body>
+</html>
+"""
+        B.write(f"slovnyk/{tid}", out)
 
 
 def build_pochatok(B):
@@ -180,8 +342,11 @@ def build_pochatok(B):
 
 def build_all(B):
     build_slovnyk(B)
+    build_terms(B)
     build_pochatok(B)
 
 
 def sitemap_urls(B):
-    return [(f"{B.SITE}/slovnyk/", "0.7", "monthly", UPDATED), (f"{B.SITE}/pochatok/", "0.8", "monthly", UPDATED)]
+    terms = sorted(TERMS, key=lambda t: _ukey(t[0]))
+    return ([(f"{B.SITE}/slovnyk/", "0.7", "monthly", SLOVNYK_UPDATED), (f"{B.SITE}/pochatok/", "0.8", "monthly", UPDATED)]
+            + [(f"{B.SITE}/slovnyk/{t[1]}/", "0.5", "monthly", SLOVNYK_UPDATED) for t in terms])
