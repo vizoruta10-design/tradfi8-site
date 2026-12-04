@@ -564,8 +564,7 @@ def simple_page(B, path, name, title, desc, lead, body, extra_ld=None, ld_type="
         graph.append(extra_ld)
     ld = {"@context": "https://schema.org", "@graph": graph}
     out = B.head(title, desc, url, ld, "website")
-    # Сторінки довіри змінюються лише з «так» Руслана: посилання на політику конфіденційності там з'явиться після нього.
-    footer = B.FOOTER.replace(PRIVACY_LINK, "") if f"/{path}/" in B.TRUST_PATHS else B.FOOTER
+    footer = B.FOOTER  # посилання на політику конфіденційності — і на сторінках довіри («так» Руслана 04.12.2026, TRADFI8-267)
     out += f"""<main>
 <div class="wrap">
   <div class="crumbs"><a href="/">Головна</a> › {B.esc(name)}</div>
@@ -700,8 +699,6 @@ def build_trust(B):
                 "Сайт не просить реєстрації й не збирає персональних даних. Пояснюємо, що саме рахуємо і навіщо.",
                 PRIVACY, updated="2026-12-03")
 
-
-PRIVACY_LINK = ' · <a href="/polityka-konfidentsiinosti/">Політика конфіденційності</a>'
 
 PRIVACY = """
 <p>Ця сторінка пояснює, які дані обробляє сайт <a href="/">tradfi8.com.ua</a> і як ми з ними поводимося. Коротко: реєстрації немає, форм для персональних даних немає, cookie для відстеження ми не ставимо.</p>
