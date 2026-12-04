@@ -19,6 +19,7 @@ import news  # noqa: E402
 import akademiia  # noqa: E402
 import hra  # noqa: E402
 import dovidnyk  # noqa: E402  /slovnyk/, /pochatok/ (TRADFI8-255)
+import kursy  # noqa: E402  /kursy-valyut/ (TRADFI8-312)
 from urllib.parse import quote  # noqa: E402
 
 SITE = "https://tradfi8.com.ua"
@@ -1007,12 +1008,12 @@ def fmt_date(d):
 
 NAV = """<nav class="nav"><div class="in">
   <a class="logo" href="/">Trad<b>Fi</b>8</a>
-  <div class="links"><a href="/novyny/">Новини</a><a href="/statti/">Статті</a><a href="/kalkulyatory/">Калькулятори</a><a class="hide-l" href="/pochatok/">Почніть тут</a><a class="hide-l" href="/slovnyk/">Словник</a><a class="hide-xs" href="/akademiia/">Академія</a><a class="hide-xs" href="/hra/">Гра</a><a class="hide-xs" href="/video/">Відео</a><a class="hide-m" href="/zapytaty/">Питання</a><a class="hide-m" href="/#products">Курси й гайди</a></div>
+  <div class="links"><a href="/novyny/">Новини</a><a href="/statti/">Статті</a><a href="/kalkulyatory/">Калькулятори</a><a class="hide-xs" href="/kursy-valyut/">Валюта</a><a class="hide-l" href="/pochatok/">Почніть тут</a><a class="hide-l" href="/slovnyk/">Словник</a><a class="hide-xs" href="/akademiia/">Академія</a><a class="hide-xs" href="/hra/">Гра</a><a class="hide-xs" href="/video/">Відео</a><a class="hide-m" href="/zapytaty/">Питання</a><a class="hide-m" href="/#products">Курси й гайди</a></div>
 </div></nav>"""
 
 FOOTER = """<footer><div class="in">
 Матеріали TradFi8 мають освітній характер і не є фінансовою чи інвестиційною порадою.<br>
-© 2026 TradFi8 · <a href="/">Головна</a> · <a href="/novyny/">Новини</a> · <a href="/statti/">Статті</a> · <a href="/kalkulyatory/">Калькулятори</a> · <a href="/pochatok/">Почніть тут</a> · <a href="/slovnyk/">Словник</a> · <a href="/akademiia/">Академія</a> · <a href="/hra/">Гра</a> · <a href="/video/">Відео</a> · <a href="/zapytaty/">Запитай Богдана</a><br>
+© 2026 TradFi8 · <a href="/">Головна</a> · <a href="/novyny/">Новини</a> · <a href="/statti/">Статті</a> · <a href="/kalkulyatory/">Калькулятори</a> · <a href="/kursy-valyut/">Курси валют</a> · <a href="/pochatok/">Почніть тут</a> · <a href="/slovnyk/">Словник</a> · <a href="/akademiia/">Академія</a> · <a href="/hra/">Гра</a> · <a href="/video/">Відео</a> · <a href="/zapytaty/">Запитай Богдана</a><br>
 Ми в соцмережах: <a href="https://youtube.com/@TradFi8" rel="noopener">YouTube</a> · <a href="https://t.me/tradfi8" rel="noopener">Telegram</a> · <a href="https://instagram.com/tradfi8" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61594823204643" rel="noopener">Facebook</a> · <a href="https://x.com/TradFi8" rel="noopener">X</a> · <a href="https://www.linkedin.com/company/tradfi8" rel="noopener">LinkedIn</a><br>
 <a href="/pro-redaktsiiu/">Про редакцію</a> · <a href="/redaktsiina-polityka/">Редакційна політика</a> · <a href="/kontakty/">Контакти</a> · <a href="/polityka-konfidentsiinosti/">Політика конфіденційності</a>
 </div></footer>"""
@@ -1210,6 +1211,7 @@ def build_article(a, others):
   <article class="body">
 {body}
   </article>
+  {kursy.WIDGET}
   {faq}
   {share(url, a['title'])}
   {tg_cta(a['body'])}
@@ -1538,6 +1540,7 @@ def build_sitemap():
     urls += news.sitemap_urls(sys.modules[__name__])
     urls += akademiia.sitemap_urls(sys.modules[__name__])
     urls += dovidnyk.sitemap_urls(sys.modules[__name__])
+    urls += kursy.sitemap_urls(sys.modules[__name__])
     urls += [(f"{SITE}/statti/{a['slug']}/", "0.8", "weekly", a.get("updated", UPDATED)) for a in ARTICLES]
     body = "\n".join(
         f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{lm}</lastmod>\n    <changefreq>{c}</changefreq>\n    <priority>{p}</priority>\n  </url>"
@@ -1558,6 +1561,7 @@ if __name__ == "__main__":
     news.build_all(sys.modules[__name__])  # /novyny/ (TRADFI8-112)
     akademiia.build_all(sys.modules[__name__])  # /akademiia/ (TRADFI8-146)
     dovidnyk.build_all(sys.modules[__name__])  # /slovnyk/, /pochatok/ (TRADFI8-255)
+    kursy.build_all(sys.modules[__name__])  # /kursy-valyut/ (TRADFI8-312)
     build_feed()
     build_sitemap()
     print(f"Готово: {len(ARTICLES)} статей, /statti/, /video/ ({len(VIDEOS)}), /kalkulyatory/, /zapytaty/ ({len(FAQ)}), /novyny/ ({len(news.NEWS)}), /akademiia/ ({len(akademiia.LESSONS)} уроків), sitemap.xml")
