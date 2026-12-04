@@ -54,7 +54,15 @@ def check_page(browser, url, base, device, size):
                               is_mobile=device == "телефон", has_touch=device == "телефон")
     page = ctx.new_page()
     page.on("pageerror", lambda e: problems.append(f"помилка JavaScript: {e}"))
-    page.on("console", lambda m: m.type == "error" and problems.append(f"помилка в консолі: {m.text}"))
+    def on_console(m):
+        if m.type != "error":
+            return
+        # Збій мережі на сторонньому ресурсі (лічильник GoatCounter тощо) — не помилка сайту;
+        # збої власних ресурсів ловлять on_response і requestfailed нижче (site-error #47).
+        if m.text.startswith("Failed to load resource") and not (m.location or {}).get("url", "").startswith(base):
+            return
+        problems.append(f"помилка в консолі: {m.text}")
+    page.on("console", on_console)
 
     def on_response(resp):
         if resp.url.startswith(base) and resp.status >= 400:
