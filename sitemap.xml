@@ -703,6 +703,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://tradfi8.com.ua/slovnyk/cvv/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://tradfi8.com.ua/slovnyk/aktyv/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -721,7 +727,25 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://tradfi8.com.ua/slovnyk/bankivski-metaly/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/slovnyk/birzha/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://tradfi8.com.ua/slovnyk/etf/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/slovnyk/bitkoin/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -745,6 +769,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://tradfi8.com.ua/slovnyk/valiutnyi-ryzyk/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://tradfi8.com.ua/slovnyk/viiskovyi-zbir/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -752,6 +782,12 @@
   </url>
   <url>
     <loc>https://tradfi8.com.ua/slovnyk/viiskovi-oblihatsii/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/slovnyk/vlasnyi-kapital/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -841,7 +877,25 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://tradfi8.com.ua/slovnyk/indeks-spozhyvchykh-tsin/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://tradfi8.com.ua/slovnyk/infliatsiia/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/slovnyk/ipoteka/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/slovnyk/p2p/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -877,6 +931,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://tradfi8.com.ua/slovnyk/kredytna-kartka/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://tradfi8.com.ua/slovnyk/kryptovaliuta/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -884,6 +944,12 @@
   </url>
   <url>
     <loc>https://tradfi8.com.ua/slovnyk/kryptohamanets/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/slovnyk/kupivelna-spromozhnist/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -943,6 +1009,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://tradfi8.com.ua/slovnyk/orendna-dokhidnist/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/slovnyk/pasyv/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://tradfi8.com.ua/slovnyk/pasyvnyi-dokhid/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -955,6 +1033,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://tradfi8.com.ua/slovnyk/penia/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://tradfi8.com.ua/slovnyk/pilhovyi-period/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -962,6 +1046,36 @@
   </url>
   <url>
     <loc>https://tradfi8.com.ua/slovnyk/pohashennia/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/slovnyk/podatkova-deklaratsiia/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/slovnyk/podatkovyi-ahent/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/slovnyk/pravylo-50-30-20/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/slovnyk/pravylo-72/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/slovnyk/pryvatnyi-kliuch/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -986,6 +1100,12 @@
   </url>
   <url>
     <loc>https://tradfi8.com.ua/slovnyk/skladnyi-vidsotok/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/slovnyk/sotsialna-inzheneriia/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -1034,6 +1154,12 @@
   </url>
   <url>
     <loc>https://tradfi8.com.ua/slovnyk/fhvfo/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/slovnyk/kholodnyi-hamanets/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
