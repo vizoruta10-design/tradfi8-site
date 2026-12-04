@@ -3,7 +3,7 @@
 Сторінки: /akademiia/ (усі курси), /akademiia/<курс>/ (програма, прогрес, сертифікат), /akademiia/<курс>/<урок>/.
 Прогрес і результати тестів зберігаються лише в браузері (localStorage) — без реєстрації, cookie й трекерів.
 Викликається з build_articles.py:  akademiia.build_all(B), де B — модуль build_articles.
-Курси — у COURSES; уроки курсу 1 — akademiia_lessons.py, курсу 2 — akademiia_kurs2.py, курсу 3 — akademiia_kurs3.py. Після змін запустіть _build/build_articles.py.
+Курси — у COURSES; уроки курсу 1 — akademiia_lessons.py, курсу 2 — akademiia_kurs2.py, курсу 3 — akademiia_kurs3.py, курсу 4 — akademiia_kurs4.py. Після змін запустіть _build/build_articles.py.
 """
 import json
 import sys
@@ -11,9 +11,10 @@ import sys
 import akademiia_invest
 import akademiia_kurs2
 import akademiia_kurs3
+import akademiia_kurs4
 import akademiia_lessons
 
-UPDATED = "2026-12-03"
+UPDATED = "2026-12-04"
 
 COURSES = [
     {
@@ -49,11 +50,21 @@ COURSES = [
         "lessons": akademiia_kurs3.LESSONS,
         "updated": "2026-12-03",
     },
+    {
+        "slug": "hroshi-dlia-ditei",
+        "name": "Гроші для дітей і батьків",
+        "lead": "8 уроків для батьків: як говорити з дитиною про гроші за віком, кишенькові, три скарбнички, реклама й правило 24 годин, "
+                "дитяча картка й шахраї в іграх, перший заробіток, накопичення до 18 років і сімейна фінансова рада.",
+        "level": "Для батьків, разом із дітьми",
+        "title": "Курс «Гроші для дітей і батьків» — безкоштовно, 8 уроків — TradFi8",
+        "desc": "Безкоштовний курс для батьків: кишенькові, три скарбнички, розумні покупки, дитяча картка й безпека, перший заробіток, заощадження до 18 років.",
+        "lessons": akademiia_kurs4.LESSONS,
+        "updated": "2026-12-04",
+    },
 ]
 LESSONS = [l for c in COURSES for l in c["lessons"]]  # усі уроки (для підсумку збірки)
 
 SOON = [
-    ("Гроші для дітей і батьків", "Кишенькові, перші заощадження й ігри про гроші для всієї родини."),
     ("Перший бізнес і ФОП", "Групи єдиного податку, рахунок ФОП, облік і податковий календар."),
 ]
 
