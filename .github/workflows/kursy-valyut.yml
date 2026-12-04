@@ -1,0 +1,54 @@
+# Курси валют для /kursy-valyut/ (TRADFI8-312).
+# Збирає курси з офіційних безкоштовних API (НБУ, ПриватБанк, monobank) скриптом _build/kursy_fetch.py
+# і кладе data/rates.json та data/nbu_history.json у гілку kursy-data (не main: main захищена й оновлюється лише через PR).
+# Сайт читає ці файли з raw.githubusercontent.com; знімок у /data/ на сайті — запасний варіант.
+# Ключів і секретів не потрібно: усі API публічні.
+name: Курси валют
+
+on:
+  schedule:
+    - cron: "*/30 5-19 * * 1-5"   # кожні 30 хв у робочий час (UTC; Київ 07:00–21:59 взимку)
+    - cron: "0 6-19/2 * * 0,6"    # у вихідні — кожні 2 год
+    - cron: "20 22 * * *"         # щоночі: історія курсу НБУ за рік
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kursy-valyut
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Попередні дані з гілки kursy-data
+        run: |
+          mkdir -p out
+          git -C site fetch --depth=1 origin kursy-data && \
+            git -C site show origin/kursy-data:rates.json > out/rates.json && \
+            git -C site show origin/kursy-data:nbu_history.json > out/nbu_history.json || \
+            { rm -f out/*.json; echo "гілки kursy-data ще немає — почнемо з нуля"; }
+      - name: Зібрати курси
+        run: |
+          if [ "${{ github.event.schedule }}" = "20 22 * * *" ]; then H=--history; else H=; fi
+          python3 -I site/_build/kursy_fetch.py --out out $H
+      - name: Записати в гілку kursy-data
+        run: |
+          cd out
+          git init -q -b kursy-data
+          git config user.name "tradfi8-kursy-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf 'Дані курсів валют для https://tradfi8.com.ua/kursy-valyut/ — оновлює workflow «Курси валют». Вручну не правити.\n' > README.md
+          git add rates.json nbu_history.json README.md
+          git commit -q -m "chore(kursy): оновлення курсів $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" kursy-data
