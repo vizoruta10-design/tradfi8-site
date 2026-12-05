@@ -69,11 +69,16 @@
     });
     if(empty)empty.hidden=n>0;
   }
-  chips.forEach(function(c){c.addEventListener('click',function(){
+  function pick(c,push){
     cur=c.getAttribute('data-f'); chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')}); apply();
-  })});
+    if(push&&history.replaceState){var p=new URLSearchParams(location.search);if(cur)p.set('tema',cur);else p.delete('tema');
+      var s=p.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:''));}
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){pick(c,true)})});
   if(q)q.addEventListener('input',apply);
-  var u=new URLSearchParams(location.search).get('q'); if(q&&u){q.value=u;apply();}
+  var P=new URLSearchParams(location.search), u=P.get('q'), tm=P.get('tema');
+  if(q&&u){q.value=u;apply();}
+  if(tm)chips.forEach(function(c){if(c.getAttribute('data-f')===tm)pick(c,false)});
 })();
 </script>
 </body>

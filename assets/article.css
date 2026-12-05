@@ -78,6 +78,7 @@ footer a{color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
 .chip{font:inherit;font-size:15px;padding:9px 16px;border-radius:980px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:40px}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip .n{font-size:13px;opacity:.7;margin-left:2px}
 .chips.static{margin-top:22px}
 .chips.static .chip:hover{text-decoration:none;border-color:var(--ink)}
 .emptymsg{color:var(--muted);padding:20px 0}

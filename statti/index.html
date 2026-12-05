@@ -36,7 +36,7 @@
   <header class="art"><h1>Статті.</h1><p class="lead">Гроші простими словами — українською. 20 матеріалів, нові щотижня.</p>
   <p class="relline">Новачок? <a href="/pochatok/">Почніть тут</a> · <a href="/slovnyk/">Словник термінів</a> · <a href="/feed.xml">RSS</a></p></header>
   <label class="search"><span class="sr">Пошук статей</span><input id="q" type="search" placeholder="Пошук: депозит, шахраї, інфляція…" autocomplete="off"></label>
-  <div class="chips" role="group" aria-label="Категорії"><button class="chip" type="button" data-f="" aria-pressed="true">Усі</button><button class="chip" type="button" data-f="Безпека" aria-pressed="false">Безпека</button><button class="chip" type="button" data-f="Депозити" aria-pressed="false">Депозити</button><button class="chip" type="button" data-f="Облігації" aria-pressed="false">Облігації</button><button class="chip" type="button" data-f="Кредити" aria-pressed="false">Кредити</button><button class="chip" type="button" data-f="Бюджет" aria-pressed="false">Бюджет</button><button class="chip" type="button" data-f="Інвестиції" aria-pressed="false">Інвестиції</button><button class="chip" type="button" data-f="Крипто" aria-pressed="false">Крипто</button><button class="chip" type="button" data-f="Економіка" aria-pressed="false">Економіка</button><button class="chip" type="button" data-f="Заощадження" aria-pressed="false">Заощадження</button><button class="chip" type="button" data-f="Банки" aria-pressed="false">Банки</button></div>
+  <div class="chips" role="group" aria-label="Категорії"><button class="chip" type="button" data-f="" aria-pressed="true">Усі</button><button class="chip" type="button" data-f="Безпека" aria-pressed="false">Безпека <span class="n">2</span></button><button class="chip" type="button" data-f="Депозити" aria-pressed="false">Депозити <span class="n">4</span></button><button class="chip" type="button" data-f="Облігації" aria-pressed="false">Облігації <span class="n">3</span></button><button class="chip" type="button" data-f="Кредити" aria-pressed="false">Кредити <span class="n">1</span></button><button class="chip" type="button" data-f="Бюджет" aria-pressed="false">Бюджет <span class="n">3</span></button><button class="chip" type="button" data-f="Інвестиції" aria-pressed="false">Інвестиції <span class="n">2</span></button><button class="chip" type="button" data-f="Крипто" aria-pressed="false">Крипто <span class="n">1</span></button><button class="chip" type="button" data-f="Економіка" aria-pressed="false">Економіка <span class="n">2</span></button><button class="chip" type="button" data-f="Заощадження" aria-pressed="false">Заощадження <span class="n">1</span></button><button class="chip" type="button" data-f="Банки" aria-pressed="false">Банки <span class="n">1</span></button></div>
   <div class="list">
 <a class="card" data-tag="Безпека" href="/statti/yak-zakhystyty-kartku-i-zastosunok/"><span class="tag">Безпека · 9 хв</span><h2 class="ct">Як захистити картку й банківський застосунок: 10 налаштувань</h2><p>Ліміти, віртуальна картка, сповіщення, захист месенджерів і SIM, швидке блокування — 10 налаштувань, які за 20 хвилин зменшують ризик утратити гроші.</p></a>
 <a class="card" data-tag="Депозити" href="/statti/yak-chytaty-dohovir-depozytu/"><span class="tag">Депозити · 8 хв</span><h2 class="ct">Як читати договір депозиту: 9 пунктів, які варто перевірити до підпису</h2><p>Строк, ставка, дострокове повернення, капіталізація, автопролонгація і гарантія Фонду — що шукати в договорі вкладу і які формулювання мають насторожити.</p></a>
@@ -80,11 +80,16 @@
     });
     if(empty)empty.hidden=n>0;
   }
-  chips.forEach(function(c){c.addEventListener('click',function(){
+  function pick(c,push){
     cur=c.getAttribute('data-f'); chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')}); apply();
-  })});
+    if(push&&history.replaceState){var p=new URLSearchParams(location.search);if(cur)p.set('tema',cur);else p.delete('tema');
+      var s=p.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:''));}
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){pick(c,true)})});
   if(q)q.addEventListener('input',apply);
-  var u=new URLSearchParams(location.search).get('q'); if(q&&u){q.value=u;apply();}
+  var P=new URLSearchParams(location.search), u=P.get('q'), tm=P.get('tema');
+  if(q&&u){q.value=u;apply();}
+  if(tm)chips.forEach(function(c){if(c.getAttribute('data-f')===tm)pick(c,false)});
 })();
 </script>
 </body>
