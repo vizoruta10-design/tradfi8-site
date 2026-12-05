@@ -1,0 +1,35 @@
+/* Курси валют (TRADFI8-312): віджет «Курс сьогодні» і сторінка /kursy-valyut/ */
+.fxw{background:#f5f5f7;border-radius:20px;padding:18px 20px;margin:26px 0;min-height:178px;font-size:15px}
+.fxw-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px}
+.fxw-h b{font-size:19px;letter-spacing:-.01em}
+.fxw-h span{font-size:13px;color:#6e6e73}
+.fxw-t{width:100%;border-collapse:collapse;margin:0 0 8px}
+.fxw-t th,.fxw-t td{text-align:left;padding:7px 6px 7px 0;border-bottom:1px solid #e3e3e8;font-weight:400;vertical-align:baseline}
+.fxw-t thead th{font-size:12.5px;color:#6e6e73}
+.fxw-t tbody th{font-weight:600;white-space:nowrap}
+.fxw-a{display:inline-block;padding:8px 0;font-weight:600}
+.fxup{color:#c62828;font-size:13px;white-space:nowrap}
+.fxdn{color:#1b7f3b;font-size:13px;white-space:nowrap}
+.fx0{color:#6e6e73;font-size:13px}
+.fxt{width:100%;border-collapse:collapse;font-size:16px;margin:6px 0 10px}
+.fxt th,.fxt td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid #e3e3e8;font-weight:400;vertical-align:baseline}
+.fxt thead th{font-size:13px;color:#6e6e73;font-weight:600}
+.fxt tbody th{font-weight:600}
+.fxt small{display:block;font-weight:400;font-size:13px;color:#6e6e73}
+.fxt .fxavg th,.fxt .fxavg td{border-bottom:0;background:#fff}
+.fxscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fxmeta{font-size:14px;color:#6e6e73;margin:0 0 14px}
+.fxconv .fields{grid-template-columns:1fr 1fr}
+.fxconv select{width:100%;border:0;outline:none;font:inherit;font-size:18px;font-weight:600;background:transparent;color:#1d1d1f;min-height:32px}
+.fxconv .fxres{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px}
+.fxconv .fxres b{font-size:30px;letter-spacing:-.02em}
+.fxbtn{border:1px solid #d2d2d7;background:#fff;border-radius:980px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer;min-height:40px;color:#1d1d1f}
+.fxbtn[aria-pressed="true"]{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+.fxc-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.fxc-ctl .sp{flex:0 0 12px}
+.fxchart svg{width:100%;height:auto;display:block;background:#fff;border-radius:14px}
+.fxc-info{font-size:15px;margin-top:10px}
+.fxlinks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.fxlinks a{display:block;background:#fff;border-radius:14px;padding:14px 16px;color:#1d1d1f}
+.fxlinks a b{display:block;color:#0066cc;margin-bottom:2px}
+@media(max-width:600px){.fxconv .fields,.fxlinks{grid-template-columns:1fr}.fxt{font-size:15px}}
