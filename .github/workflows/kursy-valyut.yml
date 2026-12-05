@@ -2,7 +2,7 @@
 # Збирає курси з офіційних безкоштовних API (НБУ, ПриватБанк, monobank) скриптом _build/kursy_fetch.py
 # і кладе data/rates.json, data/nbu_history.json та data/nbu_history_long.json (5 років, TRADFI8-332) у гілку kursy-data (не main: main захищена й оновлюється лише через PR).
 # Сайт читає ці файли з raw.githubusercontent.com; знімок у /data/ на сайті — запасний варіант.
-# Ключів і секретів не потрібно: усі API публічні.
+# Єдиний секрет — CMC_API_KEY (CoinMarketCap, необов'язковий); решта API публічні й без ключів.
 name: Курси валют
 
 on:
@@ -40,6 +40,9 @@ jobs:
             { git -C site show origin/kursy-data:nbu_history_long.json > out/nbu_history_long.json || rm -f out/nbu_history_long.json; } || \
             { rm -f out/*.json; echo "гілки kursy-data ще немає — почнемо з нуля"; }
       - name: Зібрати курси
+        env:
+          # Ключ API CoinMarketCap (TRADFI8-332) — лише секрет репозиторію; без нього ціни крипти беруться з CoinGecko.
+          CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
         run: |
           if [ "${{ github.event.schedule }}" = "20 22 * * *" ]; then H=--history; else H=; fi
           python3 -I site/_build/kursy_fetch.py --out out $H
