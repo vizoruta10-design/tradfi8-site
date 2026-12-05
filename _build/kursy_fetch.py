@@ -5,11 +5,13 @@
 - НБУ — офіційний курс: bank.gov.ua/NBUStatService/v1/statdirectory/exchange?date=YYYYMMDD&json,
   історія: bank.gov.ua/NBU_Exchange/exchange_site?start=..&end=..&valcode=usd&json;
 - ПриватБанк — публічний API api.privatbank.ua/p24api/pubinfo (coursid=5 — готівковий, 11 — безготівковий);
-- monobank — публічний API api.monobank.ua/bank/currency (ліміт запитів, тому лише тут, не з браузера).
+- monobank — публічний API api.monobank.ua/bank/currency (купівля/продаж USD і EUR, крос-курси інших валют);
+- криптовалюти — публічний API CoinGecko (api.coingecko.com/api/v3/coins/markets), лише довідкові ціни (TRADFI8-332).
 Сайти-агрегатори (Мінфін, kurs.com.ua тощо) не парсимо.
 
 Запуск:  python3 -I _build/kursy_fetch.py [--out data] [--history]
-Пише <out>/rates.json і (з --history або якщо файлу немає) <out>/nbu_history.json.
+Пише <out>/rates.json і (з --history або якщо файлу немає) <out>/nbu_history.json (рік, щодня)
+та <out>/nbu_history_long.json (5 років, щотижня) для USD, EUR, PLN, GBP, CHF.
 Якщо одне джерело недоступне, лишає його попередні дані з позначкою stale; падає лише без даних НБУ.
 """
 import argparse
@@ -20,7 +22,11 @@ import sys
 import urllib.request
 
 MAIN = ["USD", "EUR", "PLN", "GBP", "CHF", "CZK", "CAD", "JPY", "CNY", "TRY", "SEK", "NOK", "DKK", "HUF", "MDL", "GEL"]
+METALS = ["XAU", "XAG", "XPT", "XPD"]
 BANK_CCY = ["USD", "EUR"]
+CROSS = {985: "PLN", 826: "GBP", 756: "CHF", 203: "CZK", 124: "CAD", 392: "JPY"}
+HIST_CCY = ["USD", "EUR", "PLN", "GBP", "CHF"]
+COINS = ["bitcoin", "ethereum", "tether", "binancecoin", "solana", "ripple", "usd-coin"]
 UA = {"User-Agent": "tradfi8-site-rates/1.0 (+https://tradfi8.com.ua/kursy-valyut/)"}
 
 
@@ -68,15 +74,16 @@ def nbu(today):
         latest_date = dt.datetime.strptime(latest_rows[0]["exchangedate"], "%d.%m.%Y").date()
         latest = {r["cc"]: r["rate"] for r in latest_rows}
     has_next = latest_date is not None and latest_date > today
-    rates = []
-    for cc in MAIN:
-        if cc not in cur:
-            continue
+    def row(cc):
         rate, name = cur[cc]
-        rates.append({"cc": cc, "name": name, "rate": rate, "prev": prev.get(cc, (None,))[0],
-                      "next": latest.get(cc) if has_next else None})
+        return {"cc": cc, "name": name, "rate": rate, "prev": prev.get(cc, (None,))[0],
+                "next": latest.get(cc) if has_next else None}
+    # Спершу популярні валюти (MAIN), далі решта за назвою; банківські метали — окремо.
+    rest = sorted((cc for cc in cur if cc not in MAIN and cc not in METALS), key=lambda c: cur[c][1])
+    rates = [row(cc) for cc in MAIN + rest if cc in cur]
+    metals = [row(cc) for cc in METALS if cc in cur]
     return {"date": today.isoformat(), "prev_date": prev_date.isoformat(),
-            "next_date": latest_date.isoformat() if has_next else None, "rates": rates}
+            "next_date": latest_date.isoformat() if has_next else None, "rates": rates, "metals": metals}
 
 
 def privat(coursid):
@@ -90,13 +97,37 @@ def privat(coursid):
 
 def mono():
     codes = {840: "USD", 978: "EUR"}
-    out, ts = {}, 0
+    out, cross, ts = {}, {}, 0
     for r in get("https://api.monobank.ua/bank/currency"):
+        if r.get("currencyCodeB") != 980:
+            continue
         cc = codes.get(r.get("currencyCodeA"))
-        if cc and r.get("currencyCodeB") == 980 and "rateBuy" in r:
+        if cc and "rateBuy" in r:
             out[cc] = {"buy": r["rateBuy"], "sell": r["rateSell"]}
             ts = max(ts, r.get("date", 0))
+        elif r.get("currencyCodeA") in CROSS and "rateCross" in r:
+            cross[CROSS[r["currencyCodeA"]]] = r["rateCross"]
+    MONO_CROSS.clear()
+    MONO_CROSS.update(cross)
     return out, ts
+
+
+MONO_CROSS = {}
+
+
+def crypto():
+    """Довідкові ціни криптовалют у USD (CoinGecko). У гривні перераховує сайт за курсом НБУ."""
+    rows = get("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=" + ",".join(COINS) +
+               "&price_change_percentage=24h,7d,30d,1y")
+    out = []
+    for r in sorted(rows, key=lambda x: -(x.get("market_cap") or 0)):
+        out.append({"id": r["id"], "sym": r["symbol"].upper(), "name": r["name"], "usd": r["current_price"],
+                    "cap": r.get("market_cap"),
+                    "ch24": r.get("price_change_percentage_24h_in_currency"),
+                    "ch7": r.get("price_change_percentage_7d_in_currency"),
+                    "ch30": r.get("price_change_percentage_30d_in_currency"),
+                    "ch365": r.get("price_change_percentage_1y_in_currency")})
+    return out
 
 
 def iso(t):
@@ -118,7 +149,10 @@ def banks(now, old):
             if not rates:
                 raise RuntimeError("порожня відповідь")
             upd = iso(dt.datetime.fromtimestamp(ts, now.tzinfo)) if ts else iso(now)
-            out.append({"id": bid, "name": name, "kind": kind, "source": src, "updated": upd, "rates": rates})
+            b = {"id": bid, "name": name, "kind": kind, "source": src, "updated": upd, "rates": rates}
+            if bid == "mono" and MONO_CROSS:
+                b["cross"] = dict(MONO_CROSS)
+            out.append(b)
         except Exception as e:  # noqa: BLE001 — будь-який збій джерела не має зупиняти решту
             print(f"увага: {bid}: {e}", file=sys.stderr)
             if bid in old_by_id:
@@ -139,16 +173,21 @@ def average(bank_list):
 
 
 def history(today):
-    start = today - dt.timedelta(days=366)
-    out = {"updated": today.isoformat()}
-    for cc in ("USD", "EUR"):
+    """Повертає (рік щодня, 5 років щотижня) для HIST_CCY."""
+    start = today - dt.timedelta(days=5 * 366)
+    year_from = (today - dt.timedelta(days=366)).isoformat()
+    short = {"updated": today.isoformat()}
+    long = {"updated": today.isoformat(), "step": "7d"}
+    for cc in HIST_CCY:
         rows = get("https://bank.gov.ua/NBU_Exchange/exchange_site?"
                    f"start={start:%Y%m%d}&end={today:%Y%m%d}&valcode={cc.lower()}&sort=exchangedate&order=asc&json")
-        out[cc] = [[dt.datetime.strptime(r["exchangedate"], "%d.%m.%Y").date().isoformat(), r["rate_per_unit"]]
-                   for r in rows]
-        if len(out[cc]) < 200:
-            raise RuntimeError(f"історія НБУ {cc}: лише {len(out[cc])} точок")
-    return out
+        pts = [[dt.datetime.strptime(r["exchangedate"], "%d.%m.%Y").date().isoformat(), r["rate_per_unit"]] for r in rows]
+        short[cc] = [p for p in pts if p[0] >= year_from]
+        if len(short[cc]) < 200:
+            raise RuntimeError(f"історія НБУ {cc}: лише {len(short[cc])} точок")
+        wk = pts[::-7][::-1]  # кожна 7-ма точка, остання — сьогоднішня
+        long[cc] = wk
+    return short, long
 
 
 def load(path):
@@ -177,6 +216,7 @@ def main():
     today = now.date()
     rates_path = os.path.join(a.out, "rates.json")
     hist_path = os.path.join(a.out, "nbu_history.json")
+    long_path = os.path.join(a.out, "nbu_history_long.json")
     old = load(rates_path)
 
     try:
@@ -188,16 +228,27 @@ def main():
         nbu_data = old["nbu"]
         nbu_data["stale"] = True
     bl = banks(now, old)
+    try:
+        coins = crypto()
+        coins_upd = iso(now)
+    except Exception as e:  # noqa: BLE001
+        print(f"увага: crypto: {e}", file=sys.stderr)
+        coins = (old or {}).get("crypto", [])
+        coins_upd = (old or {}).get("crypto_updated")
     data = {"updated": iso(now), "nbu": nbu_data, "banks": bl, "avg": average(bl),
-            "sources": ["https://bank.gov.ua", "https://api.privatbank.ua", "https://api.monobank.ua"]}
+            "crypto": coins, "crypto_updated": coins_upd,
+            "sources": ["https://bank.gov.ua", "https://api.privatbank.ua", "https://api.monobank.ua",
+                        "https://api.coingecko.com"]}
     dump(rates_path, data)
     print(f"rates.json: НБУ {nbu_data['date']}, банків {len(bl)}")
 
-    if a.history or not os.path.exists(hist_path):
+    if a.history or not os.path.exists(hist_path) or not os.path.exists(long_path):
         try:
-            h = history(today)
+            h, hl = history(today)
             dump(hist_path, h)
-            print(f"nbu_history.json: USD {len(h['USD'])}, EUR {len(h['EUR'])} точок")
+            dump(long_path, hl)
+            print("nbu_history.json: " + ", ".join(f"{c} {len(h[c])}" for c in HIST_CCY) +
+                  f"; nbu_history_long.json: {len(hl['USD'])} тижнів")
         except Exception as e:  # noqa: BLE001
             print(f"помилка історії НБУ: {e}", file=sys.stderr)
             if not os.path.exists(hist_path):
