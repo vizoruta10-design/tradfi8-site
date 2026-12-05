@@ -240,7 +240,8 @@ def _crypto_section(B, D, limit=None, h2="Криптовалюти: довідк
     <h2 id="h-cr">{h2}</h2>
     <div class="fxscroll"><table class="fxt fxcr"><thead><tr><th scope="col">Монета</th><th scope="col">Ціна, $</th><th scope="col">Ціна, ₴</th><th scope="col">24 год</th><th scope="col" class="hide-s">7 днів</th><th scope="col" class="hide-s">30 днів</th><th scope="col" class="hide-s">Рік</th><th scope="col" class="hide-s">Капіталізація</th></tr></thead>
     <tbody data-fx-crypto{f' data-limit="{limit}"' if limit else ""}>{_crypto_rows(B, D, limit)}</tbody></table></div>
-    <p class="note">Ціни — з відкритого API CoinGecko{f", оновлено <span data-fx-crupd>{_dmy(upd)} о {upd[11:16]}</span>" if upd else ""}; у гривні — за офіційним курсом долара НБУ. Криптовалюти дуже волатильні: ціна може впасти на десятки відсотків за кілька днів. Це не порада купувати — спершу <a href="/akademiia/kripta-bez-kazyno/shcho-take-kryptovaliuta/">урок «Що таке криптовалюта»</a>.</p>
+    <div class="fxmkt" data-fx-market hidden></div>
+    <p class="note"><span data-fx-crsrc>Ціни — з відкритого API <a href="https://www.coingecko.com/" rel="noopener">CoinGecko</a></span>{f", оновлено <span data-fx-crupd>{_dmy(upd)} о {upd[11:16]}</span>" if upd else ""}; у гривні — за офіційним курсом долара НБУ. Криптовалюти дуже волатильні: ціна може впасти на десятки відсотків за кілька днів. Це не порада купувати — спершу <a href="/akademiia/kripta-bez-kazyno/shcho-take-kryptovaliuta/">урок «Що таке криптовалюта»</a>.</p>
     {more}
   </section>"""
 

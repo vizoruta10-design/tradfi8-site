@@ -238,15 +238,36 @@
       return '<tr><th scope="row">' + esc(r.name) + ' <small>' + r.cc + '</small></th><td><b>' + n(r.rate, 2) + '</b></td><td>' + n(r.rate / OZ, 2) + '</td><td>' + delta(r.rate, r.prev) + '</td></tr>';
     }).join('');
   }
+  // Якщо є свіжі дані CoinMarketCap (crypto_cmc.json у гілці kursy-data) — показуємо їх як є, з підписом
+  // «Data provided by CoinMarketCap.com» (умова CMC) і без змішування з іншими джерелами; інакше — CoinGecko.
+  var CMC = null;
+  var FNG = {'extreme fear': 'крайній страх', 'fear': 'страх', 'neutral': 'нейтрально', 'greed': 'жадібність', 'extreme greed': 'крайня жадібність'};
+  function cmcFresh() { return !!(CMC && CMC.coins && CMC.coins.length && (Date.now() - Date.parse(CMC.updated)) < 3 * 3600 * 1000); }
   function cryptoTable(el, D) {
-    var lim = +el.getAttribute('data-limit') || 0, usd = nbuRate(D, 'USD');
-    var list = (D.crypto || []).slice(0, lim || undefined);
+    var lim = +el.getAttribute('data-limit') || 0, usd = nbuRate(D, 'USD'), cmc = cmcFresh();
+    var list = (cmc ? CMC.coins : (D.crypto || [])).slice(0, lim || undefined);
+    var lastH = el.closest('table').querySelectorAll('thead th')[6];
+    if (lastH) lastH.textContent = cmc ? '90 днів' : 'Рік';
     el.innerHTML = list.map(function (c) {
       return '<tr><th scope="row">' + esc(c.name) + ' <small>' + esc(c.sym) + '</small></th><td><b>' + n(c.usd, 2) + '</b></td><td>' + (usd ? n(c.usd * usd, 2) : '—') +
-        '</td><td>' + pct(c.ch24, true) + '</td><td class="hide-s">' + pct(c.ch7, true) + '</td><td class="hide-s">' + pct(c.ch30, true) + '</td><td class="hide-s">' + pct(c.ch365, true) +
+        '</td><td>' + pct(c.ch24, true) + '</td><td class="hide-s">' + pct(c.ch7, true) + '</td><td class="hide-s">' + pct(c.ch30, true) + '</td><td class="hide-s">' + pct(cmc ? c.ch90 : c.ch365, true) +
         '</td><td class="hide-s">' + (c.cap ? n(c.cap / 1e9, 1) + ' млрд $' : '—') + '</td></tr>';
     }).join('');
-    $$('[data-fx-crupd]').forEach(function (s) { s.textContent = dmy(D.crypto_updated) + ' о ' + hm(D.crypto_updated); });
+    var upd = cmc ? CMC.updated : D.crypto_updated;
+    $$('[data-fx-crupd]').forEach(function (s) { s.textContent = dmy(upd) + ' о ' + hm(upd); });
+    $$('[data-fx-crsrc]').forEach(function (s) {
+      s.innerHTML = cmc ? 'Data provided by <a href="https://coinmarketcap.com/" rel="noopener">CoinMarketCap.com</a>'
+        : 'Ціни — з відкритого API <a href="https://www.coingecko.com/" rel="noopener">CoinGecko</a>';
+    });
+    $$('[data-fx-market]').forEach(function (m) {
+      var k = cmc ? (CMC.market || {}) : {};
+      var parts = [];
+      if (k.cap) parts.push('<div><span>Капіталізація ринку</span><b>' + n(k.cap / 1e12, 2) + ' трлн $</b>' + (k.cap_ch24 != null ? ' ' + pct(k.cap_ch24, true) : '') + '</div>');
+      if (k.btc_dom) parts.push('<div><span>Частка біткоїна</span><b>' + n(k.btc_dom, 1) + '%</b></div>');
+      if (k.fng != null) parts.push('<div><span>Індекс страху й жадібності</span><b>' + esc(k.fng) + ' / 100</b> ' + esc(FNG[String(k.fng_label || '').toLowerCase()] || k.fng_label || '') + '</div>');
+      m.innerHTML = parts.join('');
+      m.hidden = !parts.length;
+    });
   }
   function matrixTable(el, D) {
     var ccs = ['UAH'].concat(HIST);
@@ -427,7 +448,10 @@
     if (!D) return;
     render(D);
     var jobs = [liveNBU(D), liveMono(D)];
-    if (document.querySelector('[data-fx-crypto]')) jobs.push(liveCrypto(D));
+    if (document.querySelector('[data-fx-crypto]')) {
+      jobs.push(getJSON(REMOTE + 'crypto_cmc.json').then(function (x) { CMC = x; return cmcFresh(); }, function () { return false; })
+        .then(function (fresh) { return fresh ? true : liveCrypto(D); }));
+    }
     jobs.forEach(function (j) { j.then(function (changed) { if (changed) render(D); }); });
   });
   var form = document.getElementById('fx-archive');

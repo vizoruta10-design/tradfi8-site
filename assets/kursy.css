@@ -48,3 +48,6 @@ span.fxbest{padding:1px 6px}
 .fxconv h3{margin:22px 0 6px;font-size:19px}
 .fxchart svg{touch-action:pan-y}
 @media(max-width:600px){.hide-s{display:none}}
+.fxmkt{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 10px}
+.fxmkt div{background:#fff;border-radius:14px;padding:10px 14px;font-size:15px}
+.fxmkt span{display:block;font-size:13px;color:#6e6e73}
