@@ -3,7 +3,7 @@
 Сторінки: /akademiia/ (усі курси), /akademiia/<курс>/ (програма, прогрес, сертифікат), /akademiia/<курс>/<урок>/.
 Прогрес і результати тестів зберігаються лише в браузері (localStorage) — без реєстрації, cookie й трекерів.
 Викликається з build_articles.py:  akademiia.build_all(B), де B — модуль build_articles.
-Курси — у COURSES; уроки курсу 1 — akademiia_lessons.py, курсу 2 — akademiia_kurs2.py, курсу 3 — akademiia_kurs3.py, курсу 4 — akademiia_kurs4.py. Після змін запустіть _build/build_articles.py.
+Курси — у COURSES; уроки курсу 1 — akademiia_lessons.py, курсу 2 — akademiia_kurs2.py, курсу 3 — akademiia_kurs3.py, курсу 4 — akademiia_kurs4.py, курсу 5 — akademiia_kurs5.py. Після змін запустіть _build/build_articles.py.
 """
 import json
 import sys
@@ -12,9 +12,10 @@ import akademiia_invest
 import akademiia_kurs2
 import akademiia_kurs3
 import akademiia_kurs4
+import akademiia_kurs5
 import akademiia_lessons
 
-UPDATED = "2026-12-04"
+UPDATED = "2026-12-05"
 
 COURSES = [
     {
@@ -61,12 +62,21 @@ COURSES = [
         "lessons": akademiia_kurs4.LESSONS,
         "updated": "2026-12-04",
     },
+    {
+        "slug": "pershyi-biznes-i-fop",
+        "name": "Перший бізнес і ФОП",
+        "lead": "8 уроків для тих, хто починає власну справу: чи потрібен ФОП, групи єдиного податку у 2026 році, реєстрація в Дії, "
+                "рахунок ФОП, скільки платити щомісяця, облік і декларація, податковий календар і фінансова гігієна першого року.",
+        "level": "Для фрилансерів і підприємців-початківців",
+        "title": "Курс «Перший бізнес і ФОП» — безкоштовно, 8 уроків — TradFi8",
+        "desc": "Безкоштовний курс про ФОП у 2026 році: групи єдиного податку, ліміти, ЄСВ і військовий збір, реєстрація, рахунок ФОП, декларація, податковий календар.",
+        "lessons": akademiia_kurs5.LESSONS,
+        "updated": "2026-12-05",
+    },
 ]
 LESSONS = [l for c in COURSES for l in c["lessons"]]  # усі уроки (для підсумку збірки)
 
-SOON = [
-    ("Перший бізнес і ФОП", "Групи єдиного податку, рахунок ФОП, облік і податковий календар."),
-]
+SOON = []
 
 DISC = ("Матеріали Академії TradFi8 мають освітній характер і не є фінансовою чи інвестиційною порадою. "
         "Приклади в гривнях умовні; актуальні ставки, податки й правила перевіряйте в першоджерелах.")
