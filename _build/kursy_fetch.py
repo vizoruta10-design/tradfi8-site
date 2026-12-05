@@ -157,7 +157,7 @@ def cmc_get(path, key):
     with urllib.request.urlopen(req, timeout=30) as r:
         d = json.loads(r.read().decode("utf-8"))
     st = d.get("status") or {}
-    if st.get("error_code"):
+    if str(st.get("error_code", 0)) not in ("0", ""):  # v3 повертає код рядком "0"
         raise RuntimeError(f"CoinMarketCap {st.get('error_code')}: {st.get('error_message')}")
     return d["data"]
 
