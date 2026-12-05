@@ -465,6 +465,13 @@ def _page(B, path, h1, title, desc, lead, faq, crumbs, body, data_label=None, ex
     B.write(path, out)
 
 
+# Ріст підписників Telegram (рішення Руслана «1», TRADFI8-337): курс НБУ щоранку — у Telegram.
+# Окремий data-track, щоб рахувати переходи саме з таблиці НБУ (а не з нижнього блоку tgcta).
+NBU_TG_CTA = ('<p class="tgcta fxtg">📲 <b>Курс НБУ щоранку о 07:00 — у Telegram TradFi8:</b> долар, євро, крипта '
+              'й головна подія дня за хвилину → <a href="https://t.me/tradfi8" rel="noopener" '
+              'data-track="tg-kursy" data-goatcounter-click="click-tg-kursy">t.me/tradfi8</a></p>')
+
+
 def _nbu_section(B, D, ccs, set_attr, title=None, more=True):
     nbu_date = _dmy(D["nbu"]["date"]) if D else ""
     link = '<p><a href="/kursy-valyut/nbu/">Усі валюти НБУ, банківські метали й архів за датою →</a></p>' if more else ""
@@ -473,6 +480,7 @@ def _nbu_section(B, D, ccs, set_attr, title=None, more=True):
     {_nbu_table(B, D, ccs, set_attr)}
     <p class="note">Гривень за 1 одиницю валюти. Зміна — щодо попереднього встановленого курсу. Колонка «На …» з’являється, коли НБУ вже встановив курс на наступний день.</p>
     {link}
+    {NBU_TG_CTA}
   </section>"""
 
 
