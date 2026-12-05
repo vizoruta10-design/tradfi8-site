@@ -6,7 +6,9 @@
   історія: bank.gov.ua/NBU_Exchange/exchange_site?start=..&end=..&valcode=usd&json;
 - ПриватБанк — публічний API api.privatbank.ua/p24api/pubinfo (coursid=5 — готівковий, 11 — безготівковий);
 - monobank — публічний API api.monobank.ua/bank/currency (купівля/продаж USD і EUR, крос-курси інших валют);
-- криптовалюти — публічний API CoinGecko (api.coingecko.com/api/v3/coins/markets), лише довідкові ціни (TRADFI8-332).
+- криптовалюти — офіційний API CoinMarketCap (pro-api.coinmarketcap.com), якщо задано змінну середовища CMC_API_KEY
+  (секрет GitHub Actions; ключ ніколи не пишемо у файли й не віддаємо в браузер) — окремий файл crypto_cmc.json лише
+  в гілці kursy-data; у rates.json і в main — публічний API CoinGecko. Лише довідкові ціни (TRADFI8-332).
 Сайти-агрегатори (Мінфін, kurs.com.ua тощо) не парсимо.
 
 Запуск:  python3 -I _build/kursy_fetch.py [--out data] [--history]
@@ -113,6 +115,49 @@ def mono():
 
 
 MONO_CROSS = {}
+
+
+CMC = "https://pro-api.coinmarketcap.com"
+CMC_LIMIT = 30
+
+
+def cmc_get(path, key):
+    req = urllib.request.Request(CMC + path, headers=dict(UA, **{"X-CMC_PRO_API_KEY": key, "Accept": "application/json"}))
+    with urllib.request.urlopen(req, timeout=30) as r:
+        d = json.loads(r.read().decode("utf-8"))
+    st = d.get("status") or {}
+    if st.get("error_code"):
+        raise RuntimeError(f"CoinMarketCap {st.get('error_code')}: {st.get('error_message')}")
+    return d["data"]
+
+
+def crypto_cmc(key):
+    """Ціни топ-монет, ринок загалом і індекс страху й жадібності з CoinMarketCap (тариф Basic).
+    Повертає (coins, market). Глобальні метрики й індекс можуть бути недоступні на тарифі — тоді їх просто немає."""
+    rows = cmc_get(f"/v1/cryptocurrency/listings/latest?limit={CMC_LIMIT}&convert=USD", key)
+    coins = []
+    for r in rows:
+        q = (r.get("quote") or {}).get("USD") or {}
+        coins.append({"id": r.get("slug"), "sym": r["symbol"].upper(), "name": r["name"], "rank": r.get("cmc_rank"),
+                      "usd": q.get("price"), "cap": q.get("market_cap"), "vol": q.get("volume_24h"),
+                      "ch1": q.get("percent_change_1h"), "ch24": q.get("percent_change_24h"),
+                      "ch7": q.get("percent_change_7d"), "ch30": q.get("percent_change_30d"),
+                      "ch90": q.get("percent_change_90d")})
+    market = {"source": "cmc"}
+    try:
+        g = cmc_get("/v1/global-metrics/quotes/latest?convert=USD", key)
+        gq = (g.get("quote") or {}).get("USD") or {}
+        market.update({"cap": gq.get("total_market_cap"), "vol": gq.get("total_volume_24h"),
+                       "cap_ch24": gq.get("total_market_cap_yesterday_percentage_change"),
+                       "btc_dom": g.get("btc_dominance"), "eth_dom": g.get("eth_dominance")})
+    except Exception as e:  # noqa: BLE001
+        print(f"увага: CMC global: {e}", file=sys.stderr)
+    try:
+        f = cmc_get("/v3/fear-and-greed/latest", key)
+        market.update({"fng": f.get("value"), "fng_label": f.get("value_classification")})
+    except Exception as e:  # noqa: BLE001
+        print(f"увага: CMC fear&greed: {e}", file=sys.stderr)
+    return coins, market
 
 
 def crypto():
@@ -232,9 +277,23 @@ def main():
         coins = crypto()
         coins_upd = iso(now)
     except Exception as e:  # noqa: BLE001
-        print(f"увага: crypto: {e}", file=sys.stderr)
+        print(f"увага: CoinGecko: {e}", file=sys.stderr)
         coins = (old or {}).get("crypto", [])
         coins_upd = (old or {}).get("crypto_updated")
+    # CoinMarketCap — окремим файлом crypto_cmc.json і лише за наявності ключа (тобто у workflow, у гілку kursy-data,
+    # яка перезаписується без історії). Умови CMC: дані показуємо лише на сайті з підписом «Data provided by
+    # CoinMarketCap.com», не публікуємо як відкритий набір даних, не змішуємо з іншими джерелами й не зберігаємо в main.
+    key = os.environ.get("CMC_API_KEY", "").strip()
+    if key:
+        try:
+            cmc_coins, cmc_market = crypto_cmc(key)
+            dump(os.path.join(a.out, "crypto_cmc.json"),
+                 {"updated": iso(now), "source": "CoinMarketCap", "attribution": "Data provided by CoinMarketCap.com",
+                  "terms": "https://coinmarketcap.com/legal/pro-api-terms-commercial/",
+                  "coins": cmc_coins, "market": cmc_market})
+            print(f"crypto_cmc.json: {len(cmc_coins)} монет")
+        except Exception as e:  # noqa: BLE001 — помилку пишемо без ключа
+            print(f"увага: CoinMarketCap: {str(e).replace(key, '***')}", file=sys.stderr)
     data = {"updated": iso(now), "nbu": nbu_data, "banks": bl, "avg": average(bl),
             "crypto": coins, "crypto_updated": coins_upd,
             "sources": ["https://bank.gov.ua", "https://api.privatbank.ua", "https://api.monobank.ua",
