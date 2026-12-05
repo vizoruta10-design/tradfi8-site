@@ -233,6 +233,27 @@
     el.innerHTML = '<tr><th scope="row">monobank <small>крос-курс для операцій карткою</small></th><td><b>' + (v ? n(v, 4) : '—') + '</b>' +
       (v && r ? ' (' + pct((v - r) / r * 100) + ' до НБУ)' : '') + '</td></tr>';
   }
+  // Середній готівковий курс усіх банків (НБУ, kursf) і обсяги обміну населення (TRADFI8-332).
+  function mln(x) { return x == null ? '—' : n(x / 1e6, 1) + ' млн $'; }
+  function cashTable(el, D) {
+    var c = D.nbu_cash || {}, R = c.rates || {};
+    el.innerHTML = (el.getAttribute('data-cc') || HIST.join(',')).split(',').map(function (cc) {
+      var q = R[cc];
+      if (!q) return '';
+      var row = nbuRow(D, cc);
+      return '<tr><th scope="row">' + cc + ' <small>' + esc(row ? row.name : cc) + '</small></th><td><b>' + n(q.buy, 2) + '</b></td><td><b>' + n(q.sell, 2) + '</b></td><td>' +
+        n(q.sell - q.buy, 2) + '</td><td>' + n(row ? row.rate : null, 2) + '</td></tr>';
+    }).join('');
+    $$('[data-fx-cashdate]').forEach(function (s) { s.textContent = dmy(c.date); });
+  }
+  function peopleLine(el, D) {
+    var c = D.nbu_cash || {}, p = c.people || {};
+    if (!p.cash_bought) { el.textContent = ''; return; }
+    var bal = (p.cash_bought || 0) - (p.cash_sold || 0);
+    el.innerHTML = 'За ' + dmy(c.date) + ' населення купило в банках готівкової валюти на <b>' + mln(p.cash_bought) + '</b>, продало — на <b>' + mln(p.cash_sold) +
+      '</b> (у доларовому еквіваленті); ' + (bal >= 0 ? 'купівля переважала' : 'продаж переважав') + ' на ' + mln(Math.abs(bal)) +
+      '. Разом із безготівковими операціями: купили на ' + mln(p.all_bought) + ', продали на ' + mln(p.all_sold) + '.';
+  }
   function metalsTable(el, D) {
     el.innerHTML = (D.nbu.metals || []).map(function (r) {
       return '<tr><th scope="row">' + esc(r.name) + ' <small>' + r.cc + '</small></th><td><b>' + n(r.rate, 2) + '</b></td><td>' + n(r.rate / OZ, 2) + '</td><td>' + delta(r.rate, r.prev) + '</td></tr>';
@@ -437,6 +458,8 @@
     $$('[data-fx-best]').forEach(function (el) { bestList(el, D); });
     $$('[data-fx-cross]').forEach(function (el) { crossTable(el, D); });
     $$('[data-fx-metals]').forEach(function (el) { metalsTable(el, D); });
+    $$('[data-fx-cash]').forEach(function (el) { cashTable(el, D); });
+    $$('[data-fx-people]').forEach(function (el) { peopleLine(el, D); });
     $$('[data-fx-crypto]').forEach(function (el) { cryptoTable(el, D); });
     $$('[data-fx-matrix]').forEach(function (el) { matrixTable(el, D); });
     $$('[data-fx-quick]').forEach(function (el) { quickTable(el, D); });

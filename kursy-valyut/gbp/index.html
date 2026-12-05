@@ -36,7 +36,7 @@
   <div class="crumbs"><a href="/">Головна</a> › <a href="/kursy-valyut/">Курси валют</a> › Курс фунта сьогодні</div>
   <header class="art"><h1>Курс фунта сьогодні</h1><p class="lead">Офіційний курс британського фунта за НБУ, крос-курс у банку, зміна курсу, конвертер і графік до 5 років. Дані — з офіційних відкритих джерел.</p>
   <nav class="chips static fxnav" aria-label="Розділ «Курси валют»"><a class="chip" href="/kursy-valyut/">Огляд</a><a class="chip" href="/kursy-valyut/nbu/">НБУ і архів</a><a class="chip" href="/kursy-valyut/usd/">Долар</a><a class="chip" href="/kursy-valyut/eur/">Євро</a><a class="chip" href="/kursy-valyut/pln/">Злотий</a><a class="chip" aria-current="page" href="/kursy-valyut/gbp/">Фунт</a><a class="chip" href="/kursy-valyut/chf/">Франк</a><a class="chip" href="/kursy-valyut/konverter/">Конвертер</a><a class="chip" href="/kursy-valyut/kryptovaliuty/">Криптовалюти</a></nav></header>
-  <p class="fxmeta">Оновлено: <span data-fx-updated>05.12.2026 о 18:12 (Київ)</span>. Джерела: <a href="https://bank.gov.ua/ua/markets/exchangerates" rel="noopener">НБУ</a>, відкриті API банків. Довідково, не фінансова порада.</p>
+  <p class="fxmeta">Оновлено: <span data-fx-updated>05.12.2026 о 19:32 (Київ)</span>. Джерела: <a href="https://bank.gov.ua/ua/markets/exchangerates" rel="noopener">НБУ</a>, відкриті API банків. Довідково, не фінансова порада.</p>
 
   <section class="calcbox" id="nbu" aria-labelledby="h-nbu">
     <h2 id="h-nbu">Офіційний курс НБУ на <span data-fx-nbudate>05.12.2026</span></h2>
@@ -48,8 +48,16 @@
   <section class="calcbox" id="banky" aria-labelledby="h-bank">
     <h2 id="h-bank">Курс фунта в банку</h2>
     <div class="fxscroll"><table class="fxt"><thead><tr><th scope="col">Банк</th><th scope="col">Курс, ₴</th></tr></thead>
-    <tbody data-fx-cross data-cc="GBP"><tr><th scope="row">monobank <small>крос-курс для операцій карткою</small></th><td><b>59,1762</b> (<span class="fxup">+0,65%</span> до НБУ)</td></tr></tbody></table></div>
+    <tbody data-fx-cross data-cc="GBP"><tr><th scope="row">monobank <small>крос-курс для операцій карткою</small></th><td><b>59,1465</b> (<span class="fxup">+0,60%</span> до НБУ)</td></tr></tbody></table></div>
     <p class="note">Для GBP банки з відкритим API публікують лише крос-курс для оплат карткою за кордоном (одна ціна, без купівлі й продажу). Готівковий курс у відділенні й обміннику зазвичай гірший — уточнюйте у своєму банку.</p>
+  </section>
+
+  <section class="calcbox" id="vsi-banky" aria-labelledby="h-cash">
+    <h2 id="h-cash">Середній готівковий курс банків України за даними НБУ — британський фунт</h2>
+    <div class="fxscroll"><table class="fxt"><thead><tr><th scope="col">Валюта</th><th scope="col">Купівля</th><th scope="col">Продаж</th><th scope="col">Спред</th><th scope="col">Офіційний НБУ</th></tr></thead>
+    <tbody data-fx-cash data-cc="GBP"><tr><th scope="row">GBP <small>британський фунт</small></th><td><b>58,17</b></td><td><b>59,37</b></td><td>1,20</td><td>58,79</td></tr></tbody></table></div>
+    
+    <p class="note">Середньозважений курс, за яким <b>усі банки України</b> купували й продавали готівкову валюту за <span data-fx-cashdate>04.12.2026</span> (НБУ публікує дані за попередній робочий день). Це реальна середня ціна обміну по країні, а не курс одного банку. Джерело — <a href="https://bank.gov.ua/ua/open-data/api-dev" rel="noopener">відкриті дані НБУ</a> («Показники валютного ринку»).</p>
   </section>
 
   <section class="calcbox" id="zmina" aria-labelledby="h-chg">

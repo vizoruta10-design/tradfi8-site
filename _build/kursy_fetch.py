@@ -4,6 +4,8 @@
 Джерела:
 - НБУ — офіційний курс: bank.gov.ua/NBUStatService/v1/statdirectory/exchange?date=YYYYMMDD&json,
   історія: bank.gov.ua/NBU_Exchange/exchange_site?start=..&end=..&valcode=usd&json;
+- НБУ, «Показники валютного ринку» (statdirectory/kursf, TRADFI8-332): середньозважений курс купівлі й продажу
+  готівкової валюти по всіх банках України за попередній робочий день і обсяги купівлі/продажу валюти населенням;
 - ПриватБанк — публічний API api.privatbank.ua/p24api/pubinfo (coursid=5 — готівковий, 11 — безготівковий);
 - monobank — публічний API api.monobank.ua/bank/currency (купівля/продаж USD і EUR, крос-курси інших валют);
 - криптовалюти — офіційний API CoinMarketCap (pro-api.coinmarketcap.com), якщо задано змінну середовища CMC_API_KEY
@@ -86,6 +88,35 @@ def nbu(today):
     metals = [row(cc) for cc in METALS if cc in cur]
     return {"date": today.isoformat(), "prev_date": prev_date.isoformat(),
             "next_date": latest_date.isoformat() if has_next else None, "rates": rates, "metals": metals}
+
+
+CASH_CCY = ["USD", "EUR", "PLN", "GBP", "CHF"]
+
+
+def nbu_cash(today):
+    """Середньозважений готівковий курс усіх банків і обсяги операцій населення (НБУ, kursf).
+    НБУ публікує дані за попередній робочий день — шукаємо найсвіжішу дату з даними (до 10 днів назад)."""
+    codes = {str(r["r030"]).zfill(3): r["cc"] for r in get("https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json")
+             if r.get("cc")}
+    d = today
+    for _ in range(10):
+        rows = get(f"https://bank.gov.ua/NBUStatService/v1/statdirectory/kursf?date={d:%Y%m%d}&period=d&json")
+        rates = {}
+        for r in rows:
+            cc = codes.get(str(r.get("r030", "")).zfill(3))
+            if cc in CASH_CCY and r.get("id_api") in ("AvgKursBuy", "AvgKursSel"):
+                rates.setdefault(cc, {})["buy" if r["id_api"] == "AvgKursBuy" else "sell"] = r["value"]
+        if rates.get("USD", {}).get("buy"):
+            vol = {r["id_api"]: r["value"] for r in rows if r.get("r030") == "000"}
+            dt_s = rows[0]["dt"]
+            return {"date": f"{dt_s[0:4]}-{dt_s[4:6]}-{dt_s[6:8]}",
+                    "rates": {cc: v for cc, v in rates.items() if "buy" in v and "sell" in v},
+                    # з погляду населення: «купили» = банки продали готівку (TotalCashVolumSelUsdEqv) тощо
+                    "people": {"cash_bought": vol.get("TotalCashVolumSelUsdEqv"), "cash_sold": vol.get("TotalCashVolumBuyUsdEqv"),
+                               "all_bought": vol.get("TotalCliBuyFO"), "all_sold": vol.get("TotalCliSelFO")},
+                    "source": "https://bank.gov.ua/ua/open-data/api-dev"}
+        d -= dt.timedelta(days=1)
+    raise RuntimeError("НБУ kursf: немає даних за 10 днів")
 
 
 def privat(coursid):
@@ -274,6 +305,11 @@ def main():
         nbu_data["stale"] = True
     bl = banks(now, old)
     try:
+        cash = nbu_cash(today)
+    except Exception as e:  # noqa: BLE001
+        print(f"увага: НБУ kursf: {e}", file=sys.stderr)
+        cash = (old or {}).get("nbu_cash")
+    try:
         coins = crypto()
         coins_upd = iso(now)
     except Exception as e:  # noqa: BLE001
@@ -295,7 +331,7 @@ def main():
         except Exception as e:  # noqa: BLE001 — помилку пишемо без ключа
             print(f"увага: CoinMarketCap: {str(e).replace(key, '***')}", file=sys.stderr)
     data = {"updated": iso(now), "nbu": nbu_data, "banks": bl, "avg": average(bl),
-            "crypto": coins, "crypto_updated": coins_upd,
+            "nbu_cash": cash, "crypto": coins, "crypto_updated": coins_upd,
             "sources": ["https://bank.gov.ua", "https://api.privatbank.ua", "https://api.monobank.ua",
                         "https://api.coingecko.com"]}
     dump(rates_path, data)
