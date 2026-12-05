@@ -33,3 +33,18 @@
 .fxlinks a{display:block;background:#fff;border-radius:14px;padding:14px 16px;color:#1d1d1f}
 .fxlinks a b{display:block;color:#0066cc;margin-bottom:2px}
 @media(max-width:600px){.fxconv .fields,.fxlinks{grid-template-columns:1fr}.fxt{font-size:15px}}
+/* TRADFI8-332: розширення за зразком minfin.com.ua */
+.fxnav{margin:18px 0 0}
+.fxnav .chip{display:inline-flex;align-items:center;text-decoration:none}
+.fxnav .chip[aria-current="page"]{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+.fxt td.fxbest,span.fxbest{background:#e6f4ea;font-weight:600;border-radius:6px}
+span.fxbest{padding:1px 6px}
+.fxbestl{margin:4px 0 10px;padding-left:20px;font-size:15px}
+.fxbestl li{margin:4px 0}
+.fxarch{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:0 0 12px}
+.fxarch .fld{flex:1 1 220px}
+.fxarch input[type=date]{font-size:20px}
+.fxmx td,.fxmx th{white-space:nowrap}
+.fxconv h3{margin:22px 0 6px;font-size:19px}
+.fxchart svg{touch-action:pan-y}
+@media(max-width:600px){.hide-s{display:none}}
