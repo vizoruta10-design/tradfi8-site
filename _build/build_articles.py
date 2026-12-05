@@ -1043,11 +1043,16 @@ FILTER_JS = """<script>
     });
     if(empty)empty.hidden=n>0;
   }
-  chips.forEach(function(c){c.addEventListener('click',function(){
+  function pick(c,push){
     cur=c.getAttribute('data-f'); chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')}); apply();
-  })});
+    if(push&&history.replaceState){var p=new URLSearchParams(location.search);if(cur)p.set('tema',cur);else p.delete('tema');
+      var s=p.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:''));}
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){pick(c,true)})});
   if(q)q.addEventListener('input',apply);
-  var u=new URLSearchParams(location.search).get('q'); if(q&&u){q.value=u;apply();}
+  var P=new URLSearchParams(location.search), u=P.get('q'), tm=P.get('tema');
+  if(q&&u){q.value=u;apply();}
+  if(tm)chips.forEach(function(c){if(c.getAttribute('data-f')===tm)pick(c,false)});
 })();
 </script>"""
 
@@ -1200,7 +1205,7 @@ def build_article(a, others):
     out = head(f"{a['title']} — TradFi8", a.get("seo_desc", a["desc"]), url, ld)
     out += f"""<main>
 <div class="wrap">
-  <div class="crumbs"><a href="/">Головна</a> › <a href="/statti/">Статті</a> › {esc(a['tag'])}</div>
+  <div class="crumbs"><a href="/">Головна</a> › <a href="/statti/">Статті</a> › <a href="/statti/?tema={quote(a['tag'])}">{esc(a['tag'])}</a></div>
   <header class="art">
     <span class="tag">{esc(a['tag'])}</span>
     <h1>{esc(a['title'])}</h1>
@@ -1231,9 +1236,10 @@ def build_article(a, others):
     write(os.path.join("statti", a["slug"]), out)
 
 
-def chips(tags):
+def chips(tags, counts=None):
     b = '<button class="chip" type="button" data-f="" aria-pressed="true">Усі</button>'
-    b += "".join(f'<button class="chip" type="button" data-f="{esc(t)}" aria-pressed="false">{esc(t)}</button>' for t in tags)
+    b += "".join(f'<button class="chip" type="button" data-f="{esc(t)}" aria-pressed="false">{esc(t)}'
+                 + (f' <span class="n">{counts[t]}</span>' if counts else '') + '</button>' for t in tags)
     return f'<div class="chips" role="group" aria-label="Категорії">{b}</div>'
 
 
@@ -1245,10 +1251,11 @@ def build_index():
                       for a in ARTICLES]}
     desc = "Статті TradFi8 про гроші простими словами: депозити, ОВДП, бюджет, інфляція, безпека, крипто й інвестиції."
     out = head("Статті — TradFi8", desc, url, ld, "website")
-    tags = []
+    tags, counts = [], {}
     for a in ARTICLES:
         if a["tag"] not in tags:
             tags.append(a["tag"])
+        counts[a["tag"]] = counts.get(a["tag"], 0) + 1
     items = "\n".join(
         f'<a class="card" data-tag="{esc(a["tag"])}" href="/statti/{a["slug"]}/"><span class="tag">{esc(a["tag"])} · {a["minutes"]} хв</span>'
         f'<h2 class="ct">{esc(a["title"])}</h2><p>{esc(a["desc"])}</p></a>' for a in ARTICLES)
@@ -1258,7 +1265,7 @@ def build_index():
   <header class="art"><h1>Статті.</h1><p class="lead">Гроші простими словами — українською. {len(ARTICLES)} матеріалів, нові щотижня.</p>
   <p class="relline">Новачок? <a href="/pochatok/">Почніть тут</a> · <a href="/slovnyk/">Словник термінів</a> · <a href="/feed.xml">RSS</a></p></header>
   <label class="search"><span class="sr">Пошук статей</span><input id="q" type="search" placeholder="Пошук: депозит, шахраї, інфляція…" autocomplete="off"></label>
-  {chips(tags)}
+  {chips(tags, counts)}
   <div class="list">
 {items}
   <p id="empty" class="emptymsg" hidden>Нічого не знайдено. Спробуйте інше слово.</p>
