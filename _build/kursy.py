@@ -103,6 +103,9 @@ FAQ_MAIN += [
     ("Що таке крос-курс?",
      "Це курс однієї іноземної валюти до іншої, розрахований через гривню. Наприклад, скільки злотих коштує 1 євро: "
      "курс EUR за НБУ ділимо на курс PLN за НБУ. Крос-курси для популярних валют — у таблиці на сторінці конвертера."),
+    ("Що таке середній готівковий курс банків за даними НБУ?",
+     "Це середньозважений курс, за яким усі банки України купували й продавали готівкову валюту за попередній робочий день. "
+     "Національний банк публікує його у відкритих даних. Він показує реальну середню ціну обміну по країні, а не курс окремого банку."),
     ("Чи можна подивитися курс НБУ на минулу дату?",
      "Так. На сторінці «НБУ і архів» оберіть дату — таблиця покаже офіційний курс того дня просто з API Національного банку "
      "і порівняє його з сьогоднішнім."),
@@ -188,6 +191,48 @@ def _cross_section(B, D, cc):
     <div class="fxscroll"><table class="fxt"><thead><tr><th scope="col">Банк</th><th scope="col">Курс, ₴</th></tr></thead>
     <tbody data-fx-cross data-cc="{cc}"><tr><th scope="row">monobank <small>крос-курс для операцій карткою</small></th><td><b>{_n(val, 4) if val else "—"}</b>{diff}</td></tr></tbody></table></div>
     <p class="note">Для {cc} банки з відкритим API публікують лише крос-курс для оплат карткою за кордоном (одна ціна, без купівлі й продажу). Готівковий курс у відділенні й обміннику зазвичай гірший — уточнюйте у своєму банку.</p>
+  </section>"""
+
+
+def _mln(x):
+    return "—" if x is None else _n(x / 1e6, 1) + " млн $"
+
+
+def _cash_rows(B, D, ccs):
+    c = (D or {}).get("nbu_cash") or {}
+    nbu = {r["cc"]: r["rate"] for r in (D or {}).get("nbu", {}).get("rates", [])}
+    rows = ""
+    for cc in ccs:
+        q = c.get("rates", {}).get(cc)
+        if not q:
+            continue
+        rows += (f'<tr><th scope="row">{cc} <small>{P.CCY[cc][1]}</small></th><td><b>{_n(q["buy"], 2)}</b></td><td><b>{_n(q["sell"], 2)}</b></td>'
+                 f'<td>{_n(q["sell"] - q["buy"], 2)}</td><td>{_n(nbu.get(cc), 2)}</td></tr>')
+    return rows
+
+
+def _cash_people(D):
+    c = (D or {}).get("nbu_cash") or {}
+    p = c.get("people") or {}
+    if not p.get("cash_bought"):
+        return ""
+    bal = (p.get("cash_bought") or 0) - (p.get("cash_sold") or 0)
+    return (f'За {_dmy(c.get("date"))} населення купило в банках готівкової валюти на <b>{_mln(p.get("cash_bought"))}</b>, '
+            f'продало — на <b>{_mln(p.get("cash_sold"))}</b> (у доларовому еквіваленті); '
+            f'{"купівля переважала" if bal >= 0 else "продаж переважав"} на {_mln(abs(bal))}. '
+            f'Разом із безготівковими операціями: купили на {_mln(p.get("all_bought"))}, продали на {_mln(p.get("all_sold"))}.')
+
+
+def _cash_section(B, D, ccs):
+    c = (D or {}).get("nbu_cash") or {}
+    one = len(ccs) == 1
+    people = "" if one else f'<p class="fxpeople" data-fx-people>{_cash_people(D)}</p>'
+    return f"""<section class="calcbox" id="vsi-banky" aria-labelledby="h-cash">
+    <h2 id="h-cash">Середній готівковий курс {"" if one else "у "}банків України за даними НБУ{" — " + P.CCY[ccs[0]][1] if one else ""}</h2>
+    <div class="fxscroll"><table class="fxt"><thead><tr><th scope="col">Валюта</th><th scope="col">Купівля</th><th scope="col">Продаж</th><th scope="col">Спред</th><th scope="col">Офіційний НБУ</th></tr></thead>
+    <tbody data-fx-cash data-cc="{",".join(ccs)}">{_cash_rows(B, D, ccs)}</tbody></table></div>
+    {people}
+    <p class="note">Середньозважений курс, за яким <b>усі банки України</b> купували й продавали готівкову валюту за <span data-fx-cashdate>{_dmy(c.get("date"))}</span> (НБУ публікує дані за попередній робочий день). Це реальна середня ціна обміну по країні, а не курс одного банку. Джерело — <a href="https://bank.gov.ua/ua/open-data/api-dev" rel="noopener">відкриті дані НБУ</a> («Показники валютного ринку»).</p>
   </section>"""
 
 
@@ -443,6 +488,7 @@ def build_all(B):
         return "\n\n  ".join([
             _nbu_section(B, D, MAIN_SET, "main"),
             _bank_section(B, D, ["USD", "EUR"]),
+            _cash_section(B, D, HIST),
             _chg_section(B, H, HIST),
             _conv_section(B, D),
             _chart_section(),
@@ -463,7 +509,7 @@ def build_all(B):
         bank = (lambda D, cc=cc: _bank_section(B, D, [cc])) if cc in ("USD", "EUR") else (lambda D, cc=cc: _cross_section(B, D, cc))
 
         def body_cc(D, cc=cc, bank=bank):
-            parts = [_nbu_section(B, D, [cc], cc, more=True), bank(D), _chg_section(B, H, [cc], f"Як змінився курс {P.CCY[cc][4]}"),
+            parts = [_nbu_section(B, D, [cc], cc, more=True), bank(D), _cash_section(B, D, [cc]), _chg_section(B, H, [cc], f"Як змінився курс {P.CCY[cc][4]}"),
                      _conv_section(B, D, cc), _chart_section(cc)]
             if cc == "USD":
                 parts.append(PROBLEM.strip())
