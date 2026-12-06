@@ -1034,7 +1034,7 @@ def tg_cta(body):
 FILTER_JS = """<script>
 (function(){
   var q=document.getElementById('q'), chips=[].slice.call(document.querySelectorAll('.chip')),
-      items=[].slice.call(document.querySelectorAll('[data-tag]')), empty=document.getElementById('empty'), cur='';
+      items=[].slice.call(document.querySelectorAll('[data-tag]')), empty=document.getElementById('empty'), intros=[].slice.call(document.querySelectorAll('[data-intro]')), cur='';
   function apply(){
     var t=(q&&q.value||'').toLowerCase().trim(), n=0;
     items.forEach(function(el){
@@ -1042,6 +1042,7 @@ FILTER_JS = """<script>
       el.hidden=!ok; if(ok)n++;
     });
     if(empty)empty.hidden=n>0;
+    intros.forEach(function(el){el.hidden=el.getAttribute('data-intro')!==cur});
   }
   function pick(c,push){
     cur=c.getAttribute('data-f'); chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')}); apply();
@@ -1236,6 +1237,40 @@ def build_article(a, others):
     write(os.path.join("statti", a["slug"]), out)
 
 
+# Вступ до рубрики на /statti/ (беклог п. 12, крок 2): видно, коли обрано рубрику (?tema=…).
+# Без цифр — лише орієнтир, з чого почати; рубрику без вступу просто пропускаємо.
+TEMA_INTRO = {
+    "Депозити": ("Як вибрати вклад, що перевірити в договорі, скільки забирають податки й що буде з грошима, якщо банк збанкрутує.",
+                 [("/statti/yak-chytaty-dohovir-depozytu/", "Як читати договір депозиту"), ("/kalkulyatory/depozyt/", "Калькулятор депозиту")]),
+    "Облігації": ("ОВДП і військові облігації: як вони працюють, де їх купити й чим відрізняються від депозиту.",
+                  [("/statti/ovdp/", "Як працюють ОВДП"), ("/statti/yak-kupyty-ovdp/", "Як купити ОВДП покроково")]),
+    "Бюджет": ("Як розподіляти зарплату, відкладати регулярно й зібрати фінансову подушку без жорсткої економії.",
+               [("/statti/pravylo-50-30-20/", "Правило 50/30/20"), ("/kalkulyatory/podushka/", "Калькулятор подушки")]),
+    "Безпека": ("Як розпізнати шахраїв і налаштувати картку й банківський застосунок так, щоб гроші було важко вкрасти.",
+                [("/statti/yak-ne-potrapyty-na-shakhraiv/", "7 правил проти шахраїв"), ("/statti/yak-zakhystyty-kartku-i-zastosunok/", "10 налаштувань картки")]),
+    "Інвестиції": ("З чого почати інвестувати, які питання поставити собі до першої покупки й як працює складний відсоток.",
+                   [("/statti/persha-investytsiia/", "Перша інвестиція"), ("/kalkulyatory/skladnyi-vidsotok/", "Калькулятор складного відсотка")]),
+    "Економіка": ("Інфляція й облікова ставка НБУ простими словами: чому вони важливі для вашого гаманця.",
+                  [("/statti/infliatsiia/", "Інфляція простими словами"), ("/statti/oblikova-stavka/", "Облікова ставка за 2 хвилини")]),
+    "Кредити": ("Як порахувати справжню ціну кредиту й не потрапити на «0%», за якими ховаються комісії.",
+                [("/statti/realna-stavka-kredytu/", "Реальна ставка кредиту"), ("/kalkulyatory/kredyt/", "Кредитний калькулятор")]),
+    "Крипто": ("Базова безпека в криптовалютах: як зберігати доступ до гаманця й не втратити кошти.",
+               [("/statti/seed-fraza/", "Seed-фраза: 12 слів")]),
+}
+
+
+def tema_intros(tags):
+    out = []
+    for t in tags:
+        if t not in TEMA_INTRO:
+            continue
+        text, links = TEMA_INTRO[t]
+        ls = " · ".join(f'<a href="{u}">{esc(n)}</a>' for u, n in links)
+        out.append(f'<div class="temaintro" data-intro="{esc(t)}" hidden><p><b>{esc(t)}.</b> {esc(text)}</p>'
+                   f'<p class="relline">Почніть з: {ls}</p></div>')
+    return "\n  ".join(out)
+
+
 def chips(tags, counts=None):
     b = '<button class="chip" type="button" data-f="" aria-pressed="true">Усі</button>'
     b += "".join(f'<button class="chip" type="button" data-f="{esc(t)}" aria-pressed="false">{esc(t)}'
@@ -1266,6 +1301,7 @@ def build_index():
   <p class="relline">Новачок? <a href="/pochatok/">Почніть тут</a> · <a href="/slovnyk/">Словник термінів</a> · <a href="/feed.xml">RSS</a></p></header>
   <label class="search"><span class="sr">Пошук статей</span><input id="q" type="search" placeholder="Пошук: депозит, шахраї, інфляція…" autocomplete="off"></label>
   {chips(tags, counts)}
+  {tema_intros(tags)}
   <div class="list">
 {items}
   <p id="empty" class="emptymsg" hidden>Нічого не знайдено. Спробуйте інше слово.</p>

@@ -75,7 +75,7 @@
 <script>
 (function(){
   var q=document.getElementById('q'), chips=[].slice.call(document.querySelectorAll('.chip')),
-      items=[].slice.call(document.querySelectorAll('[data-tag]')), empty=document.getElementById('empty'), cur='';
+      items=[].slice.call(document.querySelectorAll('[data-tag]')), empty=document.getElementById('empty'), intros=[].slice.call(document.querySelectorAll('[data-intro]')), cur='';
   function apply(){
     var t=(q&&q.value||'').toLowerCase().trim(), n=0;
     items.forEach(function(el){
@@ -83,6 +83,7 @@
       el.hidden=!ok; if(ok)n++;
     });
     if(empty)empty.hidden=n>0;
+    intros.forEach(function(el){el.hidden=el.getAttribute('data-intro')!==cur});
   }
   function pick(c,push){
     cur=c.getAttribute('data-f'); chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')}); apply();
