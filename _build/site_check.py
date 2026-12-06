@@ -54,7 +54,7 @@ def sitemap_urls(base):
     return [e.text.strip().replace("https://tradfi8.com.ua", base) for e in root.findall("s:url/s:loc", ns)]
 
 
-def check_with_retry(check_page, browser, url, base, device, size):
+def check_page(browser, url, base, device, size):
     problems = []
     ctx = browser.new_context(viewport={"width": size[0], "height": size[1]}, locale="uk-UA",
                               is_mobile=device == "телефон", has_touch=device == "телефон")
@@ -135,7 +135,7 @@ def main():
         browser = p.chromium.launch()
         for url in urls:
             for device, size in VIEWPORTS.items():
-                for prob in dict.fromkeys(check_page(browser, url, base, device, size)):
+                for prob in dict.fromkeys(check_with_retry(check_page, browser, url, base, device, size)):
                     findings.append((url[len(base):] or "/", device, prob))
         ctx = browser.new_context()
         r = ctx.new_page().goto(base + "/tsiiei-storinky-nemaie-site-check/", timeout=45000)
