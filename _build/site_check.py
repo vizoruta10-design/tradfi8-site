@@ -8,6 +8,7 @@
 import argparse
 import re
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -15,6 +16,11 @@ from playwright.sync_api import sync_playwright
 
 VIEWPORTS = {"комп'ютер": (1280, 800), "телефон": (390, 844)}
 BAD_TEXT = ("NaN", "Infinity", "undefined")
+# Разовий 5xx від GitHub Pages зникає за хвилину, а відкривав задачу site-error (#24, #27, #29, #31, #36, #37 —
+# усі закрились самі наступною перевіркою). Сторінку з 5xx перевіряємо ще RETRIES разів з паузою; у звіт іде лише стійкий збій.
+TRANSIENT = re.compile(r"(5\d\d на |сторінка відповіла 5\d\d)")
+RETRIES = 2
+RETRY_PAUSE = 30
 # Контрольні приклади калькуляторів: сторінка → список (що ввести, {id поля: очікувані цифри}).
 # Порожнє «що ввести» — значення за замовчуванням. Цифри пораховано окремо від сайту (формули нижче).
 CONTROL = {
@@ -48,7 +54,7 @@ def sitemap_urls(base):
     return [e.text.strip().replace("https://tradfi8.com.ua", base) for e in root.findall("s:url/s:loc", ns)]
 
 
-def check_page(browser, url, base, device, size):
+def check_with_retry(check_page, browser, url, base, device, size):
     problems = []
     ctx = browser.new_context(viewport={"width": size[0], "height": size[1]}, locale="uk-UA",
                               is_mobile=device == "телефон", has_touch=device == "телефон")
@@ -98,6 +104,17 @@ def check_page(browser, url, base, device, size):
         problems.append(f"не вдалося відкрити: {e}".splitlines()[0])
     finally:
         ctx.close()
+    return problems
+
+
+def check_with_retry(check, *args, pause=RETRY_PAUSE, sleep=time.sleep):
+    """check(*args) → список проблем; якщо серед них є 5xx — повторити до RETRIES разів, повернути останній результат."""
+    problems = check(*args)
+    for _ in range(RETRIES):
+        if not any(TRANSIENT.match(p) for p in problems):
+            break
+        sleep(pause)
+        problems = check(*args)
     return problems
 
 
