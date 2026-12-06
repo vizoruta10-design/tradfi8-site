@@ -8,6 +8,7 @@
 import argparse
 import re
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -15,6 +16,11 @@ from playwright.sync_api import sync_playwright
 
 VIEWPORTS = {"комп'ютер": (1280, 800), "телефон": (390, 844)}
 BAD_TEXT = ("NaN", "Infinity", "undefined")
+# Разовий 5xx від GitHub Pages зникає за хвилину, а відкривав задачу site-error (#24, #27, #29, #31, #36, #37 —
+# усі закрились самі наступною перевіркою). Сторінку з 5xx перевіряємо ще RETRIES разів з паузою; у звіт іде лише стійкий збій.
+TRANSIENT = re.compile(r"(5\d\d на |сторінка відповіла 5\d\d)")
+RETRIES = 2
+RETRY_PAUSE = 30
 # Контрольні приклади калькуляторів: сторінка → список (що ввести, {id поля: очікувані цифри}).
 # Порожнє «що ввести» — значення за замовчуванням. Цифри пораховано окремо від сайту (формули нижче).
 CONTROL = {
@@ -101,6 +107,17 @@ def check_page(browser, url, base, device, size):
     return problems
 
 
+def check_with_retry(check, *args, pause=RETRY_PAUSE, sleep=time.sleep):
+    """check(*args) → список проблем; якщо серед них є 5xx — повторити до RETRIES разів, повернути останній результат."""
+    problems = check(*args)
+    for _ in range(RETRIES):
+        if not any(TRANSIENT.match(p) for p in problems):
+            break
+        sleep(pause)
+        problems = check(*args)
+    return problems
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="https://tradfi8.com.ua")
@@ -118,7 +135,7 @@ def main():
         browser = p.chromium.launch()
         for url in urls:
             for device, size in VIEWPORTS.items():
-                for prob in dict.fromkeys(check_page(browser, url, base, device, size)):
+                for prob in dict.fromkeys(check_with_retry(check_page, browser, url, base, device, size)):
                     findings.append((url[len(base):] or "/", device, prob))
         ctx = browser.new_context()
         r = ctx.new_page().goto(base + "/tsiiei-storinky-nemaie-site-check/", timeout=45000)
