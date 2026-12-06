@@ -290,6 +290,16 @@ def main():
     for u in sorted(page_urls - set(locs)):
         errors.append(f"sitemap.xml: сторінки {u} немає в sitemap")
 
+    # Лічильник статей на головній = кількість статей /statti/<slug>/ (TRADFI8-352: було «12 статей» при 20+).
+    n_art = sum(os.path.isfile(os.path.join(ROOT, "statti", d, "index.html"))
+                for d in os.listdir(os.path.join(ROOT, "statti")))
+    home = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    m = re.findall(r'<span data-count="statti">(\d+) ', home)
+    if len(m) != 1:
+        errors.append(f'index.html: має бути рівно один лічильник <span data-count="statti">, зараз {len(m)}')
+    elif int(m[0]) != n_art:
+        errors.append(f"index.html: на головній «{m[0]} статей», а статей {n_art} — перезберіть build_articles.py")
+
     for slug in DEBT:
         if not os.path.isfile(os.path.join(ROOT, "statti", slug, "index.html")):
             errors.append(f"_build/check_site.py: у DEBT є «{slug}», але такої статті немає — приберіть рядок")

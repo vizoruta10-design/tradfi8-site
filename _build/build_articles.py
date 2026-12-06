@@ -1593,10 +1593,37 @@ def build_sitemap():
                 + body + "\n</urlset>\n")
 
 
+def plural_uk(n, one, few, many):
+    """1 стаття, 2 статті, 5 статей (українські форми множини)."""
+    if n % 10 == 1 and n % 100 != 11:
+        return one
+    if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+        return few
+    return many
+
+
+HOME_COUNT_RE = re.compile(r'(<span data-count="statti">)[^<]*(</span>)')
+
+
+def build_home_counts():
+    """Лічильник статей на головній рахується з ARTICLES під час збірки (TRADFI8-352), а не вручну."""
+    path = os.path.join(ROOT, "index.html")
+    html = open(path, encoding="utf-8").read()
+    n = len(ARTICLES)
+    text = f"{n} {plural_uk(n, 'стаття', 'статті', 'статей')}"
+    new, k = HOME_COUNT_RE.subn(lambda m: m.group(1) + text + m.group(2), html)
+    if k != 1:
+        raise SystemExit(f"index.html: має бути рівно один <span data-count=\"statti\">, зараз {k}")
+    if new != html:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new)
+
+
 if __name__ == "__main__":
     for i, a in enumerate(ARTICLES):
         build_article(a, related(i))
     build_index()
+    build_home_counts()
     build_video()
     pages_q1.build_all(sys.modules[__name__])  # окремі калькулятори + /kalkulyatory/ + сторінки довіри
     build_faq()
