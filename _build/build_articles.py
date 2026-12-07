@@ -1321,7 +1321,7 @@ def build_index():
     out += f"""<main>
 <div class="wrap">
   <div class="crumbs"><a href="/">Головна</a> › Статті</div>
-  <header class="art"><h1>Статті.</h1><p class="lead">Гроші простими словами — українською. {len(ARTICLES)} матеріалів, нові щотижня.</p>
+  <header class="art"><h1>Статті.</h1><p class="lead">Гроші простими словами — українською. {len(ARTICLES)} {plural_uk(len(ARTICLES), "матеріал", "матеріали", "матеріалів")}, нові щотижня.</p>
   <p class="relline">Новачок? <a href="/pochatok/">Почніть тут</a> · <a href="/slovnyk/">Словник термінів</a> · <a href="/feed.xml">RSS</a></p></header>
   <label class="search"><span class="sr">Пошук статей</span><input id="q" type="search" placeholder="Пошук: депозит, шахраї, інфляція…" autocomplete="off"></label>
   {chips(tags, counts)}

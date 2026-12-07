@@ -6,7 +6,15 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Біткоїн-ETF простими словами: що це, скільки коштує і кому підходить</title>
+    <link>https://tradfi8.com.ua/statti/bitkoin-etf/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/bitkoin-etf/</guid>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 +0200</pubDate>
+    <category>Крипто</category>
+    <description>Біткоїн-ETF простими словами: як працює спотовий фонд, комісії 0,15–1,5% на рік, ризики, порівняння з купівлею біткоїна напряму, ліміт НБУ 200 тис. грн на місяць і податок 23% з прибутку.</description>
+  </item>
   <item>
     <title>Як захистити картку й банківський застосунок: 10 налаштувань</title>
     <link>https://tradfi8.com.ua/statti/yak-zakhystyty-kartku-i-zastosunok/</link>
@@ -158,14 +166,6 @@
     <pubDate>Tue, 24 Nov 2026 09:00:00 +0200</pubDate>
     <category>Депозити</category>
     <description>Як працює Фонд гарантування вкладів, які гроші він повертає і що перевірити у своєму банку вже зараз.</description>
-  </item>
-  <item>
-    <title>Як працюють ОВДП і чи варто їх купувати</title>
-    <link>https://tradfi8.com.ua/statti/ovdp/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/ovdp/</guid>
-    <pubDate>Sat, 21 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Облігації</category>
-    <description>Що таке облігації внутрішньої державної позики, як на них отримують дохід, які ризики і де їх купити.</description>
   </item>
 </channel>
 </rss>
