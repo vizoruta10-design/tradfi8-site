@@ -1047,8 +1047,10 @@ BYLINE = ('<p class="byline">Підготувала <a href="/pro-redaktsiiu/">�
 
 # Заклик у Telegram наприкінці кожної статті й калькулятора (TRADFI8-242, ідея 1 з TRADFI8-225).
 # data-track додає tag_clicks() під час write(). Не дублюємо, якщо в тілі сторінки вже є такий блок.
-TG_CTA = ('<p class="tgcta">✈️ Огляд ринку щоранку й обговорення — у Telegram TradFi8 → '
-          '<a href="https://t.me/tradfi8" rel="noopener">t.me/tradfi8</a></p>')
+# 07.12.2026 (TRADFI8-393): за листопад–грудень 0 кліків по текстовому посиланню — робимо помітну кнопку з користю.
+TG_CTA = ('<p class="tgcta">📊 <b>Щоранку о 07:00 — ринок за 1 хвилину:</b> курс НБУ, біткоїн, головна подія дня. '
+          'Безкоштовно, без спаму — у Telegram TradFi8.<br>'
+          '<a class="btn" href="https://t.me/tradfi8" rel="noopener">Підписатися в Telegram</a></p>')
 
 
 def tg_cta(body):
