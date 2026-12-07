@@ -1146,6 +1146,7 @@ TRACK_TARGETS = (
     ("https://instagram.com/tradfi8", "instagram"),
     ("https://www.facebook.com/profile.php?id=61594823204643", "facebook"),
     ("https://x.com/TradFi8", "x"),
+    ("https://www.linkedin.com/company/tradfi8", "linkedin"),
 )
 
 
