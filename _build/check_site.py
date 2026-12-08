@@ -37,8 +37,6 @@ DEBT = {
     "bank-zbankrutuvav-depozyt": {"links": 1, "faq": False},
     "depozyt-chy-ovdp": {"faq": False},
     "finansova-podushka": {"faq": False},
-    "infliatsiia": {"faq": False},
-    "viiskovyi-zbir-z-depozytu": {"links": 2},
 }
 TEXT_EXT = {".html", ".css", ".js", ".json", ".xml", ".txt", ".md", ".py", ".yml", ".yaml", ".svg"}
 

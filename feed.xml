@@ -6,7 +6,23 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Військовий збір з депозиту: чому 5% і що це змінює для вкладника</title>
+    <link>https://tradfi8.com.ua/statti/viiskovyi-zbir-z-depozytu/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/viiskovyi-zbir-z-depozytu/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 +0200</pubDate>
+    <category>Депозити</category>
+    <description>Військовий збір з депозиту — 5% з відсотків з 01.12.2024 (раніше 1,5%). Як утримують, приклади, кого стосується пільга 1,5%, чому з ОВДП збору немає.</description>
+  </item>
+  <item>
+    <title>Інфляція простими словами: чому гроші дешевшають</title>
+    <link>https://tradfi8.com.ua/statti/infliatsiia/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/infliatsiia/</guid>
+    <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
+    <category>Економіка</category>
+    <description>Що таке інфляція, як її рахують, звідки вона береться, як порахувати реальну дохідність і захистити заощадження. Прогноз НБУ.</description>
+  </item>
   <item>
     <title>Біткоїн-ETF простими словами: що це, скільки коштує і кому підходить</title>
     <link>https://tradfi8.com.ua/statti/bitkoin-etf/</link>
@@ -104,14 +120,6 @@
     <description>Податок з депозиту 2026: 18% ПДФО і 5% військового збору — разом 23% з відсотків. Приклади розрахунку, валютні вклади, іноземні банки, ОВДП без податку.</description>
   </item>
   <item>
-    <title>Військовий збір з депозиту: чому 5% і що це змінює для вкладника</title>
-    <link>https://tradfi8.com.ua/statti/viiskovyi-zbir-z-depozytu/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/viiskovyi-zbir-z-depozytu/</guid>
-    <pubDate>Sat, 28 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Депозити</category>
-    <description>Військовий збір з депозиту — 5% з відсотків з 01.12.2024 (раніше 1,5%). Як утримують, приклади, кого стосується пільга 1,5%, чому з ОВДП збору немає.</description>
-  </item>
-  <item>
     <title>Правило 50/30/20: простий спосіб розподілити зарплату</title>
     <link>https://tradfi8.com.ua/statti/pravylo-50-30-20/</link>
     <guid isPermaLink="true">https://tradfi8.com.ua/statti/pravylo-50-30-20/</guid>
@@ -126,14 +134,6 @@
     <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
     <category>Бюджет</category>
     <description>Скільки грошей має бути у фінансовій подушці, як порахувати свої витрати, де тримати запас і яких помилок уникати.</description>
-  </item>
-  <item>
-    <title>Інфляція простими словами: чому гроші дешевшають</title>
-    <link>https://tradfi8.com.ua/statti/infliatsiia/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/infliatsiia/</guid>
-    <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Економіка</category>
-    <description>Що таке інфляція, як її рахують, звідки вона береться, як порахувати реальну дохідність і захистити заощадження. Прогноз НБУ.</description>
   </item>
   <item>
     <title>Відсотки на відсотки: як 10 000 ₴ стають 174 494 ₴</title>
