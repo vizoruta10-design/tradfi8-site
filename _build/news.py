@@ -7,11 +7,17 @@
 """
 import json
 import os
+import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 UPDATED = "2026-11-28"
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "news_data")
 INDEX_LIMIT = 60  # скільки новин показує /novyny/; решта — в архіві за місяцями
+HOME_LIMIT = 20  # стрічка «Новини» на головній (TRADFI8-434): 20 найсвіжіших із часом публікації
+MONTHS_GEN = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня",
+              "вересня", "жовтня", "листопада", "грудня"]
 MONTHS = ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень",
           "Вересень", "Жовтень", "Листопад", "Грудень"]
 REQUIRED = ("slug", "tag", "title", "desc", "date", "what", "means", "sources", "read")
@@ -57,6 +63,19 @@ DISC = ("Новина має інформаційний і освітній ха
         "Цифри — за даними першоджерел на дату публікації; перевіряйте актуальні умови перед рішенням.")
 
 
+def when(B, n):
+    """«08.12.2026, 12:00» — дата й час публікації (час необов'язковий)."""
+    return B.fmt_date(n["date"]) + (f", {n['time']}" if n.get("time") else "")
+
+
+def iso(n):
+    """datePublished для розмітки: з часом і київським поясом, якщо час відомий."""
+    if not n.get("time"):
+        return n["date"]
+    dt = datetime.fromisoformat(f"{n['date']}T{n['time']}").replace(tzinfo=ZoneInfo("Europe/Kyiv"))
+    return dt.isoformat()
+
+
 def _url(B, n=None):
     return f"{B.SITE}/novyny/{n['slug']}/" if n else f"{B.SITE}/novyny/"
 
@@ -65,7 +84,7 @@ def build_item(B, n, others):
     url = _url(B, n)
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "NewsArticle", "headline": n["title"], "description": n["desc"], "inLanguage": "uk",
-         "datePublished": n["date"], "dateModified": n.get("updated", n["date"]), "mainEntityOfPage": url,
+         "datePublished": iso(n), "dateModified": n.get("updated", iso(n)), "mainEntityOfPage": url,
          "image": f"{B.SITE}/og-image.png",
          "author": {"@type": "Organization", "name": "Редакція TradFi8", "url": B.SITE + "/pro-redaktsiiu/"},
          "publisher": {"@type": "Organization", "name": "TradFi8",
@@ -78,7 +97,7 @@ def build_item(B, n, others):
     src = " · ".join(f'<a href="{u}" rel="noopener">{B.esc(t)}</a>' for t, u in n["sources"])
     read = " · ".join(f'<a href="{h}">{B.esc(t)}</a>' for h, t in n["read"])
     cards = "".join(
-        f'<a class="card" href="/novyny/{o["slug"]}/"><span class="tag">{B.esc(o["tag"])} · {B.fmt_date(o["date"])}</span>'
+        f'<a class="card" href="/novyny/{o["slug"]}/"><span class="tag">{B.esc(o["tag"])} · {when(B, o)}</span>'
         f'<h3>{B.esc(o["title"])}</h3><p>{B.esc(o["desc"])}</p></a>' for o in others)
     out = B.head(f"{n['title']} — Новини TradFi8", n["desc"], url, ld)
     out += f"""<main>
@@ -88,7 +107,7 @@ def build_item(B, n, others):
     <span class="tag">{B.esc(n['tag'])}</span>
     <h1>{B.esc(n['title'])}</h1>
     <p class="lead">{B.esc(n['desc'])}</p>
-    <p class="meta">Новина · {B.fmt_date(n['date'])}</p>
+    <p class="meta">Новина · <time datetime="{iso(n)}">{when(B, n)}</time></p>
   </header>
   <article class="body">
 <h2>Що сталося</h2>
@@ -115,7 +134,7 @@ def build_item(B, n, others):
 
 def _cards(B, items):
     return "\n".join(
-        f'<a class="card" data-tag="{B.esc(n["tag"])}" href="/novyny/{n["slug"]}/"><span class="tag">{B.esc(n["tag"])} · {B.fmt_date(n["date"])}</span>'
+        f'<a class="card" data-tag="{B.esc(n["tag"])}" href="/novyny/{n["slug"]}/"><span class="tag">{B.esc(n["tag"])} · {when(B, n)}</span>'
         f'<h2 class="ct">{B.esc(n["title"])}</h2><p>{B.esc(n["desc"])}</p></a>' for n in items)
 
 
@@ -128,8 +147,8 @@ def _archive_links(current=""):
 def _list_page(B, path, url, title, h1, lead, crumbs, items, archive):
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": url,
           "inLanguage": "uk", "dateModified": max(n.get("updated", n["date"]) for n in items),
-          "hasPart": [{"@type": "NewsArticle", "headline": n["title"], "url": _url(B, n), "datePublished": n["date"],
-                       "dateModified": n.get("updated", n["date"])} for n in items]}
+          "hasPart": [{"@type": "NewsArticle", "headline": n["title"], "url": _url(B, n), "datePublished": iso(n),
+                       "dateModified": n.get("updated", iso(n))} for n in items]}
     desc = ("Фінансові новини України простими словами: НБУ, інфляція, ОВДП, депозити, податки — "
             "що сталося і що це означає для вас.")
     out = B.head(f"{title} — TradFi8", desc, url, ld, "website")
@@ -170,7 +189,36 @@ def build_index(B):
                    _archive_links(ym))
 
 
+HOME_RE = re.compile(r"(<!-- novyny:start -->).*?(<!-- novyny:end -->)", re.S)
+
+
+def home_feed(B):
+    """Стрічка для головної: 20 останніх новин, згруповані за днями, з часом публікації (як на minfin.com.ua)."""
+    rows, day = [], None
+    for n in NEWS[:HOME_LIMIT]:
+        if n["date"] != day:
+            day = n["date"]
+            y, m, d = day.split("-")
+            rows.append(f'<li class="nf-day"><time datetime="{day}">{int(d)} {MONTHS_GEN[int(m) - 1]} {y}</time></li>')
+        rows.append(f'<li><time class="nf-t" datetime="{iso(n)}">{n.get("time", "")}</time>'
+                    f'<a href="/novyny/{n["slug"]}/"><span class="nf-tag">{B.esc(n["tag"])}</span> {B.esc(n["title"])}</a></li>')
+    return "<ul class=\"nf\">\n" + "\n".join(rows) + "\n</ul>"
+
+
+def build_home(B):
+    """Підставляє стрічку новин у index.html між маркерами (TRADFI8-434)."""
+    path = os.path.join(B.ROOT, "index.html")
+    html = open(path, encoding="utf-8").read()
+    new, k = HOME_RE.subn(lambda m: m.group(1) + "\n" + home_feed(B) + "\n" + m.group(2), html)
+    if k != 1:
+        raise SystemExit(f"index.html: має бути рівно одна пара маркерів <!-- novyny:start/end -->, зараз {k}")
+    if new != html:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new)
+
+
 def build_all(B):
+    build_home(B)
     for i, n in enumerate(NEWS):
         near = NEWS[max(0, i - 2):i] + NEWS[i + 1:i + 4]  # сусідні за датою: 2 новіші й до 3 старіших
         build_item(B, n, near[:3])

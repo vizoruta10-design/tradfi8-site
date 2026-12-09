@@ -224,6 +224,20 @@
   .fbottom{padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   @media(max-width:700px){.fcols{grid-template-columns:1fr 1fr}}
   .fxhome{max-width:640px;margin:48px auto 0;text-align:left}
+  /* ---------- Стрічка новин (TRADFI8-434) ---------- */
+  .nfsec{padding:70px 0 80px}
+  .nf-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .nf-head .more{font-size:17px}
+  .nf-lead{color:var(--muted);font-size:17px;margin:8px 0 22px;max-width:720px}
+  .nf{list-style:none;border-top:1px solid var(--line)}
+  .nf li{display:flex;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid #e8e8ed;font-size:17px;line-height:1.35}
+  .nf li.nf-day{padding:18px 0 8px;border-bottom:0;font-size:14px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}
+  .nf .nf-t{flex:0 0 48px;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+  .nf a{color:var(--ink)}
+  .nf a:hover{color:var(--blue)}
+  .nf .nf-tag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--blue);margin-right:6px}
+  .nf-cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  @media(max-width:600px){.nf li{gap:12px;font-size:16px}.nf .nf-t{flex-basis:44px}}
 </style>
 <script data-goatcounter="https://tradfi8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -293,6 +307,42 @@
   <!-- Курс сьогодні (TRADFI8-312): цифри підставляє /assets/kursy.js -->
   <div class="fxhome"><link rel="stylesheet" href="/assets/kursy.css"><aside class="fxw" data-fxw aria-label="Курс валют сьогодні"><div class="fxw-h"><b>Курс сьогодні</b><span>НБУ і банки</span></div><p>Долар і євро за офіційним курсом НБУ та в банках.</p><a class="fxw-a" href="/kursy-valyut/">Усі курси, конвертер і графік →</a></aside><script src="/assets/kursy.js" defer></script></div>
 </div></header>
+
+<!-- Новини: стрічку між маркерами генерує _build/news.py (TRADFI8-434), вручну не правити -->
+<section id="novyny" class="nfsec">
+  <div class="wrap">
+    <div class="nf-head"><h2 class="h2">Новини.</h2><a class="more" href="/novyny/">Усі новини</a></div>
+    <p class="nf-lead">Що сталося з грошима в Україні й світі — і що це означає для вас. Оновлюємо щодня, з посиланням на першоджерело.</p>
+<!-- novyny:start -->
+<ul class="nf">
+<li class="nf-day"><time datetime="2026-12-09">9 грудня 2026</time></li>
+<li><time class="nf-t" datetime="2026-12-09T12:01:00+02:00">12:01</time><a href="/novyny/zarplaty-vchyteliam-501-mln-2026-12-09/"><span class="nf-tag">Бюджет</span> Уряд дав ще 501,5 млн грн на зарплати вчителям до кінця року</a></li>
+<li><time class="nf-t" datetime="2026-12-09T12:01:00+02:00">12:01</time><a href="/novyny/fop-yedynyi-podatok-do-18-hrudnia-2026-12-09/"><span class="nf-tag">Податки</span> ФОП 1 і 2 груп: єдиний податок і військовий збір — до 18 грудня</a></li>
+<li><time class="nf-t" datetime="2026-12-09T12:01:00+02:00">12:01</time><a href="/novyny/biudzhet-2027-druhe-chytannia-2026-12-09/"><span class="nf-tag">Бюджет</span> Бюджет-2027 у другому читанні: без підвищення ПДВ, мінзарплата 9546</a></li>
+<li><time class="nf-t" datetime="2026-12-09T12:01:00+02:00">12:01</time><a href="/novyny/avtohaz-minus-1-hrn-azs-2026-12-09/"><span class="nf-tag">Інфляція</span> Автогаз на АЗС подешевшав на 1 грн/л, дизель в ОККО — теж</a></li>
+<li><time class="nf-t" datetime="2026-12-09T10:02:00+02:00">10:02</time><a href="/novyny/subsydiia-hruden-z-misiatsia-zvernennia-2026-12-09/"><span class="nf-tag">Пенсії</span> Субсидія, оформлена в грудні, — лише з місяця звернення</a></li>
+<li><time class="nf-t" datetime="2026-12-09T10:02:00+02:00">10:02</time><a href="/novyny/nbu-shtraf-strakhovykam-etalon-pzu-2026-12-09/"><span class="nf-tag">НБУ</span> НБУ оштрафував страховиків «Еталон» і «ПЗУ Україна»</a></li>
+<li><time class="nf-t" datetime="2026-12-09T10:02:00+02:00">10:02</time><a href="/novyny/mizhbank-45-07-45-12-2026-12-08/"><span class="nf-tag">Курс</span> Міжбанк 8 грудня закрився на 45,07/45,12 грн за долар</a></li>
+<li><time class="nf-t" datetime="2026-12-09T10:02:00+02:00">10:02</time><a href="/novyny/klub-biloho-biznesu-10081-2026-12-09/"><span class="nf-tag">Податки</span> «Клуб білого бізнесу» — рекордні 10 081 учасник, серед них 657 ФОП</a></li>
+<li><time class="nf-t" datetime="2026-12-09T10:02:00+02:00">10:02</time><a href="/novyny/efir-1436-dolariv-2026-12-09/"><span class="nf-tag">Крипто</span> Ефір — 1 436 $: −15% за тиждень і −52% з початку року</a></li>
+<li><time class="nf-t" datetime="2026-12-09T08:03:00+02:00">08:03</time><a href="/novyny/ovdp-2-1-mlrd-15-16-vidsotkiv-2026-12-08/"><span class="nf-tag">ОВДП</span> ОВДП 8 грудня: бюджет залучив 2,1 млрд грн під 15–16,07%</a></li>
+<li><time class="nf-t" datetime="2026-12-09T08:03:00+02:00">08:03</time><a href="/novyny/frs-rishennia-21-00-zoloto-3750-2026-12-09/"><span class="nf-tag">Світ</span> ФРС сьогодні о 21:00 оголосить ставку: ринок чекає підвищення</a></li>
+<li><time class="nf-t" datetime="2026-12-09T08:03:00+02:00">08:03</time><a href="/novyny/brent-90-75-dolara-2026-12-08/"><span class="nf-tag">Світ</span> Brent подорожчала до 90,75 $ після трьох днів падіння</a></li>
+<li class="nf-day"><time datetime="2026-12-08">8 грудня 2026</time></li>
+<li><time class="nf-t" datetime="2026-12-08T17:02:00+02:00">17:02</time><a href="/novyny/yeoselia-177-kredytiv-409-mln-2026-12-08/"><span class="nf-tag">Бюджет</span> «єОселя»: за тиждень 177 іпотек на 409,7 млн грн</a></li>
+<li><time class="nf-t" datetime="2026-12-08T17:02:00+02:00">17:02</time><a href="/novyny/kurs-nbu-2026-12-09/"><span class="nf-tag">Курс</span> Курс НБУ на 9 грудня: долар — 45,03 грн, євро — 48,86 грн</a></li>
+<li><time class="nf-t" datetime="2026-12-08T17:02:00+02:00">17:02</time><a href="/novyny/kompensatsiia-silhosptekhniky-400-mln-2026-12-08/"><span class="nf-tag">Бюджет</span> Компенсація за українську агротехніку: ще 400 млн грн</a></li>
+<li><time class="nf-t" datetime="2026-12-08T17:02:00+02:00">17:02</time><a href="/novyny/bitkoin-46-8-tys-pered-frs-2026-12-08/"><span class="nf-tag">Крипто</span> Біткоїн — 46,8 тис. $ перед рішенням ФРС: −23% за тиждень</a></li>
+<li><time class="nf-t" datetime="2026-12-08T12:00:00+02:00">12:00</time><a href="/novyny/ovdp-gromadian-rekord-175-mlrd-2026-12-08/"><span class="nf-tag">ОВДП</span> Українці тримають в ОВДП рекордні 175,4 млрд грн</a></li>
+<li><time class="nf-t" datetime="2026-12-08T08:00:00+02:00">08:00</time><a href="/novyny/akcii-ssha-padinnia-pered-frs-2026-12-08/"><span class="nf-tag">Світ</span> Акції США впали перед рішенням ФРС: S&amp;P 500 −1%, Nasdaq −1,5%</a></li>
+<li class="nf-day"><time datetime="2026-12-07">7 грудня 2026</time></li>
+<li><time class="nf-t" datetime="2026-12-07T17:00:00+02:00">17:00</time><a href="/novyny/zoloto-nbu-170-tys-2026-12-08/"><span class="nf-tag">Світ</span> Золото за НБУ на 8 грудня — 170 тис. грн за унцію: +3,4%</a></li>
+<li><time class="nf-t" datetime="2026-12-07T17:00:00+02:00">17:00</time><a href="/novyny/kurs-nbu-2026-12-08/"><span class="nf-tag">Курс</span> Курс НБУ на 8 грудня: долар — 45,04 грн, євро — 48,91 грн</a></li>
+</ul>
+<!-- novyny:end -->
+    <div class="nf-cta"><a class="btn light" href="/novyny/">Усі новини</a> <a class="btn light" href="https://t.me/tradfi8" rel="noopener">Головне за день у Telegram</a></div>
+  </div>
+</section>
 
 <!-- Статті -->
 <section id="articles" class="gray" style="padding:100px 0 0">
