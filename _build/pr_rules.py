@@ -29,12 +29,24 @@ WORDS = [
                 r"Кредобанк|ОТП\s?Банк|Sense\s?Bank|А-Банк|Таскомбанк|Глобус|Універсал\s?Банк|Ідея\s?Банк|"
                 r"Альянс\s?Банк|Кредит\s?Дніпро|Креді\s?Агріколь", re.I), "назва банку"),
 ]
+# Автолічильники (TRADFI8-352): збірка сама оновлює текст у <span data-count="…">…</span> на головній.
+# Якщо в захищеному файлі змінився лише такий текст — це технічна правка («так» Руслана 07.12.2026, TRADFI8-377).
+COUNTER = re.compile(r'(<span data-count="[^"]+">)[^<]*(</span>)')
+COUNTER_ONLY_OK = {"index.html"}
 # Лише попередження, не блокує: ставки в статтях звичні, але варто глянути.
 WARN = [(re.compile(r"\d+(?:[.,]\d+)?\s?%\s?річних"), "відсоткова ставка")]
 
 
 def git(*args):
     return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout
+
+
+def counter_only(rng, path):
+    """True, якщо у файлі змінено лише текст автолічильників data-count (рядки збігаються після їх маскування)."""
+    diff = git("diff", "--unified=0", rng, "--", path).splitlines()
+    rem = [COUNTER.sub(r"\1#\2", l[1:]) for l in diff if l.startswith("-") and not l.startswith("---")]
+    add = [COUNTER.sub(r"\1#\2", l[1:]) for l in diff if l.startswith("+") and not l.startswith("+++")]
+    return bool(rem or add) and rem == add
 
 
 def main():
@@ -51,6 +63,9 @@ def main():
         status, path = line.split("\t", 1)
         if status.startswith("D"):
             reasons.append(f"видалено файл `{path}`")
+        if path in COUNTER_ONLY_OK and status.startswith("M") and counter_only(rng, path):
+            warnings.append(f"`{path}`: змінено лише автолічильник статей (data-count) — технічна правка")
+            continue
         for prefix, what in PROTECTED.items():
             if path == prefix or (prefix.endswith("/") and path.startswith(prefix)):
                 reasons.append(f"змінено {what} (`{path}`)")
