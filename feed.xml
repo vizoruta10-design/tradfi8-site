@@ -6,7 +6,23 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Як подати декларацію про інвестиційний дохід: покроково для акцій, ETF і дивідендів</title>
+    <link>https://tradfi8.com.ua/statti/deklaratsiia-investytsiinyi-dokhid/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/deklaratsiia-investytsiinyi-dokhid/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0200</pubDate>
+    <category>Інвестиції</category>
+    <description>Декларація про інвестиційний дохід 2027: подати до 1 травня, сплатити 18% ПДФО і 5% військового збору до 1 серпня. Додаток Ф1, курс НБУ, брокерський звіт з перекладом, приклад розрахунку, штрафи.</description>
+  </item>
+  <item>
+    <title>Біткоїн-ETF простими словами: що це, скільки коштує і кому підходить</title>
+    <link>https://tradfi8.com.ua/statti/bitkoin-etf/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/bitkoin-etf/</guid>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 +0200</pubDate>
+    <category>Крипто</category>
+    <description>Біткоїн-ETF простими словами: як працює спотовий фонд, комісії 0,15–1,5% на рік, ризики, порівняння з купівлею біткоїна напряму, ліміт НБУ 200 тис. грн на місяць і податок 23% з прибутку.</description>
+  </item>
   <item>
     <title>Військовий збір з депозиту: чому 5% і що це змінює для вкладника</title>
     <link>https://tradfi8.com.ua/statti/viiskovyi-zbir-z-depozytu/</link>
@@ -22,14 +38,6 @@
     <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
     <category>Економіка</category>
     <description>Що таке інфляція, як її рахують, звідки вона береться, як порахувати реальну дохідність і захистити заощадження. Прогноз НБУ.</description>
-  </item>
-  <item>
-    <title>Біткоїн-ETF простими словами: що це, скільки коштує і кому підходить</title>
-    <link>https://tradfi8.com.ua/statti/bitkoin-etf/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/bitkoin-etf/</guid>
-    <pubDate>Mon, 07 Dec 2026 09:00:00 +0200</pubDate>
-    <category>Крипто</category>
-    <description>Біткоїн-ETF простими словами: як працює спотовий фонд, комісії 0,15–1,5% на рік, ризики, порівняння з купівлею біткоїна напряму, ліміт НБУ 200 тис. грн на місяць і податок 23% з прибутку.</description>
   </item>
   <item>
     <title>Як захистити картку й банківський застосунок: 10 налаштувань</title>
@@ -158,14 +166,6 @@
     <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
     <category>Заощадження</category>
     <description>Порівнюємо два найпопулярніші способи зберегти гроші: хто гарантує, як забрати достроково і які ризики.</description>
-  </item>
-  <item>
-    <title>Банк збанкрутував. Що буде з вашим депозитом?</title>
-    <link>https://tradfi8.com.ua/statti/bank-zbankrutuvav-depozyt/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/bank-zbankrutuvav-depozyt/</guid>
-    <pubDate>Tue, 24 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Депозити</category>
-    <description>Як працює Фонд гарантування вкладів, які гроші він повертає і що перевірити у своєму банку вже зараз.</description>
   </item>
 </channel>
 </rss>
