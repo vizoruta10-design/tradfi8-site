@@ -6,7 +6,15 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Банк збанкрутував. Що буде з вашим депозитом?</title>
+    <link>https://tradfi8.com.ua/statti/bank-zbankrutuvav-depozyt/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/bank-zbankrutuvav-depozyt/</guid>
+    <pubDate>Tue, 24 Nov 2026 09:00:00 +0200</pubDate>
+    <category>Депозити</category>
+    <description>Як працює Фонд гарантування вкладів, які гроші він повертає і що перевірити у своєму банку вже зараз.</description>
+  </item>
   <item>
     <title>Військовий збір з депозиту: чому 5% і що це змінює для вкладника</title>
     <link>https://tradfi8.com.ua/statti/viiskovyi-zbir-z-depozytu/</link>
@@ -158,14 +166,6 @@
     <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
     <category>Заощадження</category>
     <description>Порівнюємо два найпопулярніші способи зберегти гроші: хто гарантує, як забрати достроково і які ризики.</description>
-  </item>
-  <item>
-    <title>Банк збанкрутував. Що буде з вашим депозитом?</title>
-    <link>https://tradfi8.com.ua/statti/bank-zbankrutuvav-depozyt/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/bank-zbankrutuvav-depozyt/</guid>
-    <pubDate>Tue, 24 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Депозити</category>
-    <description>Як працює Фонд гарантування вкладів, які гроші він повертає і що перевірити у своєму банку вже зараз.</description>
   </item>
 </channel>
 </rss>
