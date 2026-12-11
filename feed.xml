@@ -6,7 +6,23 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Депозит чи ОВДП: що обрати для заощаджень</title>
+    <link>https://tradfi8.com.ua/statti/depozyt-chy-ovdp/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/depozyt-chy-ovdp/</guid>
+    <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
+    <category>Заощадження</category>
+    <description>Порівнюємо два найпопулярніші способи зберегти гроші: хто гарантує, як забрати достроково і які ризики.</description>
+  </item>
+  <item>
+    <title>Фінансова подушка: скільки потрібно і де її тримати</title>
+    <link>https://tradfi8.com.ua/statti/finansova-podushka/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/finansova-podushka/</guid>
+    <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
+    <category>Бюджет</category>
+    <description>Скільки грошей має бути у фінансовій подушці, як порахувати свої витрати, де тримати запас і яких помилок уникати.</description>
+  </item>
   <item>
     <title>Банк збанкрутував. Що буде з вашим депозитом?</title>
     <link>https://tradfi8.com.ua/statti/bank-zbankrutuvav-depozyt/</link>
@@ -136,14 +152,6 @@
     <description>Правило 50/30/20 простими словами: 50% на потреби, 30% на бажання, 20% на заощадження. Приклади для зарплати 15, 25 і 40 тис. ₴, коли пропорції варто змінити.</description>
   </item>
   <item>
-    <title>Фінансова подушка: скільки потрібно і де її тримати</title>
-    <link>https://tradfi8.com.ua/statti/finansova-podushka/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/finansova-podushka/</guid>
-    <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Бюджет</category>
-    <description>Скільки грошей має бути у фінансовій подушці, як порахувати свої витрати, де тримати запас і яких помилок уникати.</description>
-  </item>
-  <item>
     <title>Відсотки на відсотки: як 10 000 ₴ стають 174 494 ₴</title>
     <link>https://tradfi8.com.ua/statti/skladnyi-vidsotok/</link>
     <guid isPermaLink="true">https://tradfi8.com.ua/statti/skladnyi-vidsotok/</guid>
@@ -158,14 +166,6 @@
     <pubDate>Thu, 19 Nov 2026 09:00:00 +0200</pubDate>
     <category>Економіка</category>
     <description>Що таке облікова ставка НБУ, яка вона зараз (16,5% з 30.10.2026), як впливає на кредити, депозити й ОВДП і що робити позичальнику та вкладнику.</description>
-  </item>
-  <item>
-    <title>Депозит чи ОВДП: що обрати для заощаджень</title>
-    <link>https://tradfi8.com.ua/statti/depozyt-chy-ovdp/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/depozyt-chy-ovdp/</guid>
-    <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Заощадження</category>
-    <description>Порівнюємо два найпопулярніші способи зберегти гроші: хто гарантує, як забрати достроково і які ризики.</description>
   </item>
 </channel>
 </rss>
