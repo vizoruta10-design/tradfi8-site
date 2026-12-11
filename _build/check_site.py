@@ -34,8 +34,6 @@ MIN_INTERNAL_LINKS = 3
 # не можна: слова й посилання не менші за записані, FAQ не зникає. Коли статтю доведено до вимог —
 # приберіть її звідси (скрипт підкаже рядком «БОРГ ЗАКРИТО»). Нових статей сюди не додавати.
 DEBT = {
-    "depozyt-chy-ovdp": {"faq": False},
-    "finansova-podushka": {"faq": False},
 }
 TEXT_EXT = {".html", ".css", ".js", ".json", ".xml", ".txt", ".md", ".py", ".yml", ".yaml", ".svg"}
 
