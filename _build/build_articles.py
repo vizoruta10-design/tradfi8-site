@@ -363,6 +363,7 @@ ARTICLES = [
         "slug": "odna-moneta-z-desiaty",
         "tag": "Бюджет",
         "title": "Правило «одна монета з десяти — собі»",
+        "seo_desc": "Правило «одна монета з десяти»: як відкладати 10% навіть із невеликої зарплати — проста система для початківців і перші кроки до заощаджень.",
         "desc": "Проста система, щоб почати відкладати навіть із невеликої зарплати.",
         "date": "2026-11-20", "minutes": 7, "updated": "2026-12-01",
         "body": """
@@ -1258,7 +1259,7 @@ def build_article(a, others):
     disc = f'<p class="disc">{DISC_INVEST}</p>' if a.get("disc") else \
         '<p class="disc">Матеріал має освітній характер і не є фінансовою порадою.</p>'
     body, contents = toc(a['body'].strip())
-    out = head(f"{a['title']} — TradFi8", a.get("seo_desc", a["desc"]), url, ld)
+    out = head(f"{a.get('seo_title', a['title'])} — TradFi8", a.get("seo_desc", a["desc"]), url, ld)
     out += f"""<main>
 <div class="wrap">
   <div class="crumbs"><a href="/">Головна</a> › <a href="/statti/">Статті</a> › <a href="/statti/?tema={quote(a['tag'])}">{esc(a['tag'])}</a></div>
@@ -1340,7 +1341,7 @@ def build_index():
           "hasPart": [{"@type": "Article", "headline": a["title"], "url": f"{SITE}/statti/{a['slug']}/"}
                       for a in ARTICLES]}
     desc = "Статті TradFi8 про гроші простими словами: депозити, ОВДП, бюджет, інфляція, безпека, крипто й інвестиції."
-    out = head("Статті — TradFi8", desc, url, ld, "website")
+    out = head("Статті про гроші: депозити, ОВДП, бюджет — TradFi8", desc, url, ld, "website")
     tags, counts = [], {}
     for a in ARTICLES:
         if a["tag"] not in tags:
@@ -1378,7 +1379,7 @@ def build_video():
           "hasPart": [{"@type": "VideoObject", "name": t, "url": f"https://www.youtube.com/watch?v={v}",
                        "thumbnailUrl": f"https://i.ytimg.com/vi/{v}/hqdefault.jpg"} for v, t, _ in VIDEOS]}
     desc = "Відео TradFi8 про фінансову грамотність, гроші й мислення: уроки, огляди книг, бонуси банків."
-    out = head("Відео — TradFi8", desc, url, ld, "website")
+    out = head("Відео про фінанси простими словами — TradFi8", desc, url, ld, "website")
     tags = []
     for _, _, g in VIDEOS:
         if g not in tags:
