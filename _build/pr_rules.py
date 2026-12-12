@@ -6,6 +6,8 @@
 Код 3 — PR змінює .github/workflows: GITHUB_TOKEN такий PR злити не може, зливають вручну.
 Зміна index.html лише між маркерами <!-- novyny:start --> і <!-- novyny:end --> (стрічка новин,
 її генерує _build/news.py) — технічна правка: «так» Руслана 10.12.2026, задача TRADFI8-503.
+Так само технічна — зміна лише тексту автолічильників <span data-count="…">…</span> (їх оновлює збірка,
+TRADFI8-352): «так» Руслана 12.12.2026, задача TRADFI8-377. Обидва винятки можуть бути в одному PR.
 """
 import argparse
 import re
@@ -34,6 +36,8 @@ WORDS = [
 # Лише попередження, не блокує: ставки в статтях звичні, але варто глянути.
 # Стрічка новин на головній: зміна лише всередині цього блоку не потребує «так» (TRADFI8-503).
 NEWS_FEED_RE = re.compile(r"(<!-- novyny:start -->).*?(<!-- novyny:end -->)", re.S)
+# Автолічильники на головній: зміна лише тексту в <span data-count="…"> не потребує «так» (TRADFI8-377).
+COUNTER_RE = re.compile(r'(<span data-count="[^"]+">)[^<]*(</span>)')
 WARN = [(re.compile(r"\d+(?:[.,]\d+)?\s?%\s?річних"), "відсоткова ставка")]
 
 
@@ -47,13 +51,15 @@ def show(sha, path):
 
 
 def news_feed_only(base, head, path="index.html"):
-    """True, якщо файл відрізняється лише всередині однієї пари маркерів стрічки новин."""
+    """True, якщо файл відрізняється лише стрічкою новин (між маркерами) і/або текстом автолічильників data-count."""
     old, new = show(base, path), show(head, path)
     if old is None or new is None:
         return False
-    if len(NEWS_FEED_RE.findall(old)) != 1 or len(NEWS_FEED_RE.findall(new)) != 1:
+    # Маркери стрічки новин: або одна пара в обох версіях, або жодної (тоді виняток — лише автолічильники).
+    n_old, n_new = len(NEWS_FEED_RE.findall(old)), len(NEWS_FEED_RE.findall(new))
+    if n_old != n_new or n_old > 1:
         return False
-    stub = lambda t: NEWS_FEED_RE.sub(r"\1\2", t)
+    stub = lambda t: COUNTER_RE.sub(r"\1\2", NEWS_FEED_RE.sub(r"\1\2", t))
     return stub(old) == stub(new)
 
 
@@ -72,7 +78,8 @@ def main():
         if status.startswith("D"):
             reasons.append(f"видалено файл `{path}`")
         if path == "index.html" and not status.startswith("D") and news_feed_only(a.base, a.head):
-            continue  # лише стрічка новин на головній — технічна правка
+            warnings.append("`index.html`: змінено лише стрічку новин і/або автолічильник статей — технічна правка")
+            continue  # лише автоматичні блоки головної (стрічка новин, лічильники) — технічна правка
         for prefix, what in PROTECTED.items():
             if path == prefix or (prefix.endswith("/") and path.startswith(prefix)):
                 reasons.append(f"змінено {what} (`{path}`)")
