@@ -387,7 +387,7 @@ def build_hub(B, A):
   {faq_html(B)}
   <p class="relline"><b>Поглибити тему:</b> <a href="/akademiia/osnovy/borhy/">Борги й кредити</a> · <a href="/kalkulyatory/kredyt/">Калькулятор кредиту</a> · <a href="/akademiia/depozyt-ovdp-aktsii/">Курс «Депозит, ОВДП чи акції»</a> · <a href="/hra/">Гра «Фінансова свобода»</a></p>
   {B.BYLINE}"""
-    _page(B, A, f"akademiia/{SLUG}", "Інвест-кейси: квартира в кредит під оренду й поділ на смарт-квартири — калькулятор — TradFi8",
+    _page(B, A, f"akademiia/{SLUG}", "Квартира в кредит під оренду: калькулятор кейсів — TradFi8",
           "Навчальні кейси й калькулятор угоди з нерухомістю: перший внесок, кредит, ремонт, оренда, податки 10%, грошовий потік, cash-on-cash ROI. Не інвестиційна порада.",
           ld, inner, CALC_JS)
 
@@ -423,7 +423,7 @@ def build_case(B, A, c):
   </article>
   <p class="relline"><b>Інші кейси:</b> {others} · <a href="/akademiia/{SLUG}/{LESSON['slug']}/">Урок «Нерухомість як актив»</a></p>
   {B.BYLINE}"""
-    _page(B, A, f"akademiia/{SLUG}/{c['slug']}", f"{c['title']} — навчальний кейс — TradFi8", c["desc"], ld, inner)
+    _page(B, A, f"akademiia/{SLUG}/{c['slug']}", f"{c['title']} — кейс TradFi8", c["desc"], ld, inner)
 
 
 def build_lesson(B, A):
