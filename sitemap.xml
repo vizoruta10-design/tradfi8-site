@@ -1855,8 +1855,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://tradfi8.com.ua/statti/deklaratsiia-investytsiinyi-dokhid/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tradfi8.com.ua/statti/bitkoin-etf/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
