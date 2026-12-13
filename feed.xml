@@ -6,7 +6,15 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>ОВДП чи валютний депозит у 2026: що вигідніше і за якого курсу</title>
+    <link>https://tradfi8.com.ua/statti/ovdp-chy-valiutnyi-depozyt/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/ovdp-chy-valiutnyi-depozyt/</guid>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0200</pubDate>
+    <category>Облігації</category>
+    <description>ОВДП чи валютний депозит у 2026: порівняння на 100 000 ₴, курс беззбитковості ~52 ₴/$, девальвація гривні за 5 років, валютні ОВДП як середній варіант.</description>
+  </item>
   <item>
     <title>Депозит чи ОВДП: що обрати для заощаджень</title>
     <link>https://tradfi8.com.ua/statti/depozyt-chy-ovdp/</link>
@@ -158,14 +166,6 @@
     <pubDate>Mon, 23 Nov 2026 09:00:00 +0200</pubDate>
     <category>Інвестиції</category>
     <description>Складний відсоток на простих прикладах і з калькулятором. Чому час важить більше за суму.</description>
-  </item>
-  <item>
-    <title>Облікова ставка за 2 хвилини</title>
-    <link>https://tradfi8.com.ua/statti/oblikova-stavka/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/oblikova-stavka/</guid>
-    <pubDate>Thu, 19 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Економіка</category>
-    <description>Що таке облікова ставка НБУ, яка вона зараз (16,5% з 30.10.2026), як впливає на кредити, депозити й ОВДП і що робити позичальнику та вкладнику.</description>
   </item>
 </channel>
 </rss>
