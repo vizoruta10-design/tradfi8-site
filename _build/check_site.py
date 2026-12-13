@@ -4,11 +4,13 @@
 Код виходу 1, якщо є хоча б одна помилка. Кожна помилка — один рядок «файл: що не так».
 """
 import datetime
+import glob
 import json
 import os
 import re
 import sys
 import xml.etree.ElementTree as ET
+from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 
@@ -209,6 +211,42 @@ def check_article(rel, slug, p, errors, debt_notes):
             debt_notes.append(f"БОРГ {rel}: {what[key]} — {show(key, got[key])}, потрібно {show(key, need[key])}")
 
 
+# Округлення курсів у новинах (ретро 13.12.2026): у PR #102 курс 49,1597 грн подали як «49,15» замість 49,16.
+# Число з 3–4 знаками після коми (курс НБУ, ціна) в одній новині має округлюватись до копійок за правилом
+# «5 і більше — вгору». Помилка, якщо в тексті новини є відкинуте значення (49,15), немає правильного (49,16)
+# і відкинуте не є правильним округленням іншого числа тієї самої новини (напр. курсу попереднього дня).
+NEWS_NUM = re.compile(r"(?<![\d,])(\d{1,3}(?:[ \u00a0]\d{3})+|\d+),(\d{3,4})(?!\d)")
+NEWS_FIELDS = ("title", "desc", "what", "means")
+
+
+def _has_num(text, value):
+    return re.search(r"(?<![\d,])" + re.escape(value) + r"(?!\d)", text) is not None
+
+
+def check_news_rounding(errors, data_dir=None):
+    data_dir = data_dir or os.path.join(ROOT, "_build", "news_data")
+    for path in sorted(glob.glob(os.path.join(data_dir, "*.json"))):
+        rel = os.path.relpath(path, ROOT)
+        try:
+            items = json.load(open(path, encoding="utf-8"))
+        except ValueError as e:
+            errors.append(f"{rel}: JSON не читається ({e})")
+            continue
+        for it in items:
+            text = re.sub(r"<[^>]+>", " ", " ".join(str(it.get(k, "")) for k in NEWS_FIELDS))
+            pairs = []
+            for m in NEWS_NUM.finditer(text):
+                d = Decimal(re.sub(r"[ \u00a0]", "", m.group(1)) + "." + m.group(2))
+                good = str(d.quantize(Decimal("0.01"), ROUND_HALF_UP)).replace(".", ",")
+                cut = str(d.quantize(Decimal("0.01"), ROUND_DOWN)).replace(".", ",")
+                pairs.append((m.group(0), good, cut))
+            goods = {g for _, g, _ in pairs}
+            for raw, good, cut in pairs:
+                if good != cut and cut not in goods and _has_num(text, cut) and not _has_num(text, good):
+                    errors.append(f"{rel}: новина «{it.get('slug', '?')}» — {raw} округлено як {cut}, "
+                                  f"має бути {good} (до копійок: 5 і більше — вгору)")
+
+
 def _safe_items(raw):
     try:
         return list(ld_items(json.loads(raw)))
@@ -291,6 +329,8 @@ def main():
         errors.append(f'index.html: має бути рівно один лічильник <span data-count="statti">, зараз {len(m)}')
     elif int(m[0]) != n_art:
         errors.append(f"index.html: на головній «{m[0]} статей», а статей {n_art} — перезберіть build_articles.py")
+
+    check_news_rounding(errors)
 
     for slug in DEBT:
         if not os.path.isfile(os.path.join(ROOT, "statti", slug, "index.html")):
