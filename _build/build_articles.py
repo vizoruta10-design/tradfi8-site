@@ -1062,7 +1062,7 @@ def fmt_date(d):
 
 NAV = """<nav class="nav"><div class="in">
   <a class="logo" href="/">Trad<b>Fi</b>8</a>
-  <div class="links"><a href="/novyny/">Новини</a><a href="/statti/">Статті</a><a href="/kalkulyatory/">Калькулятори</a><a class="hide-xs" href="/kursy-valyut/">Валюта</a><a class="hide-l" href="/pochatok/">Почніть тут</a><a class="hide-l" href="/slovnyk/">Словник</a><a class="hide-xs" href="/akademiia/">Академія</a><a class="hide-xs" href="/hra/">Гра</a><a class="hide-xs" href="/video/">Відео</a><a class="hide-m" href="/zapytaty/">Питання</a><a class="hide-m" href="/#products">Курси й гайди</a></div>
+  <div class="links"><a href="/novyny/">Новини</a><a href="/statti/">Статті</a><a href="/kalkulyatory/">Калькулятори</a><a class="hide-xs" href="/kursy-valyut/">Валюта</a><a class="hide-l" href="/pochatok/">Почніть тут</a><a class="hide-l" href="/slovnyk/">Словник</a><a class="hide-xs" href="/akademiia/">Академія</a><a class="hide-xs" href="/hra/">Гра</a><a class="hide-xs" href="/video/">Відео</a><a class="hide-m" href="/zapytaty/">Питання</a><a class="hide-m" href="/#products">Курси й гайди</a><a class="hide-m" href="/korysni-tovary/">Товари</a></div>
 </div></nav>"""
 
 FOOTER = """<footer><div class="in">

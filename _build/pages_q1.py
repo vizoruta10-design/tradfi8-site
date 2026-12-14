@@ -783,10 +783,12 @@ SOCIALS = (('YouTube', 'https://youtube.com/@TradFi8'), ('Telegram', 'https://t.
 
 EXTRA_URLS = ["kalkulyatory/depozyt/", "kalkulyatory/kredyt/", "kalkulyatory/podushka/", "kalkulyatory/skladnyi-vidsotok/",
               "kalkulyatory/biudzhet-50-30-20/", "kalkulyatory/infliatsiia/", "kalkulyatory/tsil/",
-              "pro-redaktsiiu/", "redaktsiina-polityka/", "kontakty/", "polityka-konfidentsiinosti/", "kalendar/"]
+              "pro-redaktsiiu/", "redaktsiina-polityka/", "kontakty/", "polityka-konfidentsiinosti/", "kalendar/", "korysni-tovary/"]
 
 
 def build_all(B):
+    import tovary
+    tovary.build(B, simple_page)
     for c in CALCS(B):
         build_calc_page(B, c)
     build_calc_hub(B)
