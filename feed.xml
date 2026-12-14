@@ -6,7 +6,15 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Sun, 13 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Фінансовий план на 2027 рік: 5 кроків за один вечір</title>
+    <link>https://tradfi8.com.ua/statti/finansovyi-plan-2027/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/finansovyi-plan-2027/</guid>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0200</pubDate>
+    <category>Бюджет</category>
+    <description>Як скласти фінансовий план на 2027 рік за вечір: знімок фінансів, цілі, бюджет 50/30/20, подушка, ОВДП чи депозит з урахуванням інфляції 7,3% і податку 23%.</description>
+  </item>
   <item>
     <title>ОВДП чи валютний депозит у 2026: що вигідніше і за якого курсу</title>
     <link>https://tradfi8.com.ua/statti/ovdp-chy-valiutnyi-depozyt/</link>
@@ -158,14 +166,6 @@
     <pubDate>Sat, 28 Nov 2026 09:00:00 +0200</pubDate>
     <category>Депозити</category>
     <description>Податок з депозиту 2026: 18% ПДФО і 5% військового збору — разом 23% з відсотків. Приклади розрахунку, валютні вклади, іноземні банки, ОВДП без податку.</description>
-  </item>
-  <item>
-    <title>Правило 50/30/20: простий спосіб розподілити зарплату</title>
-    <link>https://tradfi8.com.ua/statti/pravylo-50-30-20/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/pravylo-50-30-20/</guid>
-    <pubDate>Sat, 28 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Бюджет</category>
-    <description>Правило 50/30/20 простими словами: 50% на потреби, 30% на бажання, 20% на заощадження. Приклади для зарплати 15, 25 і 40 тис. ₴, коли пропорції варто змінити.</description>
   </item>
 </channel>
 </rss>
