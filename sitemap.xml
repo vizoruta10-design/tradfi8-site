@@ -110,13 +110,13 @@
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/arkhiv/2026-12/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -125,6 +125,36 @@
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/yesv-11-misiatsiv-707-9-mlrd-plus-19-2026-12-14/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/tsyfrovyi-yevro-hotivka-ies-domovlenist-2026-12-14/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/pryvatyzatsiia-zakon-16011-porih-25-mln-2026-12-14/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/biudzhet-2027-ahrosektor-8-3-mlrd-2026-12-14/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/bitkoin-ponedilok-47-5-tys-etf-vidtik-2026-12-14/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/tsyfrovi-platformy-podatok-2027-porohy-dps-2026-12-13/</loc>
