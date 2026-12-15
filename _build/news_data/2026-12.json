@@ -4246,8 +4246,12 @@
   "means": "<ul>\n<li>Курс євро до гривні залежить від рішення ЄЦБ: якщо ви плануєте купувати євро чи платити в євро, стежте за 17 грудня.</li>\n<li>Вищі ставки у світі роблять долар дорожчим, а золото — дешевшим; банківські метали — це довга інвестиція, а не спосіб швидко заробити.</li>\n<li>Для гривневих заощаджень важливіше рішення НБУ: облікова ставка визначає дохідність депозитів і ОВДП.</li>\n</ul>",
   "sources": [
    [
-    "Trading Economics — Gold news",
-    "https://ru.tradingeconomics.com/commodity/gold/news/485339"
+    "Trading Economics — Gold",
+    "https://tradingeconomics.com/commodity/gold"
+   ],
+   [
+    "CME FedWatch Tool — ймовірності рішень ФРС (15.12.2026)",
+    "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html"
    ],
    [
     "KuCoin — Звіт про крипторинок 2026-12-15 (календар подій)",
