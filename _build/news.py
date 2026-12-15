@@ -8,6 +8,7 @@
 import json
 import os
 import re
+import zlib
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -80,6 +81,40 @@ def _url(B, n=None):
     return f"{B.SITE}/novyny/{n['slug']}/" if n else f"{B.SITE}/novyny/"
 
 
+# «Читайте також» (беклог п. 26, PDCA трафіку): 3 статті за темою новини внизу кожної новини.
+# Рубрика новини → рубрики статей; статті, на які новина вже посилається в «Детальніше», не дублюємо.
+TAG_TO_ARTICLE_TAGS = {
+    "Бюджет": ("Бюджет", "Заощадження"),
+    "Пенсії": ("Заощадження", "Бюджет"),
+    "Світ": ("Економіка", "Інвестиції"),
+    "Курс": ("Економіка", "Депозити"),
+    "Податки": ("Інвестиції", "Депозити"),
+    "НБУ": ("Економіка", "Депозити", "Облігації"),
+    "Інфляція": ("Економіка", "Заощадження", "Облігації"),
+    "Крипто": ("Крипто", "Безпека"),
+    "ОВДП": ("Облігації",),
+    "Депозити": ("Депозити", "Банки"),
+}
+RELATED_LIMIT = 3
+
+
+def related_articles(B, n):
+    """3 статті за темою: спершу відповідні рубрики, потім найновіші; вибір стабільний для кожної новини,
+    але різний для різних новин (зсув за crc32 slug), щоб трафік ішов на різні статті."""
+    linked = {h.rstrip("/").split("/")[-1] for h, _ in n["read"] if h.startswith("/statti/")}
+    pool = sorted((a for a in B.ARTICLES if a["slug"] not in linked), key=lambda a: a["date"], reverse=True)
+    tags = TAG_TO_ARTICLE_TAGS.get(n["tag"], ())
+    same = [a for a in pool if a["tag"] in tags]
+    if same:
+        k = zlib.crc32(n["slug"].encode()) % len(same)
+        same = same[k:] + same[:k]
+    out = []
+    for a in same + pool:
+        if a not in out:
+            out.append(a)
+    return out[:RELATED_LIMIT]
+
+
 def build_item(B, n, others):
     url = _url(B, n)
     ld = {"@context": "https://schema.org", "@graph": [
@@ -99,6 +134,7 @@ def build_item(B, n, others):
     cards = "".join(
         f'<a class="card" href="/novyny/{o["slug"]}/"><span class="tag">{B.esc(o["tag"])} · {when(B, o)}</span>'
         f'<h3>{B.esc(o["title"])}</h3><p>{B.esc(o["desc"])}</p></a>' for o in others)
+    also = "".join(B.card(a) for a in related_articles(B, n))
     out = B.head(f"{n['title']} — Новини TradFi8", n["desc"], url, ld)
     out += f"""<main>
 <div class="wrap">
@@ -121,6 +157,9 @@ def build_item(B, n, others):
   <div class="cta"><a class="btn" href="/novyny/">Усі новини</a><a class="btn light" href="https://t.me/tradfi8" rel="noopener">Новини в Telegram</a></div>
   <p class="disc">{DISC}</p>
 </div>
+<section class="more"><h2>Читайте також</h2><div class="cards">
+{also}
+</div></section>
 <section class="more"><h2>Інші новини</h2><div class="cards">
 {cards}
 </div></section>
