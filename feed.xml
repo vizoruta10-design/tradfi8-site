@@ -6,7 +6,15 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Mon, 14 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Шахраї перед Новим роком: 7 грудневих схем і як не попастися</title>
+    <link>https://tradfi8.com.ua/statti/shakhrai-pered-novym-rokom/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/shakhrai-pered-novym-rokom/</guid>
+    <pubDate>Wed, 16 Dec 2026 09:00:00 +0200</pubDate>
+    <category>Безпека</category>
+    <description>7 шахрайських схем перед Новим роком: SMS про посилку, фейкові магазини, «зимова допомога», оренда житла, збори, розіграші. Як перевірити й що робити, якщо вже заплатили.</description>
+  </item>
   <item>
     <title>Фінансовий план на 2027 рік: 5 кроків за один вечір</title>
     <link>https://tradfi8.com.ua/statti/finansovyi-plan-2027/</link>
@@ -158,14 +166,6 @@
     <pubDate>Sat, 28 Nov 2026 09:00:00 +0200</pubDate>
     <category>Кредити</category>
     <description>Реальна річна процентна ставка (РРПС) кредиту: що це, як рахують, приклади «0%» з комісією = ≈65% річних, ліміт 1% на день для мікрокредитів. Як перевірити договір.</description>
-  </item>
-  <item>
-    <title>Податок з депозиту у 2026 році: скільки забирає держава і скільки лишається вам</title>
-    <link>https://tradfi8.com.ua/statti/podatok-z-depozytu/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/podatok-z-depozytu/</guid>
-    <pubDate>Sat, 28 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Депозити</category>
-    <description>Податок з депозиту 2026: 18% ПДФО і 5% військового збору — разом 23% з відсотків. Приклади розрахунку, валютні вклади, іноземні банки, ОВДП без податку.</description>
   </item>
 </channel>
 </rss>
