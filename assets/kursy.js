@@ -20,15 +20,22 @@
   function getJSON(url) {
     return fetch(url, {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
+  // Кеш у localStorage (спільний для вкладок і переходів між сторінками): API курсів віддає 429 при частих запитах.
+  // Запити в межах сторінки об'єднуються; якщо API недоступне чи 429 — показуємо останні збережені цифри.
+  var inflight = {};
   function cached(key, ttlMs, url) {
-    try {
-      var c = JSON.parse(sessionStorage.getItem(key) || 'null');
-      if (c && Date.now() - c.t < ttlMs) return Promise.resolve(c.d);
-    } catch (e) { /* приватний режим — без кешу */ }
-    return getJSON(url).then(function (d) {
-      try { sessionStorage.setItem(key, JSON.stringify({t: Date.now(), d: d})); } catch (e) { /* немає місця */ }
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { /* приватний режим — без кешу */ }
+    if (c && Date.now() - c.t < ttlMs) return Promise.resolve(c.d);
+    if (inflight[key]) return inflight[key];
+    inflight[key] = getJSON(url).then(function (d) {
+      try { localStorage.setItem(key, JSON.stringify({t: Date.now(), d: d})); } catch (e) { /* немає місця */ }
       return d;
+    }, function (err) {
+      if (c && Date.now() - c.t < 24 * 60 * 60 * 1000) return c.d;
+      throw err;
     });
+    return inflight[key];
   }
   function newest(name, key) {
     var a = getJSON(REMOTE + name).catch(function () { return null; });
