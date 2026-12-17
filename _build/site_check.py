@@ -67,6 +67,10 @@ def check_page(browser, url, base, device, size):
         # збої власних ресурсів ловлять on_response і requestfailed нижче (site-error #47).
         if m.text.startswith("Failed to load resource") and not (m.location or {}).get("url", "").startswith(base):
             return
+        # Сторонній API (CoinGecko) при 429 відповідає без CORS-заголовка; сайт показує резервні дані (site-error #151).
+        cors = re.match(r"Access to fetch at '([^']+)' from origin '[^']+' has been blocked by CORS policy", m.text)
+        if cors and not cors.group(1).startswith(base):
+            return
         problems.append(f"помилка в консолі: {m.text}")
     page.on("console", on_console)
 
