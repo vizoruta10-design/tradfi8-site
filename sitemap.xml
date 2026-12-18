@@ -116,13 +116,13 @@
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/arkhiv/2026-12/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -131,6 +131,24 @@
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/sp500-plus-3-2-nasdaq-plus-4-nvidia-2026-12-17/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/bitkoin-plus-8-46-tys-likvidatsii-422-mln-2026-12-18/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/bank-iaponii-stavka-1-5-maksymum-31-rik-2026-12-18/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/palne-17-hrudnia-a95-77-71-dyzel-90-23-2026-12-17/</loc>
