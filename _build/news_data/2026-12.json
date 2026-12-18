@@ -5858,5 +5858,129 @@
     "ETF — словник"
    ]
   ]
+ },
+ {
+  "slug": "palne-18-hrudnia-a95-vid-75-90-dyzel-mynus-2-2026-12-18",
+  "tag": "Інфляція",
+  "date": "2026-12-18",
+  "time": "10:03",
+  "title": "Пальне 18 грудня: мережі знизили ціни на 1–4 грн/л",
+  "desc": "Найдешевший А-95 у великих мережах — 75,90–76,90 грн/л, дизель — 88,90–89,90 грн/л. Socar здешевив бензин і дизель на 2–3 грн.",
+  "what": "<p><strong>18 грудня</strong> кілька мереж АЗС знизили ціни на <strong>1–4 грн/л</strong>. За даними моніторингу, у <strong>Socar</strong> А-95 подешевшав на 2 грн — до <strong>81,90 грн/л</strong>, звичайний дизель — на 2 грн, до <strong>94,90 грн/л</strong>, преміальний дизель — на 3 грн, до 99 грн/л. Найнижчі ціни серед великих мереж — в «Укрнафті» (А-95 — <strong>75,90 грн/л</strong>, дизель — <strong>88,90 грн/л</strong>) та UPG (А-95 — 76,90 грн/л, дизель — 89,90 грн/л, автогаз — 56,90 грн/л). Напередодні, 17 грудня, дизель у середньому коштував 90,23 грн/л.</p>",
+  "means": "<ul>\n<li>Різниця між мережами — до 6 грн/л: на баку в 50 л це до 300 грн за одну заправку.</li>\n<li>Пальне дешевшає вже кілька днів поспіль — для тих, хто їздить щодня, це помітна економія в бюджеті на грудень.</li>\n<li>Ціни на АЗС залежать від нафти й курсу; нафта знову дорожчає, тож зниження може бути нетривалим — плануйте витрати з запасом.</li>\n</ul>",
+  "sources": [
+   [
+    "Главком — Ціни на АЗС 18 грудня 2026 року",
+    "https://glavcom.ua/economics/personal-money/tsini-na-palne-18-hrudnja-2026-skilki-koshtujut-benzin-dizel-ta-haz-na-azs-1163016.html"
+   ],
+   [
+    "Парламент.UA — Ціни на бензин, дизель і автогаз 18 грудня",
+    "https://parlament.ua/news/cziny-na-benzyn-dyzel-i-avtogaz-18-grudnya-skilky-koshtuye-palne-na-azs/"
+   ]
+  ],
+  "read": [
+   [
+    "/kalkulyatory/biudzhet-50-30-20/",
+    "Калькулятор бюджету 50/30/20"
+   ],
+   [
+    "/statti/infliatsiia/",
+    "Інфляція простими словами"
+   ]
+  ]
+ },
+ {
+  "slug": "hotivkovyi-kurs-18-hrudnia-45-04-45-58-2026-12-18",
+  "tag": "Курс",
+  "date": "2026-12-18",
+  "time": "10:03",
+  "title": "Курс 18 грудня: долар у банках — 45,04/45,58 грн, євро дешевшає",
+  "desc": "Уранці 18 грудня банки купують долар у середньому по 45,04 грн, продають по 45,58 грн. Офіційний курс — 45,25 грн, євро — 48,43 грн.",
+  "what": "<p>Уранці <strong>18 грудня</strong> банки в середньому купують долар по <strong>45,04 грн</strong> і продають по <strong>45,58 грн</strong>. Офіційний курс НБУ на п'ятницю — <strong>45,25 грн</strong> за долар (−7 коп.) і <strong>48,43 грн</strong> за євро (−13 коп.) — найнижчий офіційний курс євро з початку 2026 року. Частина обмінників продає долар дорожче за банки.</p>",
+  "means": "<ul>\n<li>Різниця між купівлею й продажем у банках — близько 54 коп. на долар: на 1000 $ це ~540 грн, які ви втрачаєте, якщо купите й одразу продасте.</li>\n<li>Курс тиждень тримається без різких рухів — купувати валюту «наперед» через паніку немає сенсу; міняйте під конкретну ціль.</li>\n<li>Євро на мінімумі року: якщо плануєте витрати в євро (поїздка, навчання), порівняйте курс кількох банків перед обміном.</li>\n</ul>",
+  "sources": [
+   [
+    "my.ua — Долар і євро трохи втратили в ціні: курс валют 18 грудня",
+    "https://my.ua/uk/news/cluster/2026-12-18-dolar-i-ievro-trokhi-vtratili-v-tsini-iakii-kurs-valiut-v-ukrayini-18-grudnia"
+   ],
+   [
+    "УНІАН — НБУ встановив офіційний курс валют 18 грудня",
+    "https://www.unian.ua/economics/finance/yevro-prodovzhuye-padati-nbu-vstanoviv-oficiyniy-kurs-valyut-18-grudnya-13594497.html"
+   ]
+  ],
+  "read": [
+   [
+    "/kursy-valyut/usd/",
+    "Курс долара сьогодні"
+   ],
+   [
+    "/kursy-valyut/eur/",
+    "Курс євро сьогодні"
+   ]
+  ]
+ },
+ {
+  "slug": "wti-vyshche-80-brent-89-zoloto-3690-2026-12-18",
+  "tag": "Світ",
+  "date": "2026-12-18",
+  "time": "10:03",
+  "title": "Нафта WTI піднялася вище 80 $, золото — близько 3 690 $ за унцію",
+  "desc": "Перебої з судноплавством на Близькому Сході підштовхнули нафту: WTI — близько 81 $, Brent — близько 89 $. Золото після рішення ЄЦБ подорожчало майже на 1%.",
+  "what": "<p>Нафта продовжила дорожчати через нові перебої з судноплавством на Близькому Сході: американська <strong>WTI</strong> піднялася <strong>вище 80 $</strong> за барель (близько 81 $), <strong>Brent</strong> — близько <strong>89 $</strong> (16 грудня вона була біля 83 $, мінімуму за 4 місяці). <strong>Золото</strong> 17 грудня завершило день майже на <strong>1% вище</strong> — близько <strong>3 690–3 700 $</strong> за унцію: долар відступив від 21-місячного максимуму після того, як ЄЦБ підвищив ставки.</p>",
+  "means": "<ul>\n<li>Дорожча нафта з затримкою в 1–3 тижні може загальмувати здешевлення пального на АЗС.</li>\n<li>Ціна нафти впливає на інфляцію, а отже — на ставки депозитів і кредитів в Україні.</li>\n<li>Золото коливається на 1–2% за день: як захисний актив воно працює на роки, а не на тижні.</li>\n</ul>",
+  "sources": [
+   [
+    "Mitrade — Market News Today, December 18, 2026",
+    "https://mitrade.com/au/insights/daily-market-outlook/news-today/market-news-today-australia-december-18-2026"
+   ],
+   [
+    "Mitrade — Gold rebounds above 3700 as ECB hikes",
+    "https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-above-3700-ecb-hikes"
+   ],
+   [
+    "The Rio Times — Global Economy Briefing, December 18, 2026",
+    "https://www.riotimesonline.com/global-economy-briefing-december-18-2026/"
+   ]
+  ],
+  "read": [
+   [
+    "/slovnyk/bankivski-metaly/",
+    "Банківські метали — словник"
+   ],
+   [
+    "/kalkulyatory/infliatsiia/",
+    "Калькулятор інфляції"
+   ]
+  ]
+ },
+ {
+  "slug": "aziia-zrostannia-nasdaq-futures-micron-2026-12-18",
+  "tag": "Світ",
+  "date": "2026-12-18",
+  "time": "10:03",
+  "title": "Азія виросла слідом за Wall Street, ф'ючерси на Nasdaq падають",
+  "desc": "Nikkei +1,06%, Hang Seng +1,33%, ASX 200 +0,51%. Ф'ючерси на Nasdaq знижуються: акції Micron після звіту впали більш ніж на 6%.",
+  "what": "<p>18 грудня азійські біржі закрилися в плюсі після ралі в США напередодні (Dow Jones +1 057 пунктів, S&P 500 +3,2%, Nasdaq +4,1%): японський <strong>Nikkei</strong> — <strong>+1,06%</strong>, гонконзький <strong>Hang Seng</strong> — <strong>+1,33%</strong>, австралійський <strong>ASX 200</strong> — <strong>+0,51%</strong>. Водночас ф'ючерси на американський <strong>Nasdaq</strong> знижуються: акції виробника чипів пам'яті <strong>Micron</strong> на позабіржових торгах упали більш ніж на <strong>6%</strong>.</p>",
+  "means": "<ul>\n<li>Після дня +4% ринок може так само швидко відкотитися: один сильний день — не привід купувати акції на емоціях.</li>\n<li>Якщо ви інвестуєте через фонди на індекси, щоденні коливання окремих компаній на кшталт Micron вас зачіпають мало — у цьому сенс диверсифікації.</li>\n</ul>",
+  "sources": [
+   [
+    "IC Markets — Nasdaq Futures Slide as Micron Shares Weigh on Tech, 18 December 2026",
+    "https://www.icmarkets.com.au/blog/nasdaq-futures-slide-as-micron-shares-weigh-on-tech-18th-december-2026-ic-markets/"
+   ],
+   [
+    "The Rio Times — US Stocks Jump 3.19% as Dollar Slips",
+    "https://www.riotimesonline.com/global-economy-briefing-december-18-2026/"
+   ]
+  ],
+  "read": [
+   [
+    "/slovnyk/indeks/",
+    "Індекс — словник"
+   ],
+   [
+    "/statti/persha-investytsiia/",
+    "Перша інвестиція"
+   ]
+  ]
  }
 ]
