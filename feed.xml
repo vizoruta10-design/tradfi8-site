@@ -6,7 +6,15 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Облікова ставка за 2 хвилини</title>
+    <link>https://tradfi8.com.ua/statti/oblikova-stavka/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/oblikova-stavka/</guid>
+    <pubDate>Thu, 19 Nov 2026 09:00:00 +0200</pubDate>
+    <category>Економіка</category>
+    <description>Що таке облікова ставка НБУ, яка вона зараз (16,5%, збережено 17.12.2026), як впливає на кредити, депозити й ОВДП і що робити позичальнику та вкладнику.</description>
+  </item>
   <item>
     <title>Шахраї перед Новим роком: 7 грудневих схем і як не попастися</title>
     <link>https://tradfi8.com.ua/statti/shakhrai-pered-novym-rokom/</link>
@@ -158,14 +166,6 @@
     <pubDate>Sat, 28 Nov 2026 09:00:00 +0200</pubDate>
     <category>Облігації</category>
     <description>Військові облігації 2026: що це, дохідність 15–16% річних, без податків, купівля в «Дії» з 1 000 грн. Чим відрізняються від ОВДП, ризики, приклад розрахунку.</description>
-  </item>
-  <item>
-    <title>Реальна ставка кредиту: як «0%» перетворюється на 65% річних</title>
-    <link>https://tradfi8.com.ua/statti/realna-stavka-kredytu/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/realna-stavka-kredytu/</guid>
-    <pubDate>Sat, 28 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Кредити</category>
-    <description>Реальна річна процентна ставка (РРПС) кредиту: що це, як рахують, приклади «0%» з комісією = ≈65% річних, ліміт 1% на день для мікрокредитів. Як перевірити договір.</description>
   </item>
 </channel>
 </rss>
