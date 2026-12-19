@@ -6,7 +6,15 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Інфляція простими словами: чому гроші дешевшають</title>
+    <link>https://tradfi8.com.ua/statti/infliatsiia/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/infliatsiia/</guid>
+    <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
+    <category>Економіка</category>
+    <description>Що таке інфляція, як її рахують, звідки вона береться, як порахувати реальну дохідність і захистити заощадження. Прогноз НБУ.</description>
+  </item>
   <item>
     <title>Облікова ставка за 2 хвилини</title>
     <link>https://tradfi8.com.ua/statti/oblikova-stavka/</link>
@@ -86,14 +94,6 @@
     <pubDate>Sat, 28 Nov 2026 09:00:00 +0200</pubDate>
     <category>Депозити</category>
     <description>Військовий збір з депозиту — 5% з відсотків з 01.12.2024 (раніше 1,5%). Як утримують, приклади, кого стосується пільга 1,5%, чому з ОВДП збору немає.</description>
-  </item>
-  <item>
-    <title>Інфляція простими словами: чому гроші дешевшають</title>
-    <link>https://tradfi8.com.ua/statti/infliatsiia/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/infliatsiia/</guid>
-    <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Економіка</category>
-    <description>Що таке інфляція, як її рахують, звідки вона береться, як порахувати реальну дохідність і захистити заощадження. Прогноз НБУ.</description>
   </item>
   <item>
     <title>Як захистити картку й банківський застосунок: 10 налаштувань</title>
