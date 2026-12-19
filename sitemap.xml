@@ -116,13 +116,13 @@
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/arkhiv/2026-12/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -131,6 +131,30 @@
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/sp500-plus-1-4-vidtsiny-tyzhnia-2026-12-19/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/nbu-nabir-monety-ukrainy-2026-tyrazh-10-tys-2026-12-19/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/brent-90-tyzhden-plus-6-wti-81-2026-12-19/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/bitkoin-44-tys-ekstremalnyi-strakh-2026-12-19/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/sviatvechir-1150-hrn-plus-18-ukab-2026-12-18/</loc>
