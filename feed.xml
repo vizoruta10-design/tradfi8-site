@@ -6,7 +6,15 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Кредитна картка: як працює пільговий період і як не платити відсотків</title>
+    <link>https://tradfi8.com.ua/statti/kredytna-kartka-pilhovyi-period/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/kredytna-kartka-pilhovyi-period/</guid>
+    <pubDate>Tue, 22 Dec 2026 09:00:00 +0200</pubDate>
+    <category>Кредити</category>
+    <description>Пільговий період кредитної картки простими словами: як рахуються дні, що не входить у пільгу, скільки коштує мінімальний платіж і готівка. Приклади в гривнях.</description>
+  </item>
   <item>
     <title>Інфляція простими словами: чому гроші дешевшають</title>
     <link>https://tradfi8.com.ua/statti/infliatsiia/</link>
@@ -158,14 +166,6 @@
     <pubDate>Sat, 28 Nov 2026 09:00:00 +0200</pubDate>
     <category>Облігації</category>
     <description>Як купити ОВДП у 2026: покроково через «Дію», банк чи брокера. Дохідність 15–16,5% річних, без податків, з 1 000 грн. Порівняння способів і помилки.</description>
-  </item>
-  <item>
-    <title>Військові облігації: що це, скільки дають і чим відрізняються від звичайних ОВДП</title>
-    <link>https://tradfi8.com.ua/statti/viiskovi-oblihatsii/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/viiskovi-oblihatsii/</guid>
-    <pubDate>Sat, 28 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Облігації</category>
-    <description>Військові облігації 2026: що це, дохідність 15–16% річних, без податків, купівля в «Дії» з 1 000 грн. Чим відрізняються від ОВДП, ризики, приклад розрахунку.</description>
   </item>
 </channel>
 </rss>
