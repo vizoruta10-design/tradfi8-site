@@ -6,7 +6,15 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Tue, 22 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Податкова знижка: як повернути 18% витрат на навчання, іпотеку й не тільки</title>
+    <link>https://tradfi8.com.ua/statti/podatkova-znyzhka/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/podatkova-znyzhka/</guid>
+    <pubDate>Wed, 23 Dec 2026 09:00:00 +0200</pubDate>
+    <category>Бюджет</category>
+    <description>Податкова знижка простими словами: хто має право, за які витрати (навчання, іпотека, благодійність), розрахунок у гривнях і дедлайн 31.12.2026 за витрати 2025 року.</description>
+  </item>
   <item>
     <title>Кредитна картка: як працює пільговий період і як не платити відсотків</title>
     <link>https://tradfi8.com.ua/statti/kredytna-kartka-pilhovyi-period/</link>
@@ -158,14 +166,6 @@
     <pubDate>Sun, 22 Nov 2026 09:00:00 +0200</pubDate>
     <category>Крипто</category>
     <description>Що таке seed-фраза, де її зберігати і 5 помилок, через які люди втрачають криптовалюту.</description>
-  </item>
-  <item>
-    <title>Як купити ОВДП у 2026 році: покроково через «Дію», банк чи брокера</title>
-    <link>https://tradfi8.com.ua/statti/yak-kupyty-ovdp/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/yak-kupyty-ovdp/</guid>
-    <pubDate>Sat, 28 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Облігації</category>
-    <description>Як купити ОВДП у 2026: покроково через «Дію», банк чи брокера. Дохідність 15–16,5% річних, без податків, з 1 000 грн. Порівняння способів і помилки.</description>
   </item>
 </channel>
 </rss>
