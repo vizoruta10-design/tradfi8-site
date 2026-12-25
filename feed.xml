@@ -6,7 +6,15 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Кредитна історія: як безкоштовно перевірити її й виправити помилку</title>
+    <link>https://tradfi8.com.ua/statti/kredytna-istoriia/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/kredytna-istoriia/</guid>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0200</pubDate>
+    <category>Кредити</category>
+    <description>Кредитна історія простими словами: безкоштовний звіт раз на рік (ст. 13 Закону № 2704-IV), строки оскарження помилки, що бачить банк і як покращити історію перед кредитом.</description>
+  </item>
   <item>
     <title>Податкова знижка: як повернути 18% витрат на навчання, іпотеку й не тільки</title>
     <link>https://tradfi8.com.ua/statti/podatkova-znyzhka/</link>
@@ -158,14 +166,6 @@
     <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
     <category>Безпека</category>
     <description>Банк ніколи не просить PIN, CVV і коди з SMS. Розбираємо, як діють шахраї і як захистити свої гроші.</description>
-  </item>
-  <item>
-    <title>Seed-фраза: 12 слів, важливіших за пароль</title>
-    <link>https://tradfi8.com.ua/statti/seed-fraza/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/seed-fraza/</guid>
-    <pubDate>Sun, 22 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Крипто</category>
-    <description>Що таке seed-фраза, де її зберігати і 5 помилок, через які люди втрачають криптовалюту.</description>
   </item>
 </channel>
 </rss>
