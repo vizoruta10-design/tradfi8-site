@@ -330,6 +330,13 @@ def main():
     elif int(m[0]) != n_art:
         errors.append(f"index.html: на головній «{m[0]} статей», а статей {n_art} — перезберіть build_articles.py")
 
+    # Смуга «Ринок сьогодні» (TRADFI8-1030): одна, з датою оновлення, джерелом і дисклеймером.
+    sm = re.findall(r"<!-- smuga:start -->(.*?)<!-- smuga:end -->", home, re.S)
+    if len(sm) != 1:
+        errors.append(f"index.html: має бути рівно одна смуга <!-- smuga:start/end -->, зараз {len(sm)}")
+    elif not all(x in sm[0] for x in ("<time datetime=", "bank.gov.ua", "Не є фінансовою порадою")):
+        errors.append("index.html: у смузі «Ринок сьогодні» бракує дати оновлення, джерела НБУ чи «Не є фінансовою порадою»")
+
     check_news_rounding(errors)
 
     for slug in DEBT:
