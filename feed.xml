@@ -6,7 +6,15 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Реальна ставка кредиту: як «0%» перетворюється на 65% річних</title>
+    <link>https://tradfi8.com.ua/statti/realna-stavka-kredytu/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/realna-stavka-kredytu/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 +0200</pubDate>
+    <category>Кредити</category>
+    <description>Реальна річна процентна ставка (РРПС) кредиту: що це, як рахують, приклади «0%» з комісією = ≈65% річних, ліміт 1% на день для мікрокредитів. Як перевірити договір.</description>
+  </item>
   <item>
     <title>Кредитна історія: як безкоштовно перевірити її й виправити помилку</title>
     <link>https://tradfi8.com.ua/statti/kredytna-istoriia/</link>
@@ -158,14 +166,6 @@
     <pubDate>Mon, 30 Nov 2026 09:00:00 +0200</pubDate>
     <category>Депозити</category>
     <description>Що перевірити в договорі депозиту до підпису: ставка після податків, дострокове повернення, капіталізація, автопролонгація, довідка ФГВФО.</description>
-  </item>
-  <item>
-    <title>Як не потрапити на гачок шахраїв: 7 правил</title>
-    <link>https://tradfi8.com.ua/statti/yak-ne-potrapyty-na-shakhraiv/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/yak-ne-potrapyty-na-shakhraiv/</guid>
-    <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Безпека</category>
-    <description>Банк ніколи не просить PIN, CVV і коди з SMS. Розбираємо, як діють шахраї і як захистити свої гроші.</description>
   </item>
 </channel>
 </rss>
