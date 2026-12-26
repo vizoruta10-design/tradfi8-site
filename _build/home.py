@@ -43,12 +43,16 @@ def strip_html(B, H):
     cells = []
     for it in H["items"]:
         title = f' title="{B.esc(it["note"])}"' if it.get("note") else ""
-        cells.append(f'<li><a href="{it["href"]}"{title}><span class="sm-l">{B.esc(it["label"])}</span>'
+        d = it.get("date")
+        # Дата біля показника, якщо вона відрізняється від дати смуги (правило «цифри з датою»)
+        stamp = (f' · <time datetime="{d}">{d[8:10]}.{d[5:7]}</time>'
+                 if d and d != H.get("nbu_date") else "")
+        cells.append(f'<li><a href="{it["href"]}"{title}><span class="sm-l">{B.esc(it["label"])}{stamp}</span>'
                      f'<b class="sm-v">{fmt_value(it)}</b>{fmt_ch(it.get("ch"))}</a></li>')
     upd = H["updated"]
     when = f"{date_uk(upd)}, {upd[11:16]}"
     return ("<ul class=\"sm-list\">\n" + "\n".join(cells) + "\n</ul>\n"
-            f'<p class="sm-src">Оновлено <time datetime="{upd}">{when}</time>. Зміна — за день (біткоїн — за 24 год). '
+            f'<p class="sm-src">Оновлено <time datetime="{upd}">{when}</time>. Зміна — за день (біткоїн — за 24 год); дата біля показника — дата його даних. '
             'Джерела: <a href="https://bank.gov.ua" rel="noopener">НБУ</a> (офіційний курс, золото, облікова ставка, '
             'середньозважений курс продажу готівки в банках), <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a>. '
             'Не є фінансовою порадою.</p>')
