@@ -8,6 +8,8 @@
 її генерує _build/news.py) — технічна правка: «так» Руслана 10.12.2026, задача TRADFI8-503.
 Так само технічна — зміна лише тексту автолічильників <span data-count="…">…</span> (їх оновлює збірка,
 TRADFI8-352): «так» Руслана 12.12.2026, задача TRADFI8-377. Обидва винятки можуть бути в одному PR.
+Так само технічна — зміна лише смуги «Ринок сьогодні» між <!-- smuga:start --> і <!-- smuga:end --> (її генерує
+_build/home.py з data/home.json разом із новинами): «так» Руслана 25.12.2026, задачі TRADFI8-1029/1030.
 """
 import argparse
 import re
@@ -37,6 +39,8 @@ WORDS = [
 # Стрічка новин на головній: зміна лише всередині цього блоку не потребує «так» (TRADFI8-503).
 NEWS_FEED_RE = re.compile(r"(<!-- novyny:start -->).*?(<!-- novyny:end -->)", re.S)
 # Автолічильники на головній: зміна лише тексту в <span data-count="…"> не потребує «так» (TRADFI8-377).
+# Смуга «Ринок сьогодні» на головній: зміна лише всередині блоку не потребує «так» (TRADFI8-1030).
+SMUGA_RE = re.compile(r"(<!-- smuga:start -->).*?(<!-- smuga:end -->)", re.S)
 COUNTER_RE = re.compile(r'(<span data-count="[^"]+">)[^<]*(</span>)')
 WARN = [(re.compile(r"\d+(?:[.,]\d+)?\s?%\s?річних"), "відсоткова ставка")]
 
@@ -51,7 +55,7 @@ def show(sha, path):
 
 
 def news_feed_only(base, head, path="index.html"):
-    """True, якщо файл відрізняється лише стрічкою новин (між маркерами) і/або текстом автолічильників data-count."""
+    """True, якщо файл відрізняється лише стрічкою новин, смугою «Ринок сьогодні» (між маркерами) і/або автолічильниками."""
     old, new = show(base, path), show(head, path)
     if old is None or new is None:
         return False
@@ -59,7 +63,9 @@ def news_feed_only(base, head, path="index.html"):
     n_old, n_new = len(NEWS_FEED_RE.findall(old)), len(NEWS_FEED_RE.findall(new))
     if n_old != n_new or n_old > 1:
         return False
-    stub = lambda t: COUNTER_RE.sub(r"\1\2", NEWS_FEED_RE.sub(r"\1\2", t))
+    if len(SMUGA_RE.findall(old)) != len(SMUGA_RE.findall(new)) or len(SMUGA_RE.findall(new)) > 1:
+        return False
+    stub = lambda t: COUNTER_RE.sub(r"\1\2", SMUGA_RE.sub(r"\1\2", NEWS_FEED_RE.sub(r"\1\2", t)))
     return stub(old) == stub(new)
 
 
@@ -78,7 +84,7 @@ def main():
         if status.startswith("D"):
             reasons.append(f"видалено файл `{path}`")
         if path == "index.html" and not status.startswith("D") and news_feed_only(a.base, a.head):
-            warnings.append("`index.html`: змінено лише стрічку новин і/або автолічильник статей — технічна правка")
+            warnings.append("`index.html`: змінено лише стрічку новин, смугу «Ринок сьогодні» і/або автолічильник статей — технічна правка")
             continue  # лише автоматичні блоки головної (стрічка новин, лічильники) — технічна правка
         for prefix, what in PROTECTED.items():
             if path == prefix or (prefix.endswith("/") and path.startswith(prefix)):

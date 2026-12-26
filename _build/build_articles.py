@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from articles_q1 import NEW_ARTICLES  # noqa: E402
 import pages_q1  # noqa: E402
 import news  # noqa: E402
+import home  # noqa: E402
 import akademiia  # noqa: E402
 import hra  # noqa: E402
 import dovidnyk  # noqa: E402  /slovnyk/, /pochatok/ (TRADFI8-255)
@@ -1683,6 +1684,7 @@ if __name__ == "__main__":
         build_article(a, related(i))
     build_index()
     build_home_counts()
+    home.build_home(sys.modules[__name__])  # смуга «Ринок сьогодні» на головній (TRADFI8-1030)
     build_video()
     pages_q1.build_all(sys.modules[__name__])  # окремі калькулятори + /kalkulyatory/ + сторінки довіри
     build_faq()
