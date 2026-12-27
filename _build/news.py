@@ -115,6 +115,12 @@ def related_articles(B, n):
     return out[:RELATED_LIMIT]
 
 
+# Заклик після кожної новини (TRADFI8-1086): посилання веде через /telegram/?from=novyny (route_tg у B.write).
+NEWS_TG_CTA = ('<p class="tgcta">📰 <b>Головне за день — щоранку о 07:00 у Telegram:</b> курс НБУ, біткоїн, '
+               'головна подія дня за 1 хвилину. Безкоштовно, без спаму.<br>'
+               '<a class="btn" href="https://t.me/tradfi8" rel="noopener">Читати в Telegram</a></p>')
+
+
 def build_item(B, n, others):
     url = _url(B, n)
     ld = {"@context": "https://schema.org", "@graph": [
@@ -154,7 +160,8 @@ def build_item(B, n, others):
 <p class="more"><strong>Детальніше:</strong> {read}</p>
   </article>
   {B.BYLINE}
-  <div class="cta"><a class="btn" href="/novyny/">Усі новини</a><a class="btn light" href="https://t.me/tradfi8" rel="noopener">Новини в Telegram</a></div>
+  {NEWS_TG_CTA}
+  <div class="cta"><a class="btn light" href="/novyny/">Усі новини</a></div>
   <p class="disc">{DISC}</p>
 </div>
 <section class="more"><h2>Читайте також</h2><div class="cards">
