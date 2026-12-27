@@ -1071,7 +1071,7 @@ NAV = """<nav class="nav"><div class="in">
 FOOTER = """<footer><div class="in">
 Матеріали TradFi8 мають освітній характер і не є фінансовою чи інвестиційною порадою.<br>
 © 2026 TradFi8 · <a href="/">Головна</a> · <a href="/novyny/">Новини</a> · <a href="/statti/">Статті</a> · <a href="/kalkulyatory/">Калькулятори</a> · <a href="/kursy-valyut/">Курси валют</a> · <a href="/pochatok/">Почніть тут</a> · <a href="/slovnyk/">Словник</a> · <a href="/akademiia/">Академія</a> · <a href="/hra/">Гра</a> · <a href="/video/">Відео</a> · <a href="/zapytaty/">Запитай Богдана</a><br>
-Ми в соцмережах: <a href="https://youtube.com/@TradFi8" rel="noopener">YouTube</a> · <a href="https://t.me/tradfi8" rel="noopener">Telegram</a> · <a href="https://instagram.com/tradfi8" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61594823204643" rel="noopener">Facebook</a> · <a href="https://x.com/TradFi8" rel="noopener">X</a> · <a href="https://www.linkedin.com/company/tradfi8" rel="noopener">LinkedIn</a><br>
+Ми в соцмережах: <a href="https://youtube.com/@TradFi8" rel="noopener">YouTube</a> · <a href="/telegram/?from=footer">Telegram</a> · <a href="https://instagram.com/tradfi8" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61594823204643" rel="noopener">Facebook</a> · <a href="https://x.com/TradFi8" rel="noopener">X</a> · <a href="https://www.linkedin.com/company/tradfi8" rel="noopener">LinkedIn</a><br>
 <a href="/pro-redaktsiiu/">Про редакцію</a> · <a href="/redaktsiina-polityka/">Редакційна політика</a> · <a href="/kontakty/">Контакти</a> · <a href="/polityka-konfidentsiinosti/">Політика конфіденційності</a>
 </div></footer>"""
 
@@ -1084,6 +1084,21 @@ BYLINE = ('<p class="byline">Підготувала <a href="/pro-redaktsiiu/">�
 TG_CTA = ('<p class="tgcta">📊 <b>Щоранку о 07:00 — ринок за 1 хвилину:</b> курс НБУ, біткоїн, головна подія дня. '
           'Безкоштовно, без спаму — у Telegram TradFi8.<br>'
           '<a class="btn" href="https://t.me/tradfi8" rel="noopener">Підписатися в Telegram</a></p>')
+
+
+# Сайт → Telegram (TRADFI8-1086, рішення Руслана 27.12.2026): усі заклики ведуть через сторінку-переходник
+# /telegram/?from=<джерело>, яка рахує перехід у GoatCounter (подія «tg-from-<джерело>») і відкриває t.me/tradfi8.
+TG_URL = "https://t.me/tradfi8"
+TG_GO = "/telegram/"
+# Компактна смуга під меню на кожній сторінці (не липка, без картинок і JS — не впливає на швидкість).
+TG_BAR = ('<div class="tgbar"><a href="/telegram/?from=banner">📊 Огляд ринку щоранку о 07:00 — '
+          '<b>у Telegram</b> <span aria-hidden="true">→</span></a></div>\n')
+TG_HREF_RE = re.compile(r'href="https://t\.me/tradfi8"(?: rel="noopener")?')
+
+
+def route_tg(text, src):
+    """Посилання на канал (рівно t.me/tradfi8, не на окремі пости) → /telegram/?from=<розділ сайту>."""
+    return TG_HREF_RE.sub(f'href="{TG_GO}?from={src}"', text)
 
 
 def tg_cta(body):
@@ -1151,7 +1166,7 @@ def head(title, desc, url, ld, og_type="article"):
 {ANALYTICS}</head>
 <body>
 {NAV}
-"""
+{"" if url.endswith(TG_GO) else TG_BAR}"""
 
 
 def card(a):
@@ -1200,8 +1215,9 @@ TRACK_SKIP = {"redaktsiina-polityka"}  # «Контакти» і «Про ред
 
 
 def write(path, text):
-    if path.strip("/") not in TRACK_SKIP:
-        text = tag_clicks(text)
+    key = path.strip("/")
+    if key not in TRACK_SKIP and key != TG_GO.strip("/"):
+        text = tag_clicks(route_tg(text, key.split("/")[0] or "home"))
     d = os.path.join(ROOT, path)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
@@ -1597,6 +1613,47 @@ def build_faq():
     write("zapytaty", out)
 
 
+def build_telegram():
+    """Сторінка-переходник /telegram/: рахує джерело переходу й відкриває канал (TRADFI8-1086). Не в sitemap (noindex)."""
+    url = f"{SITE}{TG_GO}"
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Telegram-канал TradFi8", "url": url,
+          "inLanguage": "uk", "isPartOf": {"@type": "WebSite", "name": "TradFi8", "url": SITE + "/"}}
+    out = head("Telegram-канал TradFi8: огляд ринку щоранку о 07:00",
+               "Перехід у Telegram-канал TradFi8: щоранку о 07:00 — курс НБУ, біткоїн і головна подія дня за 1 хвилину.",
+               url, ld, "website")
+    out = out.replace('<meta name="viewport"', '<meta name="robots" content="noindex, follow">\n'
+                      f'<noscript><meta http-equiv="refresh" content="0;url={TG_URL}"></noscript>\n<meta name="viewport"', 1)
+    # Лічильник не рахує сторінку сам: спершу подія з джерелом, потім перехід (no_onload).
+    out = out.replace(ANALYTICS, "<script>window.goatcounter={no_onload:true}</script>\n" + ANALYTICS, 1)
+    out += f"""<main>
+<div class="wrap tggo">
+  <h1>Telegram-канал TradFi8</h1>
+  <p class="lead">Щоранку о 07:00 — огляд ринку за 1 хвилину: курс НБУ, біткоїн, головна подія дня. Безкоштовно, без спаму.</p>
+  <p><a class="btn" id="tggo" href="{TG_URL}" rel="noopener">Відкрити t.me/tradfi8</a></p>
+  <p class="meta">Відкриваємо Telegram… Якщо нічого не сталося — натисніть кнопку.</p>
+  <p class="disc">Матеріали TradFi8 мають освітній характер і не є фінансовою чи інвестиційною порадою.</p>
+</div>
+</main>
+<script>
+(function(){{
+  var m=/[?&]from=([a-z0-9-]{{1,32}})/.exec(location.search), src=m?m[1]:'direct', done=false, n=0;
+  function go(){{if(!done){{done=true;location.replace('{TG_URL}')}}}}
+  var iv=setInterval(function(){{
+    var g=window.goatcounter;
+    if(g&&g.count){{clearInterval(iv);
+      try{{g.count({{path:'{TG_GO}'}});g.count({{path:'tg-from-'+src,title:'Telegram ← '+src,event:true}})}}catch(e){{}}
+      setTimeout(go,400);
+    }} else if(++n>25){{clearInterval(iv);go()}}
+  }},50);
+}})();
+</script>
+{FOOTER}
+</body>
+</html>
+"""
+    write(TG_GO.strip("/"), out)
+
+
 def build_feed():
     """RSS 2.0 зі статтями (20 найновіших): для Feedly, Telegram-ботів і агрегаторів (TRADFI8-255)."""
     import datetime
@@ -1691,6 +1748,7 @@ if __name__ == "__main__":
     akademiia.build_all(sys.modules[__name__])  # /akademiia/ (TRADFI8-146)
     dovidnyk.build_all(sys.modules[__name__])  # /slovnyk/, /pochatok/ (TRADFI8-255)
     kursy.build_all(sys.modules[__name__])  # /kursy-valyut/ (TRADFI8-312)
+    build_telegram()
     build_feed()
     build_sitemap()
     print(f"Готово: {len(ARTICLES)} статей, /statti/, /video/ ({len(VIDEOS)}), /kalkulyatory/, /zapytaty/ ({len(FAQ)}), /novyny/ ({len(news.NEWS)}), /akademiia/ ({len(akademiia.LESSONS)} уроків), sitemap.xml")

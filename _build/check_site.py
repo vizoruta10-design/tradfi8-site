@@ -313,7 +313,9 @@ def main():
     locs = [e.text.strip() for e in ET.parse(sm_path).getroot().findall("s:url/s:loc", ns)]
     if len(locs) != len(set(locs)):
         errors.append("sitemap.xml: є повтори адрес")
-    page_urls = {url_of(p) for p in pages if os.path.relpath(p, ROOT) != "404.html"}
+    # Службові сторінки з noindex (переходник /telegram/, TRADFI8-1086) у sitemap не потрапляють.
+    page_urls = {url_of(p) for p in pages if os.path.relpath(p, ROOT) != "404.html"
+                 and 'name="robots" content="noindex' not in open(p, encoding="utf-8").read()}
     for loc in locs:
         if loc not in page_urls:
             errors.append(f"sitemap.xml: {loc} — такої сторінки немає")
