@@ -6,7 +6,15 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Стейблкоїни: що це, як працюють і які в них ризики</title>
+    <link>https://tradfi8.com.ua/statti/steiblkoiny/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/steiblkoiny/</guid>
+    <pubDate>Mon, 28 Dec 2026 09:00:00 +0200</pubDate>
+    <category>Крипто</category>
+    <description>Стейблкоїни простими словами: як працюють USDT і USDC, чому падав UST і на день — USDC, ризики емітента, біржі й шахраїв, і чим стейблкоїн відрізняється від валютного депозиту.</description>
+  </item>
   <item>
     <title>Реальна ставка кредиту: як «0%» перетворюється на 65% річних</title>
     <link>https://tradfi8.com.ua/statti/realna-stavka-kredytu/</link>
@@ -158,14 +166,6 @@
     <pubDate>Fri, 20 Nov 2026 09:00:00 +0200</pubDate>
     <category>Бюджет</category>
     <description>Правило «одна монета з десяти»: як відкладати 10% навіть із невеликої зарплати — проста система для початківців і перші кроки до заощаджень.</description>
-  </item>
-  <item>
-    <title>Як читати договір депозиту: 9 пунктів, які варто перевірити до підпису</title>
-    <link>https://tradfi8.com.ua/statti/yak-chytaty-dohovir-depozytu/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/yak-chytaty-dohovir-depozytu/</guid>
-    <pubDate>Mon, 30 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Депозити</category>
-    <description>Що перевірити в договорі депозиту до підпису: ставка після податків, дострокове повернення, капіталізація, автопролонгація, довідка ФГВФО.</description>
   </item>
 </channel>
 </rss>
