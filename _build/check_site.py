@@ -299,8 +299,10 @@ def main():
                 errors.append(f"{rel}: блок «Telegram TradFi8» (tgcta) має бути рівно один, зараз {n}")
             check_article(rel, os.path.basename(os.path.dirname(path)), p, errors, debt_notes)
         if rel.startswith("kalkulyatory" + os.sep) and rel != os.path.join("kalkulyatory", "index.html"):
-            n = open(path, encoding="utf-8").read().count('class="tgcta"')
-            if n != 1:
+            html = open(path, encoding="utf-8").read()
+            n = html.count('class="tgcta"')
+            # Службовий переходник (noindex, /kalkulyatory/konverter-valiut/) — не калькулятор, блоку не потребує.
+            if n != 1 and 'name="robots" content="noindex' not in html:
                 errors.append(f"{rel}: блок «Telegram TradFi8» (tgcta) має бути рівно один, зараз {n}")
         if rel.startswith("novyny" + os.sep) and rel != os.path.join("novyny", "index.html"):
             check_dates(rel, p, "", errors, visible=False)
@@ -340,6 +342,11 @@ def main():
         errors.append("index.html: у смузі «Ринок сьогодні» бракує дати оновлення, джерела НБУ чи «Не є фінансовою порадою»")
 
     check_news_rounding(errors)
+
+    # Калькулятори ОВДП, іпотеки й конвертер (TRADFI8-1032): формули й приклади на сторінках.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import test_kalk
+    test_kalk.run(errors)
 
     for slug in DEBT:
         if not os.path.isfile(os.path.join(ROOT, "statti", slug, "index.html")):
