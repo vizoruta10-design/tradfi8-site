@@ -1,0 +1,80 @@
+{
+ "updated": "2026-12-30T04:44:35+02:00",
+ "nbu_date": "2026-12-30",
+ "items": [
+  {
+   "id": "usd-nbu",
+   "label": "Долар, НБУ",
+   "value": 45.1048,
+   "unit": "₴",
+   "ch": 0.3,
+   "date": "2026-12-30",
+   "href": "/kursy-valyut/usd/"
+  },
+  {
+   "id": "eur-nbu",
+   "label": "Євро, НБУ",
+   "value": 48.1496,
+   "unit": "₴",
+   "ch": 0.25,
+   "date": "2026-12-30",
+   "href": "/kursy-valyut/eur/"
+  },
+  {
+   "id": "usd-banks",
+   "label": "Долар у банках",
+   "value": 45.19,
+   "unit": "₴",
+   "base": 45.25,
+   "ch": -0.14,
+   "date": "2026-12-25",
+   "note": "продаж готівки, середньозважений по всіх банках (НБУ)",
+   "href": "/kursy-valyut/"
+  },
+  {
+   "id": "eur-banks",
+   "label": "Євро у банках",
+   "value": 48.52,
+   "unit": "₴",
+   "base": 48.64,
+   "ch": -0.25,
+   "date": "2026-12-25",
+   "note": "продаж готівки, середньозважений по всіх банках (НБУ)",
+   "href": "/kursy-valyut/"
+  },
+  {
+   "id": "btc",
+   "label": "Біткоїн",
+   "value": 48105,
+   "unit": "$",
+   "ch": -1.75,
+   "date": "2026-12-30",
+   "note": "зміна за 24 год, CoinGecko",
+   "href": "/kursy-valyut/kryptovaliuty/"
+  },
+  {
+   "id": "xau",
+   "label": "Золото, НБУ",
+   "value": 162451,
+   "unit": "₴",
+   "ch": 0.35,
+   "date": "2026-12-30",
+   "note": "за тройську унцію",
+   "href": "/kursy-valyut/nbu/"
+  },
+  {
+   "id": "stavka",
+   "label": "Облікова ставка",
+   "value": 16.5,
+   "unit": "%",
+   "ch": 0.0,
+   "date": "2026-12-17",
+   "note": "діє з 2026-10-30",
+   "href": "/statti/oblikova-stavka/"
+  }
+ ],
+ "sources": [
+  "https://bank.gov.ua",
+  "https://www.coingecko.com"
+ ]
+}
