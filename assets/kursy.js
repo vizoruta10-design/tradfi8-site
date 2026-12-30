@@ -13,7 +13,7 @@
   var HIST = ['USD', 'EUR', 'PLN', 'GBP', 'CHF'];
   var METALS = ['XAU', 'XAG', 'XPT', 'XPD'];
   var CROSS = {985: 'PLN', 826: 'GBP', 756: 'CHF', 203: 'CZK', 124: 'CAD', 392: 'JPY'};
-  var COINS = ['bitcoin', 'ethereum', 'tether', 'binancecoin', 'solana', 'ripple', 'usd-coin'];
+  var COINS = ['bitcoin', 'ethereum', 'tether', 'ripple', 'binancecoin', 'solana', 'usd-coin', 'tron', 'dogecoin', 'cardano']; // 10 найбільших відомих монет (TRADFI8-1031)
   var OZ = 31.1034768;
 
   function $$(sel, root) { return [].slice.call((root || document).querySelectorAll(sel)); }
