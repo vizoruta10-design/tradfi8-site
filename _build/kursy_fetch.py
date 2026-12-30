@@ -30,7 +30,7 @@ METALS = ["XAU", "XAG", "XPT", "XPD"]
 BANK_CCY = ["USD", "EUR"]
 CROSS = {985: "PLN", 826: "GBP", 756: "CHF", 203: "CZK", 124: "CAD", 392: "JPY"}
 HIST_CCY = ["USD", "EUR", "PLN", "GBP", "CHF"]
-COINS = ["bitcoin", "ethereum", "tether", "binancecoin", "solana", "ripple", "usd-coin"]
+COINS = ["bitcoin", "ethereum", "tether", "ripple", "binancecoin", "solana", "usd-coin", "tron", "dogecoin", "cardano"]  # 10 найбільших відомих монет; без токенізованих кредитів і біржових токенів (TRADFI8-1031)
 UA = {"User-Agent": "tradfi8-site-rates/1.0 (+https://tradfi8.com.ua/kursy-valyut/)"}
 
 

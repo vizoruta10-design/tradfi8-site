@@ -19,9 +19,19 @@ def num(v, nd):
 def fmt_value(it):
     v, unit = it["value"], it["unit"]
     if unit == "%":
-        return num(v, 1) + "%"
+        return num(v, 2 if it.get("id") == "ovdp" else 1) + "%"
     nd = 2 if v < 1000 else 0
     return num(v, nd) + " " + unit
+
+
+def fmt_pp(pp):
+    """Зміна дохідності — у відсоткових пунктах (ОВДП, TRADFI8-1031)."""
+    if pp is None:
+        return '<span class="sm-ch">—</span>'
+    if abs(pp) < 0.005:
+        return '<span class="sm-ch">без змін</span>'
+    cls, arrow = ("up", "▲") if pp > 0 else ("dn", "▼")
+    return f'<span class="sm-ch {cls}"><span aria-hidden="true">{arrow}</span> {"+" if pp > 0 else "−"}{num(abs(pp), 2)} п.п.</span>'
 
 
 def fmt_ch(ch):
@@ -48,12 +58,12 @@ def strip_html(B, H):
         stamp = (f' · <time datetime="{d}">{d[8:10]}.{d[5:7]}</time>'
                  if d and d != H.get("nbu_date") else "")
         cells.append(f'<li><a href="{it["href"]}"{title}><span class="sm-l">{B.esc(it["label"])}{stamp}</span>'
-                     f'<b class="sm-v">{fmt_value(it)}</b>{fmt_ch(it.get("ch"))}</a></li>')
+                     f'<b class="sm-v">{fmt_value(it)}</b>{fmt_pp(it.get("chpp")) if "chpp" in it else fmt_ch(it.get("ch"))}</a></li>')
     upd = H["updated"]
     when = f"{date_uk(upd)}, {upd[11:16]}"
     return ("<ul class=\"sm-list\">\n" + "\n".join(cells) + "\n</ul>\n"
-            f'<p class="sm-src">Оновлено <time datetime="{upd}">{when}</time>. Зміна — за день (біткоїн — за 24 год); дата біля показника — дата його даних. '
-            'Джерела: <a href="https://bank.gov.ua" rel="noopener">НБУ</a> (офіційний курс, золото, облікова ставка, '
+            f'<p class="sm-src">Оновлено <time datetime="{upd}">{when}</time>. Зміна — за день (біткоїн — за 24 год, ОВДП — щодо попереднього аукціону, у п.п.); дата біля показника — дата його даних. '
+            'Джерела: <a href="https://bank.gov.ua" rel="noopener">НБУ</a> (офіційний курс, золото, облікова ставка, ОВДП, '
             'середньозважений курс продажу готівки в банках), <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a>. '
             'Не є фінансовою порадою.</p>')
 

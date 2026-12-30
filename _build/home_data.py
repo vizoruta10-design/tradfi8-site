@@ -54,6 +54,23 @@ def pct(new, old):
     return round((new - old) / old * 100, 2) if old else None
 
 
+def ovdp_item():
+    """Дохідність гривневих ОВДП ≈1 рік з останнього аукціону (data/ovdp.json, готує _build/rynok_data.py, TRADFI8-1031).
+    Зміна — у відсоткових пунктах щодо попереднього розміщення того самого строку."""
+    try:
+        with open(os.path.join(ROOT, "data", "ovdp.json"), encoding="utf-8") as f:
+            A = json.load(f)["auctions"]
+    except (OSError, ValueError, KeyError):
+        return None
+    one = [a for a in A if a.get("cur") == "UAH" and a.get("avg") is not None and 300 <= (a.get("days") or 0) <= 550]
+    if not one:
+        return None
+    a, prev = one[0], (one[1] if len(one) > 1 else None)
+    return {"id": "ovdp", "label": "ОВДП ≈1 рік", "value": a["avg"], "unit": "%",
+            "chpp": round(a["avg"] - prev["avg"], 2) if prev else None, "date": a["date"],
+            "note": "середньозважена дохідність гривневих ОВДП на аукціоні Мінфіну (НБУ)", "href": "/ovdp/"}
+
+
 def build(D, prev):
     nbu = D["nbu"]
     by = {r["cc"]: r for r in nbu["rates"] + nbu.get("metals", [])}
@@ -88,7 +105,10 @@ def build(D, prev):
         r = by["XAU"]
         items.append({"id": "xau", "label": "Золото, НБУ", "value": round(r["rate"]), "unit": "₴",
                       "ch": pct(r["rate"], r.get("prev")), "date": nbu["date"], "note": "за тройську унцію",
-                      "href": "/kursy-valyut/nbu/"})
+                      "href": "/zoloto/"})
+    ov = ovdp_item()
+    if ov:
+        items.append(ov)
     items.append({"id": "stavka", "label": "Облікова ставка", "value": POLICY["rate"], "unit": "%", "ch": 0.0,
                   "date": POLICY["decision"], "note": "діє з " + POLICY["since"], "href": "/statti/oblikova-stavka/"})
     return {"updated": D["updated"], "nbu_date": nbu["date"], "items": items,
