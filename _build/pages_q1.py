@@ -4,6 +4,8 @@
 """
 import json
 
+import kalk_novi  # ОВДП, іпотека, конвертер (TRADFI8-1032)
+
 UPDATED = "2026-11-28"
 
 EDITOR = "Редакція TradFi8"
@@ -455,7 +457,7 @@ def CALCS(B):
                         ("/statti/skladnyi-vidsotok/", "Відсотки на відсотки"),
                         ("/statti/finansova-podushka/", "Фінансова подушка")],
         },
-    ]
+    ] + kalk_novi.CALCS(B)
 
 
 def faq_html(B, faq):
@@ -528,7 +530,7 @@ def build_calc_hub(B):
         {"@type": "CollectionPage", "name": "Фінансові калькулятори TradFi8", "url": url, "inLanguage": "uk",
          "hasPart": [{"@type": "WebApplication", "name": c["name"], "url": f"{url}{c['slug']}/"} for c in cs]},
         crumbs_ld(B, [("Головна", B.SITE + "/"), ("Калькулятори", url)])]}
-    desc = "Безкоштовні фінансові калькулятори: депозит з податками 2026, кредит, фінансова подушка, складний відсоток, бюджет 50/30/20, інфляція, накопичення на ціль. Без реєстрації."
+    desc = "Безкоштовні фінансові калькулятори: депозит з податками 2026, кредит, іпотека, ОВДП, конвертер валют, фінансова подушка, складний відсоток, бюджет 50/30/20, інфляція, ціль."
     out = B.head("Фінансові калькулятори: депозит, кредит, бюджет, інфляція, ціль — TradFi8", desc, url, ld, "website")
     cards = "\n".join(
         f'<a class="card" href="/kalkulyatory/{c["slug"]}/"><span class="tag">Калькулятор</span>'
@@ -536,10 +538,11 @@ def build_calc_hub(B):
     out += f"""<main>
 <div class="wrap">
   <div class="crumbs"><a href="/">Головна</a> › Калькулятори</div>
-  <header class="art"><h1>Калькулятори.</h1><p class="lead">Порахуйте дохід депозиту, платіж за кредитом, фінансову подушку, складний відсоток, бюджет 50/30/20, інфляцію й внесок на ціль. Без реклами банків і без реєстрації.</p>
+  <header class="art"><h1>Калькулятори.</h1><p class="lead">Порахуйте дохід депозиту, платіж за кредитом та іпотекою, дохідність ОВДП, суму в іншій валюті, фінансову подушку, складний відсоток, бюджет 50/30/20, інфляцію й внесок на ціль. Без реклами банків і без реєстрації.</p>
   <p class="relline">Новачок? <a href="/pochatok/">Почніть тут</a> · Незнайоме слово — у <a href="/slovnyk/">словнику термінів</a>.</p></header>
   <div class="list">
 {cards}
+{kalk_novi.CONV_CARD}
 <a class="card" href="/hra/"><span class="tag">Гра</span><h2 class="ct">Гра «Фінансова свобода»</h2><p>Оберіть професію, купуйте активи й вийдіть на пасивний дохід. Навчальна гра на 10–20 хвилин.</p></a>
   </div>
   <p class="disc">Розрахунки приблизні й мають освітній характер. Не є фінансовою порадою.</p>
@@ -783,6 +786,7 @@ SOCIALS = (('YouTube', 'https://youtube.com/@TradFi8'), ('Telegram', 'https://t.
 
 EXTRA_URLS = ["kalkulyatory/depozyt/", "kalkulyatory/kredyt/", "kalkulyatory/podushka/", "kalkulyatory/skladnyi-vidsotok/",
               "kalkulyatory/biudzhet-50-30-20/", "kalkulyatory/infliatsiia/", "kalkulyatory/tsil/",
+              "kalkulyatory/ovdp/", "kalkulyatory/ipoteka/",
               "pro-redaktsiiu/", "redaktsiina-polityka/", "kontakty/", "polityka-konfidentsiinosti/", "kalendar/", "korysni-tovary/"]
 
 
@@ -792,4 +796,5 @@ def build_all(B):
     for c in CALCS(B):
         build_calc_page(B, c)
     build_calc_hub(B)
+    kalk_novi.build_extra(B)
     build_trust(B)
