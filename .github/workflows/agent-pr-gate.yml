@@ -1,7 +1,7 @@
 # Шлюз злиття: простий код, без ШІ. Зливає PR у main, лише коли все зелене.
 # Зливає лише з міткою review-ok від агента-рецензента (Multica). Зміна, що потребує «так» Руслана
 # (_build/pr_rules.py) → ще й мітка ruslan-ok. PR з .github/workflows/ зливають вручну.
-# Конфлікт з main → не зливає, коментар «як виправити».
+# Конфлікт з main або збірка, що розійдеться після злиття з main → не зливає, коментар «як виправити».
 # Кожен коміт після першого — спроба виправлення; після 3 невдалих спроб шлюз закриває PR.
 name: Agent PR gate
 
@@ -196,6 +196,34 @@ jobs:
 
           $reasons"
             exit 1
+          fi
+
+          # Гілка відстає від main: окремо збірка чиста, а після злиття — ні (#204 після #205, CI на main червоний
+          # 27.12; так само 04.12, ретро 2026-12-06). Перевіряємо збірку на злитті з поточним main.
+          git fetch -q origin main
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            if ! git -c user.name=gate -c user.email=gate@invalid merge -q --no-edit origin/main; then
+              git merge --abort || true
+              say "🔀 Перевірки зелені, рецензент погодив, але гілка не зливається з \`main\` без конфлікту — не зливаю. Перебазуйте на свіжий \`main\`.
+
+          $reasons"
+              exit 1
+            fi
+            python3 -I _build/build_articles.py >/dev/null
+            if ! git diff --quiet; then
+              stat=$(git diff --stat | tail -n 15)
+              git reset -q --hard "$HEAD_SHA"
+              say "🔁 Перевірки зелені, рецензент погодив, але гілка відстає від \`main\`: після злиття згенеровані сторінки розійдуться зі збіркою — не зливаю.
+          Як виправити (process/improvements.md): перебазувати гілку на свіжий \`main\`, перезібрати \`python3 -I _build/build_articles.py\` і запушити.
+
+          \`\`\`
+          $stat
+          \`\`\`
+
+          $reasons"
+              exit 1
+            fi
+            git reset -q --hard "$HEAD_SHA"
           fi
 
           if ! gh pr merge "$PR" --squash --match-head-commit "$HEAD_SHA"; then
