@@ -111,7 +111,7 @@ def _page(B, path, h1, title, desc, lead, meta, faq, crumbs, body, dataset=None)
 
 
 def SUBNAV(path):
-    items = [("ovdp", "ОВДП"), ("zoloto", "Золото й метали"), ("kursy-valyut/kryptovaliuty", "Криптовалюти"),
+    items = [("depozyty", "Депозити"), ("ovdp", "ОВДП"), ("zoloto", "Золото й метали"), ("kursy-valyut/kryptovaliuty", "Криптовалюти"),
              ("kursy-valyut", "Курси валют")]
     cur = ' aria-current="page"'
     out = [f'<a class="chip"{cur if p == path else ""} href="/{p}/">{n}</a>' for p, n in items]

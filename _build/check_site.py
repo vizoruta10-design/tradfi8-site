@@ -247,6 +247,20 @@ def check_news_rounding(errors, data_dir=None):
                                   f"має бути {good} (до копійок: 5 і більше — вгору)")
 
 
+def check_depozyty(errors):
+    """data/depozyty.json (TRADFI8-1033): формат і межі ставок — щоб ручна щотижнева правка не зламала таблицю."""
+    if not os.path.exists(os.path.join(ROOT, "data", "depozyty.json")):
+        return
+    sys.path.insert(0, os.path.join(ROOT, "_build"))
+    import depozyty_data
+    try:
+        D = depozyty_data.load()
+    except ValueError as e:
+        errors.append(f"data/depozyty.json: JSON не читається ({e})")
+        return
+    errors.extend(f"data/depozyty.json: {e}" for e in depozyty_data.validate(D))
+
+
 def _safe_items(raw):
     try:
         return list(ld_items(json.loads(raw)))
@@ -342,6 +356,7 @@ def main():
         errors.append("index.html: у смузі «Ринок сьогодні» бракує дати оновлення, джерела НБУ чи «Не є фінансовою порадою»")
 
     check_news_rounding(errors)
+    check_depozyty(errors)
 
     # Калькулятори ОВДП, іпотеки й конвертер (TRADFI8-1032): формули й приклади на сторінках.
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
