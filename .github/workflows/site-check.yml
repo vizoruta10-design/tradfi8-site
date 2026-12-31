@@ -21,7 +21,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25   # запас над кроком перевірки (15 хв), щоб крок site-error встиг виконатися
     steps:
       - uses: actions/checkout@v4
 
@@ -37,11 +37,13 @@ jobs:
       - name: Перевірити живий сайт
         id: check
         continue-on-error: true
+        timeout-minutes: 15   # завис чи не вклався → outcome=failure → задача site-error (TRADFI8-1225)
         run: |
           sleep 60   # GitHub Pages оновлюється з затримкою після публікації
           python3 -I _build/site_check.py --out report.md
 
       - name: Відкрити, оновити або закрити задачу site-error
+        if: always()   # і після таймауту чи скасування перевірки: тиша = сліпа зона
         env:
           GH_TOKEN: ${{ github.token }}
           OUTCOME: ${{ steps.check.outcome }}
@@ -49,11 +51,11 @@ jobs:
         run: |
           gh label create site-error --color d73a4a --description "Site check знайшов проблему на живому сайті" 2>/dev/null || true
           num=$(gh issue list --label site-error --state open --json number --jq '.[0].number // empty')
-          if [ "$OUTCOME" = "failure" ]; then
+          if [ "$OUTCOME" != "success" ]; then
             {
               echo "Site check знайшов проблеми на https://tradfi8.com.ua"
               echo
-              cat report.md 2>/dev/null || echo "Звіт не створено: перевірка впала, деталі в журналі запуску."
+              cat report.md 2>/dev/null || echo "Звіт не створено: перевірка не завершилась ($OUTCOME — збій, таймаут 15 хв або скасування), деталі в журналі запуску."
               echo
               echo "Запуск: $RUN_URL"
               echo
