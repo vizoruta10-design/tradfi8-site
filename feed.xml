@@ -6,7 +6,15 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Mon, 28 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Індексні фонди: з чого почати українцю</title>
+    <link>https://tradfi8.com.ua/statti/indeksni-fondy/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/indeksni-fondy/</guid>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0200</pubDate>
+    <category>Інвестиції</category>
+    <description>Індексні фонди простими словами: як працює ETF на S&amp;P 500, чому комісія 1,5% з&#x27;їдає 15% капіталу за 20 років, ризики просідань, податок 23% і покроковий план для початківця з України.</description>
+  </item>
   <item>
     <title>Стейблкоїни: що це, як працюють і які в них ризики</title>
     <link>https://tradfi8.com.ua/statti/steiblkoiny/</link>
@@ -158,14 +166,6 @@
     <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
     <category>Інвестиції</category>
     <description>Перш ніж вкладати гроші, дайте відповідь на п&#x27;ять простих запитань. Вони вбережуть від найчастіших помилок.</description>
-  </item>
-  <item>
-    <title>Правило «одна монета з десяти — собі»</title>
-    <link>https://tradfi8.com.ua/statti/odna-moneta-z-desiaty/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/odna-moneta-z-desiaty/</guid>
-    <pubDate>Fri, 20 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Бюджет</category>
-    <description>Правило «одна монета з десяти»: як відкладати 10% навіть із невеликої зарплати — проста система для початківців і перші кроки до заощаджень.</description>
   </item>
 </channel>
 </rss>
