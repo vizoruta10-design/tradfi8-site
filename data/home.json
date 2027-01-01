@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-31T14:56:57+02:00",
- "nbu_date": "2026-12-31",
+ "updated": "2027-01-01T04:47:53+02:00",
+ "nbu_date": "2027-01-01",
  "items": [
   {
    "id": "usd-nbu",
    "label": "Долар, НБУ",
-   "value": 45.2258,
+   "value": 45.363,
    "unit": "₴",
-   "ch": 0.27,
-   "date": "2026-12-31",
+   "ch": 0.3,
+   "date": "2027-01-01",
    "href": "/kursy-valyut/usd/"
   },
   {
    "id": "eur-nbu",
    "label": "Євро, НБУ",
-   "value": 47.9788,
+   "value": 48.0397,
    "unit": "₴",
-   "ch": -0.35,
-   "date": "2026-12-31",
+   "ch": 0.13,
+   "date": "2027-01-01",
    "href": "/kursy-valyut/eur/"
   },
   {
@@ -45,20 +45,20 @@
   {
    "id": "btc",
    "label": "Біткоїн",
-   "value": 50918,
+   "value": 49233,
    "unit": "$",
-   "ch": 4.68,
-   "date": "2026-12-31",
+   "ch": -3.31,
+   "date": "2027-01-01",
    "note": "зміна за 24 год, CoinGecko",
    "href": "/kursy-valyut/kryptovaliuty/"
   },
   {
    "id": "xau",
    "label": "Золото, НБУ",
-   "value": 160277,
+   "value": 161425,
    "unit": "₴",
-   "ch": -1.34,
-   "date": "2026-12-31",
+   "ch": 0.72,
+   "date": "2027-01-01",
    "note": "за тройську унцію",
    "href": "/zoloto/"
   },
