@@ -6,7 +6,15 @@
   <atom:link href="https://tradfi8.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Фінансова грамотність українською: депозити, ОВДП, бюджет, інфляція, безпека. Матеріали освітні, не є фінансовою порадою.</description>
   <language>uk</language>
-  <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0200</lastBuildDate>
+  <item>
+    <title>Січень після свят: як скласти бюджет місяця</title>
+    <link>https://tradfi8.com.ua/statti/biudzhet-sichnia/</link>
+    <guid isPermaLink="true">https://tradfi8.com.ua/statti/biudzhet-sichnia/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0200</pubDate>
+    <category>Бюджет</category>
+    <description>Бюджет на січень після свят: порахувати «святковий хвіст» на картці, підняти ліміти на 12% інфляції, бюджет з нуля на прикладі 30 000 ₴, тижневі ліміти й податкова знижка за 2026 рік.</description>
+  </item>
   <item>
     <title>Індексні фонди: з чого почати українцю</title>
     <link>https://tradfi8.com.ua/statti/indeksni-fondy/</link>
@@ -158,14 +166,6 @@
     <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
     <category>Банки</category>
     <description>Як працюють кешбек, бонуси за відкриття картки й акції банків, на що дивитися в умовах і на чому люди втрачають більше, ніж отримують.</description>
-  </item>
-  <item>
-    <title>Перша інвестиція: 5 питань, які варто поставити собі</title>
-    <link>https://tradfi8.com.ua/statti/persha-investytsiia/</link>
-    <guid isPermaLink="true">https://tradfi8.com.ua/statti/persha-investytsiia/</guid>
-    <pubDate>Wed, 25 Nov 2026 09:00:00 +0200</pubDate>
-    <category>Інвестиції</category>
-    <description>Перш ніж вкладати гроші, дайте відповідь на п&#x27;ять простих запитань. Вони вбережуть від найчастіших помилок.</description>
   </item>
 </channel>
 </rss>
