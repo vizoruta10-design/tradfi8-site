@@ -128,9 +128,15 @@
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/arkhiv/2027-01/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/arkhiv/2026-12/</loc>
@@ -143,6 +149,24 @@
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/wall-street-2026-sp500-plius-6-14-nasdaq-dow-2027-01-01/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/stazh-pensiia-60-rokiv-34-roky-z-1-sichnia-2027-2027-01-01/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/bitkoin-1-sichnia-49-2-tys-minus-4-2-rik-minus-44-2027-01-01/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/sp-500-2026-plius-7-naislabshyi-rik-z-2022-2026-12-31/</loc>
