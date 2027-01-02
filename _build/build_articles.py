@@ -1141,7 +1141,15 @@ HEAD_EXTRA = ('<link rel="alternate" type="application/rss+xml" title="Стат�
               '<link rel="manifest" href="/site.webmanifest">\n')
 
 
-def head(title, desc, url, ld, og_type="article"):
+def og_image(slug=None):
+    """Обкладинка статті з assets/og/ (генератор _build/og_covers.py), інакше загальна."""
+    if slug and os.path.exists(os.path.join(ROOT, "assets", "og", slug + ".png")):
+        return f"{SITE}/assets/og/{slug}.png"
+    return f"{SITE}/og-image.png"
+
+
+def head(title, desc, url, ld, og_type="article", image=None):
+    image = image or f"{SITE}/og-image.png"
     extra = "" if url.endswith(TRUST_PATHS) else HEAD_EXTRA
     return f"""<!DOCTYPE html>
 <html lang="uk">
@@ -1161,9 +1169,9 @@ def head(title, desc, url, ld, og_type="article"):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{SITE}/og-image.png">
+<meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE}/og-image.png">
+<meta name="twitter:image" content="{image}">
 <link rel="stylesheet" href="/assets/article.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {ANALYTICS}</head>
@@ -1263,7 +1271,7 @@ def build_article(a, others):
         "@graph": [
             {"@type": "Article", "headline": a["title"], "description": a["desc"], "inLanguage": "uk",
              "datePublished": a["date"], "dateModified": a.get("updated", UPDATED), "mainEntityOfPage": url,
-             "image": f"{SITE}/og-image.png",
+             "image": og_image(a["slug"]),
              "author": {"@type": "Organization", "name": "Редакція TradFi8", "url": SITE + "/pro-redaktsiiu/",
                         "description": "Автор матеріалів — доктор філософії (PhD) з економіки"},
              "publisher": {"@type": "Organization", "name": "TradFi8",
@@ -1281,7 +1289,8 @@ def build_article(a, others):
     disc = f'<p class="disc">{DISC_INVEST}</p>' if a.get("disc") else \
         '<p class="disc">Матеріал має освітній характер і не є фінансовою порадою.</p>'
     body, contents = toc(a['body'].strip())
-    out = head(f"{a.get('seo_title', a['title'])} — TradFi8", a.get("seo_desc", a["desc"]), url, ld)
+    out = head(f"{a.get('seo_title', a['title'])} — TradFi8", a.get("seo_desc", a["desc"]), url, ld,
+               image=og_image(a["slug"]))
     out += f"""<main>
 <div class="wrap">
   <div class="crumbs"><a href="/">Головна</a> › <a href="/statti/">Статті</a> › <a href="/statti/?tema={quote(a['tag'])}">{esc(a['tag'])}</a></div>
