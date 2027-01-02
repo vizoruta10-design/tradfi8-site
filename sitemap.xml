@@ -128,13 +128,13 @@
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/arkhiv/2027-01/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -149,6 +149,30 @@
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/pensii-sichen-2027-vyplata-z-4-po-25-2027-01-02/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/kurs-nbu-na-4-sichnia-dolar-45-18-2027-01-02/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/fop-sichen-2027-yesv-19-sichnia-iedynyi-podatok-20-2027-01-02/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tradfi8.com.ua/novyny/bitkoin-2-sichnia-46-8-tys-minus-4-8-rik-minus-47-2027-01-02/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://tradfi8.com.ua/novyny/politseiski-riatuvalnyky-minimum-36910-hrn-2027-01-01/</loc>
