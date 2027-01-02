@@ -22,6 +22,7 @@ import hra  # noqa: E402
 import dovidnyk  # noqa: E402  /slovnyk/, /pochatok/ (TRADFI8-255)
 import kursy  # noqa: E402  /kursy-valyut/ (TRADFI8-312)
 import rynok  # noqa: E402  /ovdp/, /zoloto/ (TRADFI8-1031)
+import depozyty  # noqa: E402  /depozyty/ (TRADFI8-1033)
 from urllib.parse import quote  # noqa: E402
 
 SITE = "https://tradfi8.com.ua"
@@ -1703,6 +1704,7 @@ def build_sitemap():
     urls += dovidnyk.sitemap_urls(sys.modules[__name__])
     urls += kursy.sitemap_urls(sys.modules[__name__])
     urls += rynok.sitemap_urls(sys.modules[__name__])
+    urls += depozyty.sitemap_urls(sys.modules[__name__])
     urls += [(f"{SITE}/statti/{a['slug']}/", "0.8", "weekly", a.get("updated", UPDATED)) for a in ARTICLES]
     body = "\n".join(
         f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{lm}</lastmod>\n    <changefreq>{c}</changefreq>\n    <priority>{p}</priority>\n  </url>"
@@ -1753,6 +1755,7 @@ if __name__ == "__main__":
     dovidnyk.build_all(sys.modules[__name__])  # /slovnyk/, /pochatok/ (TRADFI8-255)
     kursy.build_all(sys.modules[__name__])  # /kursy-valyut/ (TRADFI8-312)
     rynok.build_all(sys.modules[__name__])  # /ovdp/, /zoloto/, /kryptovaliuty/ (TRADFI8-1031)
+    depozyty.build_all(sys.modules[__name__])  # /depozyty/ (TRADFI8-1033)
     build_telegram()
     build_feed()
     build_sitemap()
